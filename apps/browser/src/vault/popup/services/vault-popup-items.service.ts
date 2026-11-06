@@ -7,7 +7,6 @@ import {
   filter,
   map,
   merge,
-  MonoTypeOperatorFunction,
   Observable,
   of,
   shareReplay,
@@ -15,6 +14,7 @@ import {
   startWith,
   Subject,
   switchMap,
+  take,
   tap,
   withLatestFrom,
 } from "rxjs";
@@ -43,7 +43,6 @@ import { RestrictedCipherPolicy } from "@bitwarden/common/vault/utils/restricted
 
 import { runInsideAngular } from "../../../platform/browser/run-inside-angular.operator";
 import { PopupViewCacheService } from "../../../platform/popup/view-cache/popup-view-cache.service";
-import { waitUntil } from "../../util";
 import { PopupCipherViewLike } from "../views/popup-cipher.view";
 
 import { VaultPopupAutofillService } from "./vault-popup-autofill.service";
@@ -141,7 +140,16 @@ export class VaultPopupItemsService {
           debounceTime(0),
           runInsideAngular(this.ngZone),
           tap(() => this._ciphersLoading$.next()),
-          waitUntilSync(this.syncService),
+          // Cached rows can render immediately. Wait for the first sync before showing an empty vault.
+          switchMap((ciphers) =>
+            ciphers.length
+              ? of(ciphers)
+              : this.syncService.activeUserLastSync$().pipe(
+                  filter((lastSync) => lastSync != null),
+                  take(1),
+                  map(() => ciphers),
+                ),
+          ),
           switchMap((ciphers) =>
             combineLatest([
               of(ciphers),
@@ -479,11 +487,3 @@ const withRevealedViews = (
             })
           : cipher;
       });
-
-/**
- * Operator that waits until the active account has synced at least once before allowing the source to continue emission.
- * @param syncService
- */
-const waitUntilSync = <T>(syncService: SyncService): MonoTypeOperatorFunction<T> => {
-  return waitUntil(syncService.activeUserLastSync$().pipe(filter((lastSync) => lastSync != null)));
-};
