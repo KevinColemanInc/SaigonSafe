@@ -1091,20 +1091,20 @@ describe("AutofillService", () => {
       });
     });
 
-    it("does not return a TOTP value if the user does not have premium features", async () => {
+    it("returns a local TOTP value for a free account", async () => {
       autofillOptions.cipher.login.totp = "totp";
-      // `mock<CipherView>` auto-stubs this to a truthy function; it is a boolean on a real cipher.
       autofillOptions.cipher.organizationUseTotp = false;
-      jest
-        .spyOn(billingAccountProfileStateService, "hasPremiumFromAnySource$")
-        .mockImplementation(() => of(false));
+      billingAccountProfileStateService.hasPremiumFromAnySource$.mockReturnValue(of(false));
       jest.spyOn(autofillService, "getShouldAutoCopyTotp").mockResolvedValue(true);
-
+      totpService.getCode$.mockReturnValue(of({ code: "123456", period: 30 }));
       const autofillResult = await autofillService.doAutoFill(autofillOptions);
-
-      expect(autofillService.getShouldAutoCopyTotp).not.toHaveBeenCalled();
-      expect(totpService.getCode$).not.toHaveBeenCalled();
-      expect(autofillResult).toEqual({ outcome: AutofillOutcome.Filled });
+      expect(totpService.getCode$).toHaveBeenCalledWith("totp");
+      expect(autofillResult).toEqual({
+        outcome: AutofillOutcome.Filled,
+        totp: "123456",
+        canAutoCopyTotp: true,
+      });
+      expect(billingAccountProfileStateService.hasPremiumFromAnySource$).not.toHaveBeenCalled();
     });
 
     it("leaves the passed cipher's TOTP seed intact when the user does not have premium features", async () => {
@@ -1115,6 +1115,8 @@ describe("AutofillService", () => {
         .spyOn(billingAccountProfileStateService, "hasPremiumFromAnySource$")
         .mockImplementation(() => of(false));
 
+      jest.spyOn(autofillService, "getShouldAutoCopyTotp").mockResolvedValue(false);
+      totpService.getCode$.mockReturnValue(of({ code: "123456", period: 30 }));
       await autofillService.doAutoFill(autofillOptions);
 
       expect(autofillOptions.cipher.login.totp).toBe("totp");
@@ -1168,15 +1170,18 @@ describe("AutofillService", () => {
       expect(autofillResult).toEqual({ outcome: AutofillOutcome.Filled });
     });
 
-    it("reports a fill with no TOTP if the user cannot access premium and the organization does not use TOTP", async () => {
+    it("withholds TOTP when there is no signed-in account", async () => {
       autofillOptions.cipher.login.totp = "totp";
       autofillOptions.cipher.organizationUseTotp = false;
-      jest
-        .spyOn(billingAccountProfileStateService, "hasPremiumFromAnySource$")
-        .mockImplementation(() => of(false));
-
-      const autofillResult = await autofillService.doAutoFill(autofillOptions);
-
+      const previousAccount$ = accountService.activeAccount$;
+      accountService.activeAccount$ = of(null);
+      let autofillResult;
+      try {
+        autofillResult = await autofillService.doAutoFill(autofillOptions);
+      } finally {
+        accountService.activeAccount$ = previousAccount$;
+      }
+      expect(totpService.getCode$).not.toHaveBeenCalled();
       expect(autofillResult).toEqual({ outcome: AutofillOutcome.Filled });
     });
 

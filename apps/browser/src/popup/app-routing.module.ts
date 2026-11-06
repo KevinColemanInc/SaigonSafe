@@ -74,7 +74,7 @@ import { AutofillComponent } from "../autofill/popup/settings/autofill.component
 import { BlockedDomainsComponent } from "../autofill/popup/settings/blocked-domains.component";
 import { ExcludedDomainsComponent } from "../autofill/popup/settings/excluded-domains.component";
 import { NotificationsSettingsComponent } from "../autofill/popup/settings/notifications.component";
-import { PremiumV2Component } from "../billing/popup/settings/premium-v2.component";
+import { LocalSecurityComponent } from "../tools/popup/local-security/local-security.component";
 import { HealthRiskCategoryDetailComponent } from "../dirt/health/popup/health-risk-category-detail.component";
 import { HealthComponent } from "../dirt/health/popup/health.component";
 import {
@@ -125,7 +125,6 @@ import { AppearanceComponent } from "../vault/popup/settings/appearance.componen
 import { ArchiveComponent } from "../vault/popup/settings/archive.component";
 import { DownloadBitwardenComponent } from "../vault/popup/settings/download-bitwarden.component";
 import { FoldersComponent } from "../vault/popup/settings/folders.component";
-import { MoreFromBitwardenPageComponent } from "../vault/popup/settings/more-from-bitwarden-page.component";
 import { TrashComponent } from "../vault/popup/settings/trash.component";
 import { VaultSettingsComponent } from "../vault/popup/settings/vault-settings.component";
 
@@ -425,8 +424,15 @@ const routes: Routes = [
     data: { elevation: 2 } satisfies RouteDataProperties,
   },
   {
+    path: "local-security",
+    component: LocalSecurityComponent,
+    canActivate: [authGuard],
+    data: { elevation: 1 } satisfies RouteDataProperties,
+  },
+  {
     path: "premium",
-    component: PremiumV2Component,
+    redirectTo: "local-security",
+    pathMatch: "full",
     canActivate: [authGuard],
     data: { elevation: 3 } satisfies RouteDataProperties,
   },
@@ -766,7 +772,8 @@ const routes: Routes = [
   },
   {
     path: "more-from-bitwarden",
-    component: MoreFromBitwardenPageComponent,
+    redirectTo: "local-security",
+    pathMatch: "full",
     canActivate: [authGuard],
     data: { elevation: 2 } satisfies RouteDataProperties,
   },

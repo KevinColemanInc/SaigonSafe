@@ -1,20 +1,20 @@
 {
   "appName": {
-    "message": "Bitwarden"
+    "message": "SaigonSafe"
   },
   "appLogoLabel": {
-    "message": "Λογότυπο του Bitwarden"
+    "message": "Λογότυπο του SaigonSafe"
   },
   "extName": {
-    "message": "Bitwarden - Διαχείριση κωδικών πρόσβασης",
+    "message": "SaigonSafe",
     "description": "Extension name, MUST be less than 40 characters (Safari restriction)"
   },
   "extNameBeta": {
-    "message": "Bitwarden Beta - Διαχ. κωδικών πρόσβασης",
+    "message": "SaigonSafe Beta - Διαχ. κωδικών πρόσβασης",
     "description": "Extension name for the beta channel, MUST be less than 40 characters (Safari restriction)"
   },
   "extDesc": {
-    "message": "Το Bitwarden ασφαλίζει παντού και εύκολα τους κωδικούς, τα κλειδιά πρόσβασης και τις ευαίσθητες πληροφορίες σας",
+    "message": "Το SaigonSafe ασφαλίζει παντού και εύκολα τους κωδικούς, τα κλειδιά πρόσβασης και τις ευαίσθητες πληροφορίες σας",
     "description": "Extension description, MUST be less than 112 characters (Safari restriction)"
   },
   "loginOrCreateNewAccount": {
@@ -27,13 +27,13 @@
     "message": "Δημιουργία λογαριασμού"
   },
   "welcomeToBitwarden": {
-    "message": "Καλώς ορίσατε στο Bitwarden"
+    "message": "Καλώς ορίσατε στο SaigonSafe"
   },
   "createYourAccountOrLogIn": {
     "message": "Δημιουργήστε τον λογαριασμό σας ή συνδεθείτε"
   },
   "newToBitwarden": {
-    "message": "Νέος/α στο Bitwarden;"
+    "message": "Νέος/α στο SaigonSafe;"
   },
   "logInWithPasskey": {
     "message": "Σύνδεση με κλειδί πρόσβασης"
@@ -330,19 +330,19 @@
     "message": "Συνέχεια στη διαδικτυακή εφαρμογή;"
   },
   "continueToWebAppDesc": {
-    "message": "Εξερευνήστε περισσότερες δυνατότητες του λογαριασμού σας Bitwarden στη διαδικτυακή εφαρμογή."
+    "message": "Εξερευνήστε περισσότερες δυνατότητες του λογαριασμού σας SaigonSafe στη διαδικτυακή εφαρμογή."
   },
   "continueToHelpCenter": {
     "message": "Συνεχίστε στο Κέντρο Βοήθειας;"
   },
   "continueToHelpCenterDesc": {
-    "message": "Μάθετε περισσότερα για το πώς να χρησιμοποιήσετε το Bitwarden στο Κέντρο Βοήθειας."
+    "message": "Μάθετε περισσότερα για το πώς να χρησιμοποιήσετε το SaigonSafe στο Κέντρο Βοήθειας."
   },
   "continueToBrowserExtensionStore": {
     "message": "Συνεχίστε στο κατάστημα επεκτάσεων περιηγητή;"
   },
   "continueToBrowserExtensionStoreDesc": {
-    "message": "Βοηθήστε άλλους να μάθουν αν το Bitwarden είναι κατάλληλο για αυτούς. Επισκεφθείτε το κατάστημα επεκτάσεων του περιηγητή σας και αφήστε τώρα μια βαθμολογία."
+    "message": "Βοηθήστε άλλους να μάθουν αν το SaigonSafe είναι κατάλληλο για αυτούς. Επισκεφθείτε το κατάστημα επεκτάσεων του περιηγητή σας και αφήστε τώρα μια βαθμολογία."
   },
   "fingerprintPhrase": {
     "message": "Αναγνωριστική φράση χρήστη",
@@ -359,13 +359,13 @@
     "message": "Αποσύνδεση"
   },
   "aboutBitwarden": {
-    "message": "Σχετικά με το Bitwarden"
+    "message": "Σχετικά με το SaigonSafe"
   },
   "about": {
     "message": "Πληροφορίες"
   },
   "moreFromBitwarden": {
-    "message": "Περισσότερα από το Bitwarden"
+    "message": "Περισσότερα από το SaigonSafe"
   },
   "continueToBitwardenDotCom": {
     "message": "Συνέχεια στο bitwarden.com;"
@@ -484,13 +484,13 @@
     "message": "Βοήθεια και σχόλια"
   },
   "helpCenter": {
-    "message": "Κέντρο βοήθειας Bitwarden"
+    "message": "Κέντρο βοήθειας SaigonSafe"
   },
   "communityForums": {
-    "message": "Εξερευνήστε τα φόρουμ κοινότητας Bitwarden"
+    "message": "Εξερευνήστε τα φόρουμ κοινότητας SaigonSafe"
   },
   "contactSupport": {
-    "message": "Επικοινωνία με την υποστήριξη του Bitwarden"
+    "message": "Επικοινωνία με την υποστήριξη του SaigonSafe"
   },
   "sync": {
     "message": "Συγχρονισμός"
@@ -512,7 +512,7 @@
     "message": "Δημιουργήστε αυτόματα ισχυρούς και μοναδικούς κωδικούς πρόσβασης για τις συνδέσεις σας."
   },
   "bitWebVaultApp": {
-    "message": "Διαδικτυακή εφαρμογή Bitwarden"
+    "message": "Διαδικτυακή εφαρμογή SaigonSafe"
   },
   "select": {
     "message": "Επιλέξτε"
@@ -1107,10 +1107,10 @@
     "message": "Κάντε την επαλήθευση δύο βημάτων απρόσκοπτη"
   },
   "totpHelper": {
-    "message": "Το Bitwarden μπορεί να αποθηκεύσει και να συμπληρώσει τους κωδικούς επαλήθευσης 2 βημάτων. Αντιγράψτε και επικολλήστε το κλειδί σε αυτό το πεδίο."
+    "message": "Το SaigonSafe μπορεί να αποθηκεύσει και να συμπληρώσει τους κωδικούς επαλήθευσης 2 βημάτων. Αντιγράψτε και επικολλήστε το κλειδί σε αυτό το πεδίο."
   },
   "totpHelperWithCapture": {
-    "message": "Το Bitwarden μπορεί να αποθηκεύει και να συμπληρώνει κωδικούς επαλήθευσης δύο βημάτων. Επιλέξτε το εικονίδιο κάμερας για να δημιουργήσετε ένα στιγμιότυπο του κωδικού QR ελέγχου ταυτότητας αυτού του ιστοτόπου ή αντιγράψτε και επικολλήστε το κλειδί σε αυτό το πεδίο."
+    "message": "Το SaigonSafe μπορεί να αποθηκεύει και να συμπληρώνει κωδικούς επαλήθευσης δύο βημάτων. Επιλέξτε το εικονίδιο κάμερας για να δημιουργήσετε ένα στιγμιότυπο του κωδικού QR ελέγχου ταυτότητας αυτού του ιστοτόπου ή αντιγράψτε και επικολλήστε το κλειδί σε αυτό το πεδίο."
   },
   "learnMoreAboutAuthenticators": {
     "message": "Μάθετε περισσότερα για τις εφαρμογές ελέγχου ταυτότητας"
@@ -1200,7 +1200,7 @@
     "message": "Η σύνδεση δύο βημάτων καθιστά πιο ασφαλή τον λογαριασμό σας, απαιτώντας την επαλήθευση της σύνδεσής σας με μια άλλη συσκευή, όπως ένα κλειδί ασφαλείας, μια εφαρμογή ελέγχου ταυτότητας, ένα μήνυμα SMS, μια τηλεφωνική κλήση ή ένα email. Μπορείτε να ενεργοποιήσετε τη σύνδεση δύο βημάτων στη διαδικτυακή θυρίδα του bitwarden.com. Θέλετε να επισκεφθείτε τον ιστότοπο τώρα;"
   },
   "twoStepLoginConfirmationContent": {
-    "message": "Κάντε τον λογαριασμό σας πιο ασφαλή με τη ρύθμιση της σύνδεσης δύο βημάτων στη διαδικτυακή εφαρμογή του Bitwarden."
+    "message": "Κάντε τον λογαριασμό σας πιο ασφαλή με τη ρύθμιση της σύνδεσης δύο βημάτων στη διαδικτυακή εφαρμογή του SaigonSafe."
   },
   "twoStepLoginConfirmationTitle": {
     "message": "Συνέχεια στη διαδικτυακή εφαρμογή;"
@@ -1359,7 +1359,7 @@
     "message": "Μετάβαση στη ρύθμιση"
   },
   "notificationAddDesc": {
-    "message": "Να απομνημονεύσει το Bitwarden αυτόν τον κωδικό πρόσβασης;"
+    "message": "Να απομνημονεύσει το SaigonSafe αυτόν τον κωδικό πρόσβασης;"
   },
   "notificationAddSave": {
     "message": "Αποθήκευση"
@@ -1395,11 +1395,11 @@
     }
   },
   "notificationLoginSaveConfirmation": {
-    "message": "αποθηκεύτηκε στο Bitwarden.",
+    "message": "αποθηκεύτηκε στο SaigonSafe.",
     "description": "Shown to user after item is saved."
   },
   "notificationLoginUpdatedConfirmation": {
-    "message": "ενημερώθηκε στο Bitwarden.",
+    "message": "ενημερώθηκε στο SaigonSafe.",
     "description": "Shown to user after item is updated."
   },
   "selectItemAriaLabel": {
@@ -1497,13 +1497,13 @@
     "message": "Ρώτησε με για την αποθήκευση νέων συνθηματικών ή σύνδεση με κλειδιά πρόσβασης αποθηκευμένα στο θησαυ/κιό μου. Ισχύει για όλους τους συνδεδεμένους λογαριασμούς."
   },
   "notificationChangeDesc": {
-    "message": "Θέλετε να ενημερώσετε αυτόν τον κωδικό πρόσβασης στο Bitwarden;"
+    "message": "Θέλετε να ενημερώσετε αυτόν τον κωδικό πρόσβασης στο SaigonSafe;"
   },
   "notificationChangeSave": {
     "message": "Ενημέρωση"
   },
   "notificationUnlockDesc": {
-    "message": "Ξεκλειδώστε τη θυρίδα σας στο Bitwarden για να ολοκληρώσετε το αίτημα αυτόματης συμπλήρωσης."
+    "message": "Ξεκλειδώστε τη θυρίδα σας στο SaigonSafe για να ολοκληρώσετε το αίτημα αυτόματης συμπλήρωσης."
   },
   "notificationUnlock": {
     "message": "Ξεκλείδωμα"
@@ -1801,10 +1801,10 @@
     "message": "Αυτός ο κωδικός πρόσβασης θα χρησιμοποιηθεί για την εξαγωγή και εισαγωγή αυτού του αρχείου"
   },
   "accountRestrictedOptionDescription": {
-    "message": "Χρησιμοποιήστε το κλειδί κρυπτογράφησης του λογαριασμού σας, που προέρχεται από το όνομα χρήστη και τον Κύριο Κωδικό Πρόσβασης του λογαριασμού σας, για να κρυπτογραφήσετε την εξαγωγή και να περιορίσετε την εισαγωγή μόνο στον τρέχοντα λογαριασμό Bitwarden."
+    "message": "Χρησιμοποιήστε το κλειδί κρυπτογράφησης του λογαριασμού σας, που προέρχεται από το όνομα χρήστη και τον Κύριο Κωδικό Πρόσβασης του λογαριασμού σας, για να κρυπτογραφήσετε την εξαγωγή και να περιορίσετε την εισαγωγή μόνο στον τρέχοντα λογαριασμό SaigonSafe."
   },
   "passwordProtectedOptionDescription": {
-    "message": "Ορίστε έναν κωδικό πρόσβασης αρχείου για να κρυπτογραφήσετε την εξαγωγή, και να την εισάγετε σε οποιονδήποτε λογαριασμό Bitwarden χρησιμοποιώντας τον κωδικό πρόσβασης για αποκρυπτογράφηση."
+    "message": "Ορίστε έναν κωδικό πρόσβασης αρχείου για να κρυπτογραφήσετε την εξαγωγή, και να την εισάγετε σε οποιονδήποτε λογαριασμό SaigonSafe χρησιμοποιώντας τον κωδικό πρόσβασης για αποκρυπτογράφηση."
   },
   "exportTypeHeading": {
     "message": "Τύπος εξαγωγής"
@@ -1833,7 +1833,7 @@
     "message": "Αυτή η εξαγωγή κρυπτογραφεί τα δεδομένα σας χρησιμοποιώντας το κλειδί κρυπτογράφησης του λογαριασμού σας. Εάν ποτέ περιστρέψετε το κλειδί κρυπτογράφησης του λογαριασμού σας, θα πρέπει να κάνετε εξαγωγή ξανά, καθώς δεν θα μπορείτε να αποκρυπτογραφήσετε αυτό το αρχείο εξαγωγής."
   },
   "encExportAccountWarningDesc": {
-    "message": "Τα κλειδιά κρυπτογράφησης του λογαριασμού είναι μοναδικά για κάθε λογαριασμό χρήστη του Bitwarden, επομένως δεν μπορείτε να εισάγετε μια κρυπτογραφημένη εξαγωγή σε διαφορετικό λογαριασμό."
+    "message": "Τα κλειδιά κρυπτογράφησης του λογαριασμού είναι μοναδικά για κάθε λογαριασμό χρήστη του SaigonSafe, επομένως δεν μπορείτε να εισάγετε μια κρυπτογραφημένη εξαγωγή σε διαφορετικό λογαριασμό."
   },
   "exportMasterPassword": {
     "message": "Πληκτρολογήστε τον κύριο κωδικό πρόσβασής σας για εξαγωγή των δεδομένων της θυρίδας σας."
@@ -2059,7 +2059,7 @@
     "message": "Αγορά έκδοσης Premium"
   },
   "premiumPurchaseAlertV2": {
-    "message": "Μπορείτε να αγοράσετε το Premium από τις ρυθμίσεις του λογαριασμού σας στην διαδικτυακή εφαρμογή Bitwarden."
+    "message": "Μπορείτε να αγοράσετε το Premium από τις ρυθμίσεις του λογαριασμού σας στην διαδικτυακή εφαρμογή SaigonSafe."
   },
   "premiumFeatures": {
     "message": "Αναβαθμίστε στην έκδοση Premium και λάβετε:"
@@ -2165,7 +2165,7 @@
     "message": "Εφαρμογή ελέγχου ταυτότητας"
   },
   "authenticatorAppDescV2": {
-    "message": "Εισαγάγετε έναν κωδικό που δημιουργήθηκε από μια εφαρμογή ελέγχου ταυτότητας, όπως το Bitwarden Authenticator.",
+    "message": "Εισαγάγετε έναν κωδικό που δημιουργήθηκε από μια εφαρμογή ελέγχου ταυτότητας, όπως το SaigonSafe Authenticator.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -2198,7 +2198,7 @@
     "message": "Αυτοφιλοξενούμενο περιβάλλον"
   },
   "selfHostedBaseUrlHint": {
-    "message": "Καθορίστε το βασικό URL της εγκατάστασης Bitwarden στο χώρο σας. Παράδειγμα: https://bitwarden.company.com"
+    "message": "Καθορίστε το βασικό URL της εγκατάστασης SaigonSafe στο χώρο σας. Παράδειγμα: https://bitwarden.company.com"
   },
   "selfHostedCustomEnvHeader": {
     "message": "Για προχωρημένη παραμετροποίηση, μπορείτε να ορίσετε ανεξάρτητα το βασικό URL κάθε υπηρεσίας."
@@ -2251,7 +2251,7 @@
     "message": "Εύκολη εύρεση προτάσεων αυτόματης συμπλήρωσης"
   },
   "autofillSpotlightDesc": {
-    "message": "Απενεργοποιήστε τις ρυθμίσεις αυτόματης συμπλήρωσης του προγράμματος περιήγησής σας, έτσι ώστε να μη συγκρούονται με αυτές του Bitwarden."
+    "message": "Απενεργοποιήστε τις ρυθμίσεις αυτόματης συμπλήρωσης του προγράμματος περιήγησής σας, έτσι ώστε να μη συγκρούονται με αυτές του SaigonSafe."
   },
   "turnOffBrowserAutofill": {
     "message": "Απενεργοποίηση αυτόματης συμπλήρωσης του $BROWSER$",
@@ -2308,7 +2308,7 @@
     "message": "Εμφάνιση προτάσεων αυτόματης συμπλήρωσης σε πεδία φορμών"
   },
   "howDoesBitwardenProtectFromPhishing": {
-    "message": "Πώς προστατεύει το Bitwarden τα δεδομένα σας από phishing (ψάρεμα);"
+    "message": "Πώς προστατεύει το SaigonSafe τα δεδομένα σας από phishing (ψάρεμα);"
   },
   "currentWebsite": {
     "message": "Τρέχων ιστότοπος"
@@ -3241,7 +3241,7 @@
     "message": "Αδύναμος κύριος κωδικός πρόσβασης"
   },
   "weakMasterPasswordDesc": {
-    "message": "Ο κύριος κωδικός πρόσβασης που έχετε επιλέξει είναι αδύναμος. Θα πρέπει να χρησιμοποιήσετε έναν ισχυρό κύριο κωδικό (ή μια φράση) πρόσβασης για την κατάλληλη προστασία του λογαριασμού σας στο Bitwarden. Θέλετε σίγουρα να χρησιμοποιήσετε αυτόν τον κύριο κωδικό πρόσβασης;"
+    "message": "Ο κύριος κωδικός πρόσβασης που έχετε επιλέξει είναι αδύναμος. Θα πρέπει να χρησιμοποιήσετε έναν ισχυρό κύριο κωδικό (ή μια φράση) πρόσβασης για την κατάλληλη προστασία του λογαριασμού σας στο SaigonSafe. Θέλετε σίγουρα να χρησιμοποιήσετε αυτόν τον κύριο κωδικό πρόσβασης;"
   },
   "rotateAccountEncKey": {
     "message": "Να γίνει επίσης περιστροφή του κλειδιού κρυπτογράφησης του λογαριασμού μου"
@@ -3253,7 +3253,7 @@
     "message": "Θέλετε σίγουρα να γίνει περιστροφή του κλειδιού κρυπτογράφησης του λογαριασμού σας;"
   },
   "updateEncryptionKeyWarning": {
-    "message": "Αφού ενημερώσετε το κλειδί κρυπτογράφησής σας, απαιτείται να αποσυνδεθείτε και να συνδεθείτε ξανά σε όλες τις εφαρμογές Bitwarden που χρησιμοποιείτε αυτήν τη στιγμή (όπως η εφαρμογή για κινητά ή οι επεκτάσεις προγράμματος περιήγησης). Η αποτυχία αποσύνδεσης και επανασύνδεσης (η οποία κατεβάζει το νέο σας κλειδί κρυπτογράφησης) μπορεί να προκαλέσει καταστροφή δεδομένων. Θα επιχειρήσουμε να σας αποσυνδέσουμε αυτόματα, ωστόσο, μπορεί να καθυστερήσει."
+    "message": "Αφού ενημερώσετε το κλειδί κρυπτογράφησής σας, απαιτείται να αποσυνδεθείτε και να συνδεθείτε ξανά σε όλες τις εφαρμογές SaigonSafe που χρησιμοποιείτε αυτήν τη στιγμή (όπως η εφαρμογή για κινητά ή οι επεκτάσεις προγράμματος περιήγησης). Η αποτυχία αποσύνδεσης και επανασύνδεσης (η οποία κατεβάζει το νέο σας κλειδί κρυπτογράφησης) μπορεί να προκαλέσει καταστροφή δεδομένων. Θα επιχειρήσουμε να σας αποσυνδέσουμε αυτόματα, ωστόσο, μπορεί να καθυστερήσει."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "Τυχόν εξαγωγές με περιορισμό λογαριασμού που έχετε αποθηκεύσει θα καταστούν άκυρες."
@@ -3281,10 +3281,10 @@
     "message": "Ορισμός PIN"
   },
   "setYourPinCode": {
-    "message": "Ορίστε τον κωδικό PIN για το ξεκλείδωμα του Bitwarden. Εάν αποσυνδεθείτε εντελώς από την εφαρμογή, θα γίνει επαναφορά των ρυθμίσεων του PIN σας."
+    "message": "Ορίστε τον κωδικό PIN για το ξεκλείδωμα του SaigonSafe. Εάν αποσυνδεθείτε εντελώς από την εφαρμογή, θα γίνει επαναφορά των ρυθμίσεων του PIN σας."
   },
   "setPinCode": {
-    "message": "Μπορείτε να χρησιμοποιήσετε αυτό το PIN για να ξεκλειδώσετε το Bitwarden. Το PIN σας θα επαναφερθεί αν αποσυνδεθείτε ποτέ πλήρως από την εφαρμογή."
+    "message": "Μπορείτε να χρησιμοποιήσετε αυτό το PIN για να ξεκλειδώσετε το SaigonSafe. Το PIN σας θα επαναφερθεί αν αποσυνδεθείτε ποτέ πλήρως από την εφαρμογή."
   },
   "pinRequired": {
     "message": "Απαιτείται κωδικός PIN."
@@ -3305,7 +3305,7 @@
     "message": "Αναμονή επιβεβαίωσης από την έκδοση για υπολογιστές"
   },
   "awaitDesktopDesc": {
-    "message": "Παρακαλώ επιβεβαιώστε τη χρήση βιομετρικών στην εφαρμογή Bitwarden της επιφάνειας εργασίας για να ενεργοποιήσετε τα βιομετρικά για τον περιηγητή."
+    "message": "Παρακαλώ επιβεβαιώστε τη χρήση βιομετρικών στην εφαρμογή SaigonSafe της επιφάνειας εργασίας για να ενεργοποιήσετε τα βιομετρικά για τον περιηγητή."
   },
   "lockWithMasterPassOnRestart": {
     "message": "Κλείδωμα με κύριο κωδικό πρόσβασης κατά την επανεκκίνηση του προγράμματος περιήγησης"
@@ -3420,7 +3420,7 @@
     "message": "Η φόρμα φιλοξενείται από διαφορετικό τομέα (domain) από το λινκ (uri) της αποθηκευμένης σύνδεσης σας (login). Επιλέξτε OK για αυτόματη συμπλήρωση, ή Ακύρωση για να σταματήσετε."
   },
   "autofillIframeWarningTip": {
-    "message": "Για να αποτρέψετε αυτή την προειδοποίηση στο μέλλον, αποθηκεύστε αυτό το URI, $HOSTNAME$, στο στοιχείο σύνδεσης Bitwarden σας για αυτόν τον ιστότοπο.",
+    "message": "Για να αποτρέψετε αυτή την προειδοποίηση στο μέλλον, αποθηκεύστε αυτό το URI, $HOSTNAME$, στο στοιχείο σύνδεσης SaigonSafe σας για αυτόν τον ιστότοπο.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -3429,7 +3429,7 @@
     }
   },
   "topLayerHijackWarning": {
-    "message": "Αυτή η σελίδα παρεμβαίνει στην εμπειρία του Bitwarden. Το ενσωματωμένο μενού του Bitwarden απενεργοποιήθηκε προσωρινά ως μέτρο ασφαλείας."
+    "message": "Αυτή η σελίδα παρεμβαίνει στην εμπειρία του SaigonSafe. Το ενσωματωμένο μενού του SaigonSafe απενεργοποιήθηκε προσωρινά ως μέτρο ασφαλείας."
   },
   "setMasterPassword": {
     "message": "Ορισμός κύριου κωδικού πρόσβασης"
@@ -3531,13 +3531,13 @@
     "message": "Η ενσωμάτωση περιηγητή δεν έχει οριστεί"
   },
   "desktopIntegrationDisabledDesc": {
-    "message": "Η ενσωμάτωση περιηγητή δεν έχει οριστεί στην εφαρμογή Bitwarden Desktop. Παρακαλώ ορίστε την στις ρυθμίσεις της εφαρμογής desktop."
+    "message": "Η ενσωμάτωση περιηγητή δεν έχει οριστεί στην εφαρμογή SaigonSafe Desktop. Παρακαλώ ορίστε την στις ρυθμίσεις της εφαρμογής desktop."
   },
   "startDesktopTitle": {
-    "message": "Ξεκινήστε την εφαρμογή Bitwarden Επιφάνεια εργασίας"
+    "message": "Ξεκινήστε την εφαρμογή SaigonSafe Επιφάνεια εργασίας"
   },
   "startDesktopDesc": {
-    "message": "Η εφαρμογή Bitwarden Desktop πρέπει να εκκινηθεί για να χρησιμοποιηθεί αυτή η λειτουργία."
+    "message": "Η εφαρμογή SaigonSafe Desktop πρέπει να εκκινηθεί για να χρησιμοποιηθεί αυτή η λειτουργία."
   },
   "errorEnableBiometricTitle": {
     "message": "Αδυναμία ενεργοποίησης βιομετρικών στοιχείων"
@@ -3591,7 +3591,7 @@
     "message": "Τα βιομετρικά απέτυχαν"
   },
   "biometricsFailedDesc": {
-    "message": "Δεν ήταν δυνατή η ολοκλήρωση της επαλήθευσης με βιομετρικά στοιχεία, χρησιμοποιήστε έναν κύριο κωδικό πρόσβασης ή αποσυνδεθείτε. Εάν αυτό εξακολουθεί να συμβαίνει, επικοινωνήστε με την υποστήριξη του Bitwarden."
+    "message": "Δεν ήταν δυνατή η ολοκλήρωση της επαλήθευσης με βιομετρικά στοιχεία, χρησιμοποιήστε έναν κύριο κωδικό πρόσβασης ή αποσυνδεθείτε. Εάν αυτό εξακολουθεί να συμβαίνει, επικοινωνήστε με την υποστήριξη του SaigonSafe."
   },
   "nativeMessagingPermissionErrorTitle": {
     "message": "Δεν παραχωρήθηκε άδεια"
@@ -3634,7 +3634,7 @@
     "message": "Εξαιρούμενοι τομείς"
   },
   "excludedDomainsDesc": {
-    "message": "Το Bitwarden δεν θα σας ρωτά αν θέλετε να αποθηκεύσετε στοιχεία σύνδεσης για αυτούς τους τομείς. Πρέπει να ανανεώσετε τη σελίδα για να τεθούν σε ισχύ οι αλλαγές."
+    "message": "Το SaigonSafe δεν θα σας ρωτά αν θέλετε να αποθηκεύσετε στοιχεία σύνδεσης για αυτούς τους τομείς. Πρέπει να ανανεώσετε τη σελίδα για να τεθούν σε ισχύ οι αλλαγές."
   },
   "blockedDomainsDesc": {
     "message": "Η αυτόματη συμπλήρωση και άλλες σχετικές λειτουργίες δεν θα προσφέρονται για αυτούς τους ιστοτόπους. Πρέπει να ανανεώσετε τη σελίδα για να τεθούν σε ισχύ οι αλλαγές."
@@ -3766,24 +3766,24 @@
     "message": "Εικονογράφηση λίστας συνδέσεων που είναι σε κίνδυνο."
   },
   "welcomeDialogGraphicAlt": {
-    "message": "Εικονογράφηση της διάταξης της σελίδας θησαυροφυλακίου του Bitwarden."
+    "message": "Εικονογράφηση της διάταξης της σελίδας θησαυροφυλακίου του SaigonSafe."
   },
   "generatePasswordSlideDesc": {
-    "message": "Δημιουργήστε γρήγορα έναν ισχυρό, μοναδικό κωδικό πρόσβασης με το μενού αυτόματης συμπλήρωσης του Bitwarden στον ιστότοπο που είναι σε κίνδυνο.",
+    "message": "Δημιουργήστε γρήγορα έναν ισχυρό, μοναδικό κωδικό πρόσβασης με το μενού αυτόματης συμπλήρωσης του SaigonSafe στον ιστότοπο που είναι σε κίνδυνο.",
     "description": "Description of the generate password slide on the at-risk password page carousel"
   },
   "generatePasswordSlideImgAltPeriod": {
-    "message": "Εικονογράφηση του μενού αυτόματης συμπλήρωσης του Bitwarden που εμφανίζει έναν δημιουργημένο κωδικό πρόσβασης."
+    "message": "Εικονογράφηση του μενού αυτόματης συμπλήρωσης του SaigonSafe που εμφανίζει έναν δημιουργημένο κωδικό πρόσβασης."
   },
   "updateInBitwarden": {
-    "message": "Ενημέρωση στο Bitwarden"
+    "message": "Ενημέρωση στο SaigonSafe"
   },
   "updateInBitwardenSlideDesc": {
-    "message": "Το Bitwarden θα σας ζητήσει στη συνέχεια να ενημερώσετε τον κωδικό πρόσβασης στον διαχειριστή κωδικών πρόσβασης.",
+    "message": "Το SaigonSafe θα σας ζητήσει στη συνέχεια να ενημερώσετε τον κωδικό πρόσβασης στον διαχειριστή κωδικών πρόσβασης.",
     "description": "Description of the update in Bitwarden slide on the at-risk password page carousel"
   },
   "updateInBitwardenSlideImgAltPeriod": {
-    "message": "Εικονογράφηση ειδοποίησης του Bitwarden που ζητά από τον χρήστη να ενημερώσει τη σύνδεση."
+    "message": "Εικονογράφηση ειδοποίησης του SaigonSafe που ζητά από τον χρήστη να ενημερώσει τη σύνδεση."
   },
   "turnOnAutofill": {
     "message": "Ενεργοποίηση αυτόματης συμπλήρωσης"
@@ -4345,10 +4345,10 @@
     "message": "Σφάλμα λήψης δεδομένων αυτόματης συμπλήρωσης"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Το Bitwarden δεν μπόρεσε να αποκρυπτογραφήσει το στοιχείο θησαυροφυλακίου που αναφέρεται παρακάτω. Επικοινωνήστε με την Υποστήριξη Πελατών του Bitwarden και δώστε το αναγνωριστικό στοιχείου παρακάτω για να δείτε αν μπορεί να ανακτηθεί."
+    "message": "Το SaigonSafe δεν μπόρεσε να αποκρυπτογραφήσει το στοιχείο θησαυροφυλακίου που αναφέρεται παρακάτω. Επικοινωνήστε με την Υποστήριξη Πελατών του SaigonSafe και δώστε το αναγνωριστικό στοιχείου παρακάτω για να δείτε αν μπορεί να ανακτηθεί."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Το Bitwarden δεν μπόρεσε να αποκρυπτογραφήσει τα στοιχεία θησαυροφυλακίου που αναφέρονται παρακάτω. Επικοινωνήστε με την Υποστήριξη Πελατών του Bitwarden και δώστε τα αναγνωριστικά στοιχείων παρακάτω για να δείτε αν μπορούν να ανακτηθούν."
+    "message": "Το SaigonSafe δεν μπόρεσε να αποκρυπτογραφήσει τα στοιχεία θησαυροφυλακίου που αναφέρονται παρακάτω. Επικοινωνήστε με την Υποστήριξη Πελατών του SaigonSafe και δώστε τα αναγνωριστικά στοιχείων παρακάτω για να δείτε αν μπορούν να ανακτηθούν."
   },
   "itemId": {
     "message": "ID στοιχείου",
@@ -4458,11 +4458,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Δημιουργήθηκε από το Bitwarden.",
+    "message": "Δημιουργήθηκε από το SaigonSafe.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "Ιστότοπος: $WEBSITE$. Δημιουργήθηκε από το Bitwarden.",
+    "message": "Ιστότοπος: $WEBSITE$. Δημιουργήθηκε από το SaigonSafe.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -4684,7 +4684,7 @@
     "message": "Μια ειδοποίηση έχει σταλεί στη συσκευή σας."
   },
   "notificationSentDevicePart1": {
-    "message": "Ξεκλειδώστε το Bitwarden στη συσκευή σας ή στην"
+    "message": "Ξεκλειδώστε το SaigonSafe στη συσκευή σας ή στην"
   },
   "notificationSentDeviceAnchor": {
     "message": "εφαρμογή web"
@@ -5184,15 +5184,15 @@
     "message": "Μετάβαση στο περιεχόμενο"
   },
   "bitwardenOverlayButton": {
-    "message": "Πλήκτρο μενού αυτόματης συμπλήρωσης Bitwarden",
+    "message": "Πλήκτρο μενού αυτόματης συμπλήρωσης SaigonSafe",
     "description": "Page title for the iframe containing the overlay button"
   },
   "toggleBitwardenVaultOverlay": {
-    "message": "Εναλλαγή ορατότητας μενού αυτόματης συμπλήρωσης Bitwarden",
+    "message": "Εναλλαγή ορατότητας μενού αυτόματης συμπλήρωσης SaigonSafe",
     "description": "Screen reader and tool tip label for the overlay button"
   },
   "bitwardenVault": {
-    "message": "Μενού αυτόματης συμπλήρωσης Bitwarden",
+    "message": "Μενού αυτόματης συμπλήρωσης SaigonSafe",
     "description": "Page title in overlay"
   },
   "unlockYourAccountToViewMatchingLogins": {
@@ -5264,7 +5264,7 @@
     "description": "Screen reader text (aria-label) for new identity button within inline menu"
   },
   "bitwardenOverlayMenuAvailable": {
-    "message": "Είναι διαθέσιμο το Bitwarden μενού αυτόματης συμπλήρωσης. Πατήστε το πλήκτρο κάτω βέλος για να επιλέξετε.",
+    "message": "Είναι διαθέσιμο το SaigonSafe μενού αυτόματης συμπλήρωσης. Πατήστε το πλήκτρο κάτω βέλος για να επιλέξετε.",
     "description": "Screen reader text for announcing when the overlay opens on the page"
   },
   "turnOn": {
@@ -5301,7 +5301,7 @@
     "message": "Import successful"
   },
   "importConfirmationBody": {
-    "message": "You’ve successfully imported $AMOUNT$ items into Bitwarden.",
+    "message": "You’ve successfully imported $AMOUNT$ items into SaigonSafe.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -5310,7 +5310,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "You’ve successfully imported 1 item into Bitwarden."
+    "message": "You’ve successfully imported 1 item into SaigonSafe."
   },
   "importConfirmationTipLabel": {
     "message": "Tip:"
@@ -5355,13 +5355,13 @@
     "message": "Something went wrong..."
   },
   "openingExtensionError": {
-    "message": "We had trouble opening the Bitwarden browser extension. Click the button to open it now."
+    "message": "We had trouble opening the SaigonSafe browser extension. Click the button to open it now."
   },
   "openExtension": {
     "message": "Open extension"
   },
   "openingExtensionToolbarErrorPart1": {
-    "message": "We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon ",
+    "message": "We had trouble opening the SaigonSafe browser extension. Open the SaigonSafe icon ",
     "description": "This will be used as part of a larger sentence, broken up to include the Bitwarden icon. The full sentence will read 'We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon [Bitwarden Icon] from the toolbar.'"
   },
   "openingExtensionToolbarErrorPart2": {
@@ -5707,7 +5707,7 @@
     "message": "Secure by design"
   },
   "importDataSecureByDesignBody": {
-    "message": "End-to-end encrypted handoff. Bitwarden never sees your $VENDOR$ login details.",
+    "message": "End-to-end encrypted handoff. SaigonSafe never sees your $VENDOR$ login details.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -5882,7 +5882,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "αρχείο εδώ στο Bitwarden.",
+    "message": "αρχείο εδώ στο SaigonSafe.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -6354,7 +6354,7 @@
     "message": "Log in with SSO"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Switch to the SSO sign-in page to finish importing into Bitwarden."
+    "message": "Switch to the SSO sign-in page to finish importing into SaigonSafe."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Encryption key transfer"
@@ -6579,7 +6579,7 @@
     "message": "Ενεργός λογαριασμός"
   },
   "bitwardenAccount": {
-    "message": "Λογαριασμός Bitwarden"
+    "message": "Λογαριασμός SaigonSafe"
   },
   "availableAccounts": {
     "message": "Διαθέσιμοι λογαριασμοί"
@@ -6625,7 +6625,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "Η ανίχνευση αντιστοιχίας URI είναι ο τρόπος με τον οποίο το Bitwarden προσδιορίζει τις προτάσεις αυτόματης συμπλήρωσης.",
+    "message": "Η ανίχνευση αντιστοιχίας URI είναι ο τρόπος με τον οποίο το SaigonSafe προσδιορίζει τις προτάσεις αυτόματης συμπλήρωσης.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -6669,15 +6669,15 @@
     "description": "Body content for dialog which asks if the user wants to proceed to the browser's keyboard shortcut settings page"
   },
   "overrideDefaultBrowserAutofillTitle": {
-    "message": "Να γίνει το Bitwarden ο προεπιλεγμένος διαχειριστής κωδικών πρόσβασης σας;",
+    "message": "Να γίνει το SaigonSafe ο προεπιλεγμένος διαχειριστής κωδικών πρόσβασης σας;",
     "description": "Dialog title facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutofillDescription": {
-    "message": "Η αγνόηση αυτής της επιλογής μπορεί να προκαλέσει συγκρούσεις μεταξύ του μενού αυτόματης συμπλήρωσης Bitwarden και του περιηγητή σας.",
+    "message": "Η αγνόηση αυτής της επιλογής μπορεί να προκαλέσει συγκρούσεις μεταξύ του μενού αυτόματης συμπλήρωσης SaigonSafe και του περιηγητή σας.",
     "description": "Dialog message facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutoFillSettings": {
-    "message": "Ορισμός του Bitwarden ως προεπιλεγμένου διαχειριστή κωδικών πρόσβασης",
+    "message": "Ορισμός του SaigonSafe ως προεπιλεγμένου διαχειριστή κωδικών πρόσβασης",
     "description": "Label for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerCalloutTitle": {
@@ -6685,7 +6685,7 @@
     "description": "Title for the callout that prompts users to set Bitwarden as their default password manager"
   },
   "defaultPasswordManagerCalloutDesc": {
-    "message": "Θα σας ζητηθεί να παραχωρήσετε άδεια στο πρόγραμμα περιήγησης $BROWSER$ για να ορίσετε το Bitwarden ως προεπιλεγμένο διαχειριστή κωδικών πρόσβασης.",
+    "message": "Θα σας ζητηθεί να παραχωρήσετε άδεια στο πρόγραμμα περιήγησης $BROWSER$ για να ορίσετε το SaigonSafe ως προεπιλεγμένο διαχειριστή κωδικών πρόσβασης.",
     "description": "Description for the callout that prompts users to set Bitwarden as their default password manager",
     "placeholders": {
       "browser": {
@@ -6695,11 +6695,11 @@
     }
   },
   "privacyPermissionAdditionNotGrantedTitle": {
-    "message": "Αδυναμία ορισμού του Bitwarden ως προεπιλεγμένου διαχειριστή κωδικών πρόσβασης",
+    "message": "Αδυναμία ορισμού του SaigonSafe ως προεπιλεγμένου διαχειριστή κωδικών πρόσβασης",
     "description": "Title for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "privacyPermissionAdditionNotGrantedDescription": {
-    "message": "Πρέπει να παραχωρήσετε δικαιώματα απορρήτου περιηγητή στο Bitwarden για να το ορίσετε ως προεπιλεγμένο διαχειριστή κωδικών πρόσβασης.",
+    "message": "Πρέπει να παραχωρήσετε δικαιώματα απορρήτου περιηγητή στο SaigonSafe για να το ορίσετε ως προεπιλεγμένο διαχειριστή κωδικών πρόσβασης.",
     "description": "Description for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "makeDefault": {
@@ -6707,10 +6707,10 @@
     "description": "Button text for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerPromptTitle": {
-    "message": "Ορίστε το Bitwarden ως τον προεπιλεγμένο διαχειριστή κωδικών πρόσβασης του προγράμματος περιήγησής σας"
+    "message": "Ορίστε το SaigonSafe ως τον προεπιλεγμένο διαχειριστή κωδικών πρόσβασης του προγράμματος περιήγησής σας"
   },
   "defaultPasswordManagerPromptTitleV2": {
-    "message": "Ορίστε το Bitwarden ως τον προεπιλεγμένο διαχειριστή κωδικών πρόσβασής σας",
+    "message": "Ορίστε το SaigonSafe ως τον προεπιλεγμένο διαχειριστή κωδικών πρόσβασής σας",
     "description": "Label for the setting to make Bitwarden the default password manager"
   },
   "defaultPasswordManagerSettingHintV2": {
@@ -6722,13 +6722,13 @@
     "description": "Link text to browser autofill settings in the default password manager setting hint."
   },
   "defaultPasswordManagerPromptStep2AfterAllow": {
-    "message": "από το μήνυμα του προγράμματος περιήγησης για να επιτρέψετε στο Bitwarden να αλλάζει τις ρυθμίσεις σας."
+    "message": "από το μήνυμα του προγράμματος περιήγησης για να επιτρέψετε στο SaigonSafe να αλλάζει τις ρυθμίσεις σας."
   },
   "defaultPasswordManagerPromptStep3": {
     "message": "Θα απενεργοποιήσουμε τον ενσωματωμένο διαχειριστή κωδικών πρόσβασης του προγράμματος περιήγησής σας ώστε να απολαμβάνετε μια ασφαλή εμπειρία σύνδεσης."
   },
   "defaultPasswordManagerSuccessToast": {
-    "message": "Το Bitwarden ορίστηκε ως ο προεπιλεγμένος διαχειριστής κωδικών πρόσβασης του προγράμματος περιήγησης"
+    "message": "Το SaigonSafe ορίστηκε ως ο προεπιλεγμένος διαχειριστής κωδικών πρόσβασης του προγράμματος περιήγησης"
   },
   "allow": {
     "message": "Να επιτρέπεται",
@@ -7136,16 +7136,16 @@
     "message": "Λήψη συνημμένου"
   },
   "downloadBitwarden": {
-    "message": "Λήψη του Bitwarden"
+    "message": "Λήψη του SaigonSafe"
   },
   "downloadBitwardenOnAllDevices": {
-    "message": "Λήψη του Bitwarden σε όλες τις συσκευές"
+    "message": "Λήψη του SaigonSafe σε όλες τις συσκευές"
   },
   "getTheMobileApp": {
     "message": "Αποκτήστε την εφαρμογή για κινητές συσκευές"
   },
   "getTheMobileAppDesc": {
-    "message": "Αποκτήστε πρόσβαση στους κωδικούς πρόσβασής σας εν κινήσει με την εφαρμογή του Bitwarden για κινητές συσκευές."
+    "message": "Αποκτήστε πρόσβαση στους κωδικούς πρόσβασής σας εν κινήσει με την εφαρμογή του SaigonSafe για κινητές συσκευές."
   },
   "getTheDesktopApp": {
     "message": "Αποκτήστε την εφαρμογή για υπολογιστές"
@@ -7700,10 +7700,10 @@
     "message": "Το βιομετρικό ξεκλείδωμα δεν είναι διαθέσιμο λόγω εσφαλμένων ρυθμίσεων αρχείων συστήματος."
   },
   "biometricsStatusHelptextDesktopDisconnected": {
-    "message": "Το βιομετρικό ξεκλείδωμα δεν είναι διαθέσιμο επειδή η εφαρμογή Bitwarden επιφάνειας εργασίας είναι κλειστή."
+    "message": "Το βιομετρικό ξεκλείδωμα δεν είναι διαθέσιμο επειδή η εφαρμογή SaigonSafe επιφάνειας εργασίας είναι κλειστή."
   },
   "biometricsStatusHelptextNotEnabledInDesktop": {
-    "message": "Το βιομετρικό ξεκλείδωμα δεν είναι διαθέσιμο επειδή δεν είναι ενεργοποιημένο για $EMAIL$ στην εφαρμογή Bitwarden desktop.",
+    "message": "Το βιομετρικό ξεκλείδωμα δεν είναι διαθέσιμο επειδή δεν είναι ενεργοποιημένο για $EMAIL$ στην εφαρμογή SaigonSafe desktop.",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -7735,7 +7735,7 @@
     "description": "Notification message for when a password has been regenerated"
   },
   "saveToBitwarden": {
-    "message": "Αποθήκευση στο Bitwarden",
+    "message": "Αποθήκευση στο SaigonSafe",
     "description": "Confirmation message for saving a login to Bitwarden"
   },
   "spaceCharacterDescriptor": {
@@ -7976,13 +7976,13 @@
     "message": "Use folders to organize vault items. They're just for you. No one else will see or use them."
   },
   "introCarouselLabel": {
-    "message": "Καλώς ορίσατε στο Bitwarden"
+    "message": "Καλώς ορίσατε στο SaigonSafe"
   },
   "securityPrioritized": {
     "message": "Με προτεραιότητα την ασφάλεια"
   },
   "securityPrioritizedBody": {
-    "message": "Αποθηκεύστε συνδέσεις, κάρτες και ταυτότητες στην ασφαλή θυρίδα σας. Το Bitwarden χρησιμοποιεί διατερματική κρυπτογράφηση μηδενικής γνώσης για να προστατεύει ό,τι είναι σημαντικό για εσάς."
+    "message": "Αποθηκεύστε συνδέσεις, κάρτες και ταυτότητες στην ασφαλή θυρίδα σας. Το SaigonSafe χρησιμοποιεί διατερματική κρυπτογράφηση μηδενικής γνώσης για να προστατεύει ό,τι είναι σημαντικό για εσάς."
   },
   "quickLogin": {
     "message": "Εύκολη και γρήγορη σύνδεση"
@@ -8000,7 +8000,7 @@
     "message": "Τα δεδομένα σας, όποτε και όπου τα χρειάζεστε"
   },
   "secureDevicesBody": {
-    "message": "Αποθηκεύστε απεριόριστους κωδικούς πρόσβασης σε απεριόριστες συσκευές με τις εφαρμογές του Bitwarden για υπολογιστές, κινητές συσκευές και προγράμματα περιήγησης."
+    "message": "Αποθηκεύστε απεριόριστους κωδικούς πρόσβασης σε απεριόριστες συσκευές με τις εφαρμογές του SaigonSafe για υπολογιστές, κινητές συσκευές και προγράμματα περιήγησης."
   },
   "nudgeBadgeAria": {
     "message": "1 ειδοποίηση"
@@ -8009,7 +8009,7 @@
     "message": "Εισαγωγή υπαρχόντων κωδικών πρόσβασης"
   },
   "emptyVaultNudgeBody": {
-    "message": "Χρησιμοποιήστε τον εισαγωγέα για να μεταφέρετε γρήγορα συνδέσεις στο Bitwarden χωρίς να τις προσθέτετε χειροκίνητα."
+    "message": "Χρησιμοποιήστε τον εισαγωγέα για να μεταφέρετε γρήγορα συνδέσεις στο SaigonSafe χωρίς να τις προσθέτετε χειροκίνητα."
   },
   "emptyVaultNudgeButton": {
     "message": "Εισαγωγή τώρα"
@@ -8128,7 +8128,7 @@
     "message": "Σχετικά με αυτήν τη ρύθμιση"
   },
   "permitCipherDetailsDescription": {
-    "message": "Το Bitwarden θα χρησιμοποιεί τα αποθηκευμένα URI σύνδεσης για να προσδιορίζει ποιο εικονίδιο ή URL αλλαγής κωδικού πρόσβασης θα χρησιμοποιείται, προκειμένου να βελτιώσει την εμπειρία σας. Δεν συλλέγονται, ούτε αποθηκεύονται, πληροφορίες όταν χρησιμοποιείτε αυτήν την υπηρεσία."
+    "message": "Το SaigonSafe θα χρησιμοποιεί τα αποθηκευμένα URI σύνδεσης για να προσδιορίζει ποιο εικονίδιο ή URL αλλαγής κωδικού πρόσβασης θα χρησιμοποιείται, προκειμένου να βελτιώσει την εμπειρία σας. Δεν συλλέγονται, ούτε αποθηκεύονται, πληροφορίες όταν χρησιμοποιείτε αυτήν την υπηρεσία."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "Προσθέτει 3 κουμπιά γρήγορης αντιγραφής δίπλα στα στοιχεία για αντιγραφή του ονόματος χρήστη, του κωδικού πρόσβασης ή του κωδικού επαλήθευσης στο πρόχειρο."
@@ -8137,7 +8137,7 @@
     "message": "Δεν έχετε δικαιώματα προβολής αυτής της σελίδας. Δοκιμάστε να συνδεθείτε με διαφορετικό λογαριασμό."
   },
   "wasmNotSupported": {
-    "message": "Το WebAssembly δεν υποστηρίζεται στο πρόγραμμα περιήγησής σας ή δεν είναι ενεργοποιημένο. Απαιτείται WebAssembly για τη χρήση της εφαρμογής Bitwarden.",
+    "message": "Το WebAssembly δεν υποστηρίζεται στο πρόγραμμα περιήγησής σας ή δεν είναι ενεργοποιημένο. Απαιτείται WebAssembly για τη χρήση της εφαρμογής SaigonSafe.",
     "description": "'WebAssembly' is a technical term and should not be translated."
   },
   "showMore": {
@@ -8225,7 +8225,7 @@
     "message": "Σφάλμα: Αδυναμία αποκρυπτογράφησης"
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "Ο οργανισμός σας δεν χρησιμοποιεί πλέον κύριους κωδικούς πρόσβασης για σύνδεση στο Bitwarden. Για να συνεχίσετε, επαληθεύστε τον οργανισμό και τον τομέα."
+    "message": "Ο οργανισμός σας δεν χρησιμοποιεί πλέον κύριους κωδικούς πρόσβασης για σύνδεση στο SaigonSafe. Για να συνεχίσετε, επαληθεύστε τον οργανισμό και τον τομέα."
   },
   "continueWithLogIn": {
     "message": "Συνεχίστε με σύνδεση"
@@ -8311,7 +8311,7 @@
     "message": "Ορίστε μια μέθοδο ξεκλειδώματος για να αλλάξετε την ενέργεια χρονικού ορίου"
   },
   "sessionTimeoutSuppressedByConnectedDevice": {
-    "message": "Διαχειρίζεται από την εφαρμογή Bitwarden desktop. Ανοίξτε την εφαρμογή desktop για επεξεργασία."
+    "message": "Διαχειρίζεται από την εφαρμογή SaigonSafe desktop. Ανοίξτε την εφαρμογή desktop για επεξεργασία."
   },
   "percentageCompleted": {
     "message": "$PERCENT$% ολοκληρωμένο",
@@ -8429,7 +8429,7 @@
     "message": "Synchronize unlock with desktop"
   },
   "syncUnlockWithDesktopDescription1": {
-    "message": "The Bitwarden browser extension and desktop app lock and unlock together. Biometrics will be used if available."
+    "message": "The SaigonSafe browser extension and desktop app lock and unlock together. Biometrics will be used if available."
   },
   "sharedUnlockUnavailableUntrustedDevice": {
     "message": "Το κοινόχρηστο ξεκλείδωμα δεν είναι διαθέσιμο επειδή επιλέξατε να μην θυμάστε αυτή τη συσκευή. Για να ενεργοποιήσετε αυτή τη ρύθμιση, δοκιμάστε να συνδεθείτε ξανά."
@@ -8438,13 +8438,13 @@
     "message": "Απαιτείται νέα άδεια"
   },
   "sharedUnlockDesktopPermissionDesc": {
-    "message": "Για να χρησιμοποιήσετε το κοινόχρηστο ξεκλείδωμα, το Bitwarden χρειάζεται άδεια επικοινωνίας με την εφαρμογή desktop. Όταν συνεχίσετε, το πρόγραμμα περιήγησής σας θα σας ζητήσει να το εγκρίνετε."
+    "message": "Για να χρησιμοποιήσετε το κοινόχρηστο ξεκλείδωμα, το SaigonSafe χρειάζεται άδεια επικοινωνίας με την εφαρμογή desktop. Όταν συνεχίσετε, το πρόγραμμα περιήγησής σας θα σας ζητήσει να το εγκρίνετε."
   },
   "sharedUnlockDesktopPermissionWarning": {
-    "message": "Το Bitwarden θα κλειδώσει και θα επαναφορτωθεί. Αφού εγκρίνετε, η επέκταση επαναφορτώνεται και θα κλειδώσει το θησαυροφυλάκιό σας."
+    "message": "Το SaigonSafe θα κλειδώσει και θα επαναφορτωθεί. Αφού εγκρίνετε, η επέκταση επαναφορτώνεται και θα κλειδώσει το θησαυροφυλάκιό σας."
   },
   "biometricPermissionDesc": {
-    "message": "Για να χρησιμοποιήσετε βιομετρικό ξεκλείδωμα, το Bitwarden χρειάζεται άδεια επικοινωνίας με την εφαρμογή desktop. Όταν συνεχίσετε, το πρόγραμμα περιήγησής σας θα σας ζητήσει να το εγκρίνετε."
+    "message": "Για να χρησιμοποιήσετε βιομετρικό ξεκλείδωμα, το SaigonSafe χρειάζεται άδεια επικοινωνίας με την εφαρμογή desktop. Όταν συνεχίσετε, το πρόγραμμα περιήγησής σας θα σας ζητήσει να το εγκρίνετε."
   },
   "enterMonth": {
     "message": "Εισαγάγετε μήνα."
@@ -8947,15 +8947,15 @@
     "message": "Unable to determine item ID"
   },
   "newExperienceDialogTitle": {
-    "message": "Το Bitwarden διαθέτει νέα εμφάνιση",
+    "message": "Το SaigonSafe διαθέτει νέα εμφάνιση",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Better experience, same trusted security. The Bitwarden vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
+    "message": "Better experience, same trusted security. The SaigonSafe vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "Μια προεπισκόπηση της ανασχεδιασμένης θυρίδας του Bitwarden.",
+    "message": "Μια προεπισκόπηση της ανασχεδιασμένης θυρίδας του SaigonSafe.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {

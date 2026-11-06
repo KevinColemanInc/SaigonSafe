@@ -15,9 +15,8 @@ import {
   computed,
 } from "@angular/core";
 import { toObservable } from "@angular/core/rxjs-interop";
-import { Observable, switchMap } from "rxjs";
+import { Observable, of, switchMap } from "rxjs";
 
-import { PremiumBadgeComponent } from "@bitwarden/angular/billing/components/premium-badge";
 import { JslibModule } from "@bitwarden/angular/jslib.module";
 import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions";
 import { EventCollectionService, EventType } from "@bitwarden/common/dirt/event-logs";
@@ -98,7 +97,6 @@ type TotpCodeValues = {
     BitTotpCountdownComponent,
     ReadOnlyCipherCardComponent,
     LinkModule,
-    PremiumBadgeComponent,
     BadgeComponent,
   ],
 })
@@ -132,10 +130,10 @@ export class LoginCredentialsViewComponent implements OnChanges {
 
   readonly activeUserId$ = toObservable(this.activeUserId);
 
-  isPremium$: Observable<boolean> = this.activeUserId$.pipe(
+  canUseTotp$: Observable<boolean> = this.activeUserId$.pipe(
     switchMap((userId) => {
       if (userId) {
-        return this.billingAccountProfileStateService.hasPremiumFromAnySource$(userId);
+        return of(true);
       } else {
         return this.hasAnonymousPremium$;
       }

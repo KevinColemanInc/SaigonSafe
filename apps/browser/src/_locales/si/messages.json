@@ -1,20 +1,20 @@
 {
   "appName": {
-    "message": "බිට්වාඩන්"
+    "message": "SaigonSafe"
   },
   "appLogoLabel": {
-    "message": "Bitwarden ලාංඡනය"
+    "message": "SaigonSafe ලාංඡනය"
   },
   "extName": {
-    "message": "Bitwarden මුරපද කළමනාකරු",
+    "message": "SaigonSafe",
     "description": "Extension name, MUST be less than 40 characters (Safari restriction)"
   },
   "extNameBeta": {
-    "message": "Bitwarden මුරපද කළමනාකරු බීටා",
+    "message": "SaigonSafe මුරපද කළමනාකරු බීටා",
     "description": "Extension name for the beta channel, MUST be less than 40 characters (Safari restriction)"
   },
   "extDesc": {
-    "message": "නිවසේ, කාර්යාලයේ, හෝ ගමනේදී, Bitwarden ඔබේ සියලු මුරපද, පාස්කී සහ සංවේදී තොරතුරු පහසුවෙන් ආරක්ෂා කරයි",
+    "message": "නිවසේ, කාර්යාලයේ, හෝ ගමනේදී, SaigonSafe ඔබේ සියලු මුරපද, පාස්කී සහ සංවේදී තොරතුරු පහසුවෙන් ආරක්ෂා කරයි",
     "description": "Extension description, MUST be less than 112 characters (Safari restriction)"
   },
   "loginOrCreateNewAccount": {
@@ -27,13 +27,13 @@
     "message": "ගිණුමක් සාදන්න"
   },
   "welcomeToBitwarden": {
-    "message": "Welcome to Bitwarden"
+    "message": "Welcome to SaigonSafe"
   },
   "createYourAccountOrLogIn": {
     "message": "Create your account or log in"
   },
   "newToBitwarden": {
-    "message": "Bitwarden සඳහා අලුත්ද?"
+    "message": "SaigonSafe සඳහා අලුත්ද?"
   },
   "logInWithPasskey": {
     "message": "පාස්කී සමඟ පිවිසෙන්න"
@@ -330,19 +330,19 @@
     "message": "වෙබ් යෙදුමට ඉදිරියට යන්නද?"
   },
   "continueToWebAppDesc": {
-    "message": "වෙබ් යෙදුමේ ඔබේ Bitwarden ගිණුමේ තවත් විශේෂාංග ගවේෂණය කරන්න."
+    "message": "වෙබ් යෙදුමේ ඔබේ SaigonSafe ගිණුමේ තවත් විශේෂාංග ගවේෂණය කරන්න."
   },
   "continueToHelpCenter": {
     "message": "උපකාර මධ්‍යස්ථානයට ඉදිරියට යන්නද?"
   },
   "continueToHelpCenterDesc": {
-    "message": "Bitwarden භාවිතා කරන ආකාරය ගැන උපකාර මධ්‍යස්ථානයේදී තවත් දැනගන්න."
+    "message": "SaigonSafe භාවිතා කරන ආකාරය ගැන උපකාර මධ්‍යස්ථානයේදී තවත් දැනගන්න."
   },
   "continueToBrowserExtensionStore": {
     "message": "බ්‍රවුසර දිගු වෙළඳසැලට ඉදිරියට යන්නද?"
   },
   "continueToBrowserExtensionStoreDesc": {
-    "message": "Bitwarden ඔවුන්ට සුදුසු දැයි දැනගැනීමට අන් අයට උදව් කරන්න. ඔබේ බ්‍රවුසරයේ දිගු වෙළඳසැලට පිවිස ශ්‍රේණිගත කිරීමක් තබන්න."
+    "message": "SaigonSafe ඔවුන්ට සුදුසු දැයි දැනගැනීමට අන් අයට උදව් කරන්න. ඔබේ බ්‍රවුසරයේ දිගු වෙළඳසැලට පිවිස ශ්‍රේණිගත කිරීමක් තබන්න."
   },
   "fingerprintPhrase": {
     "message": "ඇඟිලි සලකුණු වාක්ය ඛණ්ඩය",
@@ -359,13 +359,13 @@
     "message": "නික්මෙන්න"
   },
   "aboutBitwarden": {
-    "message": "Bitwarden ගැන"
+    "message": "SaigonSafe ගැන"
   },
   "about": {
     "message": "පිලිබඳව"
   },
   "moreFromBitwarden": {
-    "message": "Bitwarden වෙතින් තවත්"
+    "message": "SaigonSafe වෙතින් තවත්"
   },
   "continueToBitwardenDotCom": {
     "message": "bitwarden.com වෙත ඉදිරියට යන්නද?"
@@ -484,13 +484,13 @@
     "message": "උදව් සහ ප්රතිපෝෂණ"
   },
   "helpCenter": {
-    "message": "Bitwarden උපකාර මධ්‍යස්ථානය"
+    "message": "SaigonSafe උපකාර මධ්‍යස්ථානය"
   },
   "communityForums": {
-    "message": "Bitwarden ප්‍රජා සංසද ගවේෂණය කරන්න"
+    "message": "SaigonSafe ප්‍රජා සංසද ගවේෂණය කරන්න"
   },
   "contactSupport": {
-    "message": "Bitwarden සහාය අමතන්න"
+    "message": "SaigonSafe සහාය අමතන්න"
   },
   "sync": {
     "message": "සමමුහූර්තනය"
@@ -512,7 +512,7 @@
     "message": "ඔබේ පිවිසුම් සඳහා ශක්තිමත්, අද්විතීය මුරපද ස්වයංක්රීයව ජනනය කරන්න."
   },
   "bitWebVaultApp": {
-    "message": "Bitwarden වෙබ් යෙදුම"
+    "message": "SaigonSafe වෙබ් යෙදුම"
   },
   "select": {
     "message": "තෝරන්න"
@@ -1107,10 +1107,10 @@
     "message": "පියවර 2 සත්‍යාපනය බාධාවකින් තොර කරන්න"
   },
   "totpHelper": {
-    "message": "Bitwarden හට පියවර 2 සත්‍යාපන කේත ගබඩා කිරීමට සහ පිරවීමට හැක. යතුර පිටපත් කර මෙම ක්ෂේත්‍රයට අලවන්න."
+    "message": "SaigonSafe හට පියවර 2 සත්‍යාපන කේත ගබඩා කිරීමට සහ පිරවීමට හැක. යතුර පිටපත් කර මෙම ක්ෂේත්‍රයට අලවන්න."
   },
   "totpHelperWithCapture": {
-    "message": "Bitwarden හට පියවර 2 සත්‍යාපන කේත ගබඩා කිරීමට සහ පිරවීමට හැක. මෙම වෙබ් අඩවියේ සත්‍යාපන QR කේතයේ තිර රුවක් ගැනීමට කැමරා නිරූපකය තෝරන්න, නැතහොත් යතුර පිටපත් කර මෙම ක්ෂේත්‍රයට අලවන්න."
+    "message": "SaigonSafe හට පියවර 2 සත්‍යාපන කේත ගබඩා කිරීමට සහ පිරවීමට හැක. මෙම වෙබ් අඩවියේ සත්‍යාපන QR කේතයේ තිර රුවක් ගැනීමට කැමරා නිරූපකය තෝරන්න, නැතහොත් යතුර පිටපත් කර මෙම ක්ෂේත්‍රයට අලවන්න."
   },
   "learnMoreAboutAuthenticators": {
     "message": "සත්‍යාපක ගැන තවත් දැනගන්න"
@@ -1200,7 +1200,7 @@
     "message": "ආරක්ෂක යතුරක්, සත්යාපන යෙදුම, කෙටි පණිවුඩ, දුරකථන ඇමතුමක් හෝ විද්යුත් තැපෑල වැනි වෙනත් උපාංගයක් සමඟ ඔබේ පිවිසුම සත්යාපනය කිරීමට ඔබට අවශ්ය වීමෙන් ද්වි-පියවර පිවිසුම ඔබගේ ගිණුම වඩාත් සුරක්ෂිත කරයි. බිට්වොන්.com වෙබ් සුරක්ෂිතාගාරයේ ද්වි-පියවර පිවිසුම සක්රීය කළ හැකිය. ඔබට දැන් වෙබ් අඩවියට පිවිසීමට අවශ්යද?"
   },
   "twoStepLoginConfirmationContent": {
-    "message": "Bitwarden වෙබ් යෙදුමේ පියවර දෙකේ පිවිසුම සකසා ඔබේ ගිණුම වඩාත් ආරක්ෂිත කරන්න."
+    "message": "SaigonSafe වෙබ් යෙදුමේ පියවර දෙකේ පිවිසුම සකසා ඔබේ ගිණුම වඩාත් ආරක්ෂිත කරන්න."
   },
   "twoStepLoginConfirmationTitle": {
     "message": "වෙබ් යෙදුමට ඉදිරියට යන්නද?"
@@ -1359,7 +1359,7 @@
     "message": "සැකසුමට පනින්න"
   },
   "notificationAddDesc": {
-    "message": "Bitwarden ඔබ වෙනුවෙන් මෙම මුරපදය මතක තබා ගත යුතුද?"
+    "message": "SaigonSafe ඔබ වෙනුවෙන් මෙම මුරපදය මතක තබා ගත යුතුද?"
   },
   "notificationAddSave": {
     "message": "සුරකින්න"
@@ -1395,11 +1395,11 @@
     }
   },
   "notificationLoginSaveConfirmation": {
-    "message": "Bitwarden වෙත සුරකින ලදී.",
+    "message": "SaigonSafe වෙත සුරකින ලදී.",
     "description": "Shown to user after item is saved."
   },
   "notificationLoginUpdatedConfirmation": {
-    "message": "Bitwarden හි යාවත්කාලීන කරන ලදී.",
+    "message": "SaigonSafe හි යාවත්කාලීන කරන ලදී.",
     "description": "Shown to user after item is updated."
   },
   "selectItemAriaLabel": {
@@ -1497,13 +1497,13 @@
     "message": "නව පාස්කී සුරැකීමට හෝ ඔබේ භාණ්ඩාගාරයේ ගබඩා කර ඇති පාස්කී සමඟ පිවිසීමට අසන්න. පිවිසී ඇති සියලු ගිණුම් සඳහා අදාළ වේ."
   },
   "notificationChangeDesc": {
-    "message": "Bitwarden හි මෙම මුරපදය යාවත්කාලීන කිරීමට ඔබට අවශ්යද?"
+    "message": "SaigonSafe හි මෙම මුරපදය යාවත්කාලීන කිරීමට ඔබට අවශ්යද?"
   },
   "notificationChangeSave": {
     "message": "යාවත්කාල"
   },
   "notificationUnlockDesc": {
-    "message": "ස්වයං පිරවුම් ඉල්ලීම සම්පූර්ණ කිරීමට ඔබේ Bitwarden භාණ්ඩාගාරය අගුළු හරින්න."
+    "message": "ස්වයං පිරවුම් ඉල්ලීම සම්පූර්ණ කිරීමට ඔබේ SaigonSafe භාණ්ඩාගාරය අගුළු හරින්න."
   },
   "notificationUnlock": {
     "message": "අගුළු හරින්න"
@@ -1801,10 +1801,10 @@
     "message": "මෙම ගොනුව අපනයනය කිරීමට සහ ආනයනය කිරීමට මෙම මුරපදය භාවිතා කරනු ලැබේ"
   },
   "accountRestrictedOptionDescription": {
-    "message": "ඔබේ ගිණුමේ පරිශීලක නාමය සහ ප්‍රධාන මුරපදයෙන් ලබාගත් ඔබේ ගිණුම් සංකේතන යතුර භාවිතා කර අපනයනය සංකේතනය කර ආනයනය වත්මන් Bitwarden ගිණුමට පමණක් සීමා කරන්න."
+    "message": "ඔබේ ගිණුමේ පරිශීලක නාමය සහ ප්‍රධාන මුරපදයෙන් ලබාගත් ඔබේ ගිණුම් සංකේතන යතුර භාවිතා කර අපනයනය සංකේතනය කර ආනයනය වත්මන් SaigonSafe ගිණුමට පමණක් සීමා කරන්න."
   },
   "passwordProtectedOptionDescription": {
-    "message": "අපනයනය සංකේතනය කිරීමට ගොනු මුරපදයක් සකසා විග්‍රහ කිරීම සඳහා මුරපදය භාවිතා කර ඕනෑම Bitwarden ගිණුමකට ආනයනය කරන්න."
+    "message": "අපනයනය සංකේතනය කිරීමට ගොනු මුරපදයක් සකසා විග්‍රහ කිරීම සඳහා මුරපදය භාවිතා කර ඕනෑම SaigonSafe ගිණුමකට ආනයනය කරන්න."
   },
   "exportTypeHeading": {
     "message": "අපනයන වර්ගය"
@@ -1833,7 +1833,7 @@
     "message": "මෙම අපනයනය ඔබගේ ගිණුමේ ගුප්තකේතන යතුර භාවිතා කරමින් ඔබගේ දත්ත සංකේතනය කරයි. ඔබ කවදා හෝ ඔබගේ ගිණුමේ ගුප්තකේතන යතුර භ්රමණය කරන්නේ නම්, ඔබට මෙම අපනයන ගොනුව විකේතනය කිරීමට නොහැකි වනු ඇති බැවින් ඔබ නැවත අපනයනය කළ යුතුය."
   },
   "encExportAccountWarningDesc": {
-    "message": "ගිණුම් සංකේතාංකන යතුරු එක් එක් Bitwarden පරිශීලක ගිණුමට අද්විතීය වේ, එබැවින් ඔබට සංකේතාත්මක අපනයනයක් වෙනත් ගිණුමකට ආනයනය කළ නොහැක."
+    "message": "ගිණුම් සංකේතාංකන යතුරු එක් එක් SaigonSafe පරිශීලක ගිණුමට අද්විතීය වේ, එබැවින් ඔබට සංකේතාත්මක අපනයනයක් වෙනත් ගිණුමකට ආනයනය කළ නොහැක."
   },
   "exportMasterPassword": {
     "message": "ඔබගේ සුරක්ෂිතාගාරය දත්ත අපනයනය කිරීමට ඔබගේ ප්රධාන මුරපදය ඇතුලත් කරන්න."
@@ -2059,7 +2059,7 @@
     "message": "වාරික මිලදී"
   },
   "premiumPurchaseAlertV2": {
-    "message": "ඔබට Bitwarden වෙබ් යෙදුමේ ඔබේ ගිණුම් සැකසුම්වලින් Premium මිලදී ගත හැක."
+    "message": "ඔබට SaigonSafe වෙබ් යෙදුමේ ඔබේ ගිණුම් සැකසුම්වලින් Premium මිලදී ගත හැක."
   },
   "premiumFeatures": {
     "message": "Premium වෙත උත්ශ්‍රේණි කර ලබාගන්න:"
@@ -2165,7 +2165,7 @@
     "message": "සත්යාපන යෙදුම"
   },
   "authenticatorAppDescV2": {
-    "message": "Bitwarden Authenticator වැනි සත්‍යාපක යෙදුමකින් උත්පාදනය කළ කේතයක් ඇතුළත් කරන්න.",
+    "message": "SaigonSafe Authenticator වැනි සත්‍යාපක යෙදුමකින් උත්පාදනය කළ කේතයක් ඇතුළත් කරන්න.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -2198,7 +2198,7 @@
     "message": "ස්වයං සත්කාරක පරිසරය"
   },
   "selfHostedBaseUrlHint": {
-    "message": "ඔබේ පරිශ්‍රයේ සත්කාරක Bitwarden ස්ථාපනයේ මූලික URL නිශ්චිත කරන්න. උදාහරණය: https://bitwarden.company.com"
+    "message": "ඔබේ පරිශ්‍රයේ සත්කාරක SaigonSafe ස්ථාපනයේ මූලික URL නිශ්චිත කරන්න. උදාහරණය: https://bitwarden.company.com"
   },
   "selfHostedCustomEnvHeader": {
     "message": "උසස් වින්‍යාසය සඳහා, ඔබට එක් එක් සේවාවේ මූලික URL ස්වාධීනව නිශ්චිත කළ හැක."
@@ -2251,7 +2251,7 @@
     "message": "ස්වයං පිරවුම් යෝජනා පහසුවෙන් සොයන්න"
   },
   "autofillSpotlightDesc": {
-    "message": "Bitwarden සමඟ ගැටුම් නොවන පරිදි ඔබේ බ්‍රවුසරයේ ස්වයං පිරවුම් සැකසුම් ක්‍රියාවිරහිත කරන්න."
+    "message": "SaigonSafe සමඟ ගැටුම් නොවන පරිදි ඔබේ බ්‍රවුසරයේ ස්වයං පිරවුම් සැකසුම් ක්‍රියාවිරහිත කරන්න."
   },
   "turnOffBrowserAutofill": {
     "message": "$BROWSER$ ස්වයං පිරවුම ක්‍රියාවිරහිත කරන්න",
@@ -2308,7 +2308,7 @@
     "message": "පෝරම ක්ෂේත්‍රවල ස්වයං පිරවුම් යෝජනා පෙන්වන්න"
   },
   "howDoesBitwardenProtectFromPhishing": {
-    "message": "Bitwarden ඔබේ දත්ත ෆිෂින් වලින් ආරක්ෂා කරන්නේ කෙසේද?"
+    "message": "SaigonSafe ඔබේ දත්ත ෆිෂින් වලින් ආරක්ෂා කරන්නේ කෙසේද?"
   },
   "currentWebsite": {
     "message": "වත්මන් වෙබ් අඩවිය"
@@ -3241,7 +3241,7 @@
     "message": "දුර්වල මාස්ටර් මුරපදය"
   },
   "weakMasterPasswordDesc": {
-    "message": "ඔබ තෝරාගත් ප්රධාන මුරපදය දුර්වලයි. ඔබේ Bitwarden ගිණුම නිසි ලෙස ආරක්ෂා කිරීම සඳහා ඔබ ශක්තිමත් ප්රධාන මුරපදයක් (හෝ passphrase) භාවිතා කළ යුතුය. ඔබට මෙම ප්රධාන මුරපදය භාවිතා කිරීමට අවශ්ය බව ඔබට විශ්වාසද?"
+    "message": "ඔබ තෝරාගත් ප්රධාන මුරපදය දුර්වලයි. ඔබේ SaigonSafe ගිණුම නිසි ලෙස ආරක්ෂා කිරීම සඳහා ඔබ ශක්තිමත් ප්රධාන මුරපදයක් (හෝ passphrase) භාවිතා කළ යුතුය. ඔබට මෙම ප්රධාන මුරපදය භාවිතා කිරීමට අවශ්ය බව ඔබට විශ්වාසද?"
   },
   "rotateAccountEncKey": {
     "message": "මගේ ගිණුමේ සංකේතන යතුර ද කරකවන්න"
@@ -3253,7 +3253,7 @@
     "message": "ඔබට ඔබේ ගිණුමේ සංකේතන යතුර කරකවීමට අවශ්‍යද?"
   },
   "updateEncryptionKeyWarning": {
-    "message": "ඔබේ සංකේතන යතුර යාවත්කාලීන කිරීමෙන් පසු, ඔබ දැනට භාවිතා කරන සියලු Bitwarden යෙදුම්වලින් (ජංගම යෙදුම හෝ බ්‍රවුසර දිගු වැනි) පිටවී නැවත පිවිසිය යුතුය. පිටවී නැවත පිවිසීමට අපොහොසත් වීම (එය ඔබේ නව සංකේතන යතුර බාගනී) දත්ත දූෂණයට හේතු විය හැක. අපි ඔබව ස්වයංක්‍රීයව පිටවීමට උත්සාහ කරමු, කෙසේ වෙතත්, එය ප්‍රමාද විය හැක."
+    "message": "ඔබේ සංකේතන යතුර යාවත්කාලීන කිරීමෙන් පසු, ඔබ දැනට භාවිතා කරන සියලු SaigonSafe යෙදුම්වලින් (ජංගම යෙදුම හෝ බ්‍රවුසර දිගු වැනි) පිටවී නැවත පිවිසිය යුතුය. පිටවී නැවත පිවිසීමට අපොහොසත් වීම (එය ඔබේ නව සංකේතන යතුර බාගනී) දත්ත දූෂණයට හේතු විය හැක. අපි ඔබව ස්වයංක්‍රීයව පිටවීමට උත්සාහ කරමු, කෙසේ වෙතත්, එය ප්‍රමාද විය හැක."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "ඔබ සුරකින ලද ඕනෑම ගිණුමට සීමා කළ අපනයනයක් වලංගු නොවනු ඇත."
@@ -3284,7 +3284,7 @@
     "message": "බිට්වර්ඩන් අගුළු ඇරීමට ඔබේ PIN අංකය කේතය සකසන්න. ඔබ කවදා හෝ යෙදුමෙන් සම්පූර්ණයෙන්ම පුරනය වී ඇත්නම් ඔබගේ PIN සැකසුම් නැවත සකසනු ඇත."
   },
   "setPinCode": {
-    "message": "Bitwarden අගුළු හැරීමට ඔබට මෙම PIN භාවිතා කළ හැක. ඔබ කිසිදා යෙදුමෙන් සම්පූර්ණයෙන් පිටවුවහොත් ඔබේ PIN නැවත සකසනු ලැබේ."
+    "message": "SaigonSafe අගුළු හැරීමට ඔබට මෙම PIN භාවිතා කළ හැක. ඔබ කිසිදා යෙදුමෙන් සම්පූර්ණයෙන් පිටවුවහොත් ඔබේ PIN නැවත සකසනු ලැබේ."
   },
   "pinRequired": {
     "message": "PIN කේතය අවශ්ය වේ."
@@ -3305,7 +3305,7 @@
     "message": "ඩෙස්ක්ටොප් සිට තහවුරු කිරීම බලාපොරොත්තුවෙන්"
   },
   "awaitDesktopDesc": {
-    "message": "බ්රව්සරය සඳහා biometrics සක්රීය කිරීම සඳහා Bitwarden ඩෙස්ක්ටොප් යෙදුමේ biometrics භාවිතා කිරීම තහවුරු කරන්න."
+    "message": "බ්රව්සරය සඳහා biometrics සක්රීය කිරීම සඳහා SaigonSafe ඩෙස්ක්ටොප් යෙදුමේ biometrics භාවිතා කිරීම තහවුරු කරන්න."
   },
   "lockWithMasterPassOnRestart": {
     "message": "බ්රව්සරය නැවත ආරම්භ මත ප්රධාන මුරපදය සමග අගුළු"
@@ -3420,7 +3420,7 @@
     "message": "පෝරමය ඔබේ සුරකින ලද පිවිසුමේ URI ට වඩා වෙනස් වසමකින් සත්කාරකත්වය දක්වයි. කෙසේ වෙතත් ස්වයං පිරවීමට OK තෝරන්න, නැතහොත් නැවැත්වීමට Cancel තෝරන්න."
   },
   "autofillIframeWarningTip": {
-    "message": "අනාගතයේදී මෙම අවවාදය වළක්වා ගැනීමට, මෙම URI, $HOSTNAME$, මෙම අඩවිය සඳහා ඔබේ Bitwarden පිවිසුම් අයිතමයට සුරකින්න.",
+    "message": "අනාගතයේදී මෙම අවවාදය වළක්වා ගැනීමට, මෙම URI, $HOSTNAME$, මෙම අඩවිය සඳහා ඔබේ SaigonSafe පිවිසුම් අයිතමයට සුරකින්න.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -3429,7 +3429,7 @@
     }
   },
   "topLayerHijackWarning": {
-    "message": "මෙම පිටුව Bitwarden අත්දැකීමට බාධා කරයි. ආරක්ෂක පියවරක් ලෙස Bitwarden ඉන්ලයින් මෙනුව තාවකාලිකව අක්‍රීය කර ඇත."
+    "message": "මෙම පිටුව SaigonSafe අත්දැකීමට බාධා කරයි. ආරක්ෂක පියවරක් ලෙස SaigonSafe ඉන්ලයින් මෙනුව තාවකාලිකව අක්‍රීය කර ඇත."
   },
   "setMasterPassword": {
     "message": "මාස්ටර් මුරපදය සකසන්න"
@@ -3591,7 +3591,7 @@
     "message": "ජෛවමිතික අසාර්ථක විය"
   },
   "biometricsFailedDesc": {
-    "message": "ජෛවමිතික සම්පූර්ණ කළ නොහැක, ප්‍රධාන මුරපදයක් භාවිතා කිරීම හෝ පිටවීම සලකා බලන්න. මෙය දිගටම පවතී නම්, කරුණාකර Bitwarden සහාය අමතන්න."
+    "message": "ජෛවමිතික සම්පූර්ණ කළ නොහැක, ප්‍රධාන මුරපදයක් භාවිතා කිරීම හෝ පිටවීම සලකා බලන්න. මෙය දිගටම පවතී නම්, කරුණාකර SaigonSafe සහාය අමතන්න."
   },
   "nativeMessagingPermissionErrorTitle": {
     "message": "අවසර ලබා දී නැත"
@@ -3766,24 +3766,24 @@
     "message": "අවදානම් පිවිසුම් ලැයිස්තුවක නිදර්ශනය."
   },
   "welcomeDialogGraphicAlt": {
-    "message": "Bitwarden භාණ්ඩාගාර පිටුවේ පිරිසැලසුමේ නිදර්ශනය."
+    "message": "SaigonSafe භාණ්ඩාගාර පිටුවේ පිරිසැලසුමේ නිදර්ශනය."
   },
   "generatePasswordSlideDesc": {
-    "message": "අවදානම් අඩවියේ Bitwarden ස්වයං පිරවුම් මෙනුව සමඟ ශක්තිමත්, අනන්‍ය මුරපදයක් ඉක්මනින් උත්පාදනය කරන්න.",
+    "message": "අවදානම් අඩවියේ SaigonSafe ස්වයං පිරවුම් මෙනුව සමඟ ශක්තිමත්, අනන්‍ය මුරපදයක් ඉක්මනින් උත්පාදනය කරන්න.",
     "description": "Description of the generate password slide on the at-risk password page carousel"
   },
   "generatePasswordSlideImgAltPeriod": {
-    "message": "උත්පාදිත මුරපදයක් පෙන්වන Bitwarden ස්වයං පිරවුම් මෙනුවේ නිදර්ශනය."
+    "message": "උත්පාදිත මුරපදයක් පෙන්වන SaigonSafe ස්වයං පිරවුම් මෙනුවේ නිදර්ශනය."
   },
   "updateInBitwarden": {
-    "message": "Bitwarden හි යාවත්කාලීන කරන්න"
+    "message": "SaigonSafe හි යාවත්කාලීන කරන්න"
   },
   "updateInBitwardenSlideDesc": {
-    "message": "ඉන්පසු Bitwarden මුරපද කළමනාකරු තුළ මුරපදය යාවත්කාලීන කිරීමට ඔබට විමසයි.",
+    "message": "ඉන්පසු SaigonSafe මුරපද කළමනාකරු තුළ මුරපදය යාවත්කාලීන කිරීමට ඔබට විමසයි.",
     "description": "Description of the update in Bitwarden slide on the at-risk password page carousel"
   },
   "updateInBitwardenSlideImgAltPeriod": {
-    "message": "පිවිසුම යාවත්කාලීන කිරීමට පරිශීලකයාට විමසන Bitwarden දැනුම්දීමක නිදර්ශනය."
+    "message": "පිවිසුම යාවත්කාලීන කිරීමට පරිශීලකයාට විමසන SaigonSafe දැනුම්දීමක නිදර්ශනය."
   },
   "turnOnAutofill": {
     "message": "ස්වයං පිරවුම ක්‍රියාත්මක කරන්න"
@@ -4345,10 +4345,10 @@
     "message": "ස්වයං පිරවුම් දත්ත ලබා ගැනීමේ දෝෂයක්"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Bitwarden පහත ලැයිස්තුගත කර ඇති භාණ්ඩාගාර අයිතමය විග්‍රහ කළ නොහැකි විය. එය ප්‍රතිසාධනය කළ හැකිද යන්න බැලීමට Bitwarden පාරිභෝගික සහාය අමතා පහත අයිතම හැඳුනුම සපයන්න."
+    "message": "SaigonSafe පහත ලැයිස්තුගත කර ඇති භාණ්ඩාගාර අයිතමය විග්‍රහ කළ නොහැකි විය. එය ප්‍රතිසාධනය කළ හැකිද යන්න බැලීමට SaigonSafe පාරිභෝගික සහාය අමතා පහත අයිතම හැඳුනුම සපයන්න."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Bitwarden පහත ලැයිස්තුගත කර ඇති භාණ්ඩාගාර අයිතම විග්‍රහ කළ නොහැකි විය. ඒවා ප්‍රතිසාධනය කළ හැකිද යන්න බැලීමට Bitwarden පාරිභෝගික සහාය අමතා පහත අයිතම හැඳුනුම් සපයන්න."
+    "message": "SaigonSafe පහත ලැයිස්තුගත කර ඇති භාණ්ඩාගාර අයිතම විග්‍රහ කළ නොහැකි විය. ඒවා ප්‍රතිසාධනය කළ හැකිද යන්න බැලීමට SaigonSafe පාරිභෝගික සහාය අමතා පහත අයිතම හැඳුනුම් සපයන්න."
   },
   "itemId": {
     "message": "අයිතම හැඳුනුම",
@@ -4458,11 +4458,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Bitwarden මඟින් උත්පාදනය කරන ලදී.",
+    "message": "SaigonSafe මඟින් උත්පාදනය කරන ලදී.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "වෙබ් අඩවිය: $WEBSITE$. Bitwarden මඟින් උත්පාදනය කරන ලදී.",
+    "message": "වෙබ් අඩවිය: $WEBSITE$. SaigonSafe මඟින් උත්පාදනය කරන ලදී.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -5184,15 +5184,15 @@
     "message": "අන්තර්ගතයට යන්න"
   },
   "bitwardenOverlayButton": {
-    "message": "Bitwarden ස්වයං පිරවුම් මෙනු බොත්තම",
+    "message": "SaigonSafe ස්වයං පිරවුම් මෙනු බොත්තම",
     "description": "Page title for the iframe containing the overlay button"
   },
   "toggleBitwardenVaultOverlay": {
-    "message": "Bitwarden ස්වයං පිරවුම් මෙනුව මාරු කරන්න",
+    "message": "SaigonSafe ස්වයං පිරවුම් මෙනුව මාරු කරන්න",
     "description": "Screen reader and tool tip label for the overlay button"
   },
   "bitwardenVault": {
-    "message": "Bitwarden ස්වයං පිරවුම් මෙනුව",
+    "message": "SaigonSafe ස්වයං පිරවුම් මෙනුව",
     "description": "Page title in overlay"
   },
   "unlockYourAccountToViewMatchingLogins": {
@@ -5264,7 +5264,7 @@
     "description": "Screen reader text (aria-label) for new identity button within inline menu"
   },
   "bitwardenOverlayMenuAvailable": {
-    "message": "Bitwarden ස්වයං පිරවුම් මෙනුව ලබා ගත හැක. තේරීමට පහළ ඊතල යතුර එබන්න.",
+    "message": "SaigonSafe ස්වයං පිරවුම් මෙනුව ලබා ගත හැක. තේරීමට පහළ ඊතල යතුර එබන්න.",
     "description": "Screen reader text for announcing when the overlay opens on the page"
   },
   "turnOn": {
@@ -5301,7 +5301,7 @@
     "message": "Import successful"
   },
   "importConfirmationBody": {
-    "message": "You’ve successfully imported $AMOUNT$ items into Bitwarden.",
+    "message": "You’ve successfully imported $AMOUNT$ items into SaigonSafe.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -5310,7 +5310,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "You’ve successfully imported 1 item into Bitwarden."
+    "message": "You’ve successfully imported 1 item into SaigonSafe."
   },
   "importConfirmationTipLabel": {
     "message": "Tip:"
@@ -5355,13 +5355,13 @@
     "message": "Something went wrong..."
   },
   "openingExtensionError": {
-    "message": "We had trouble opening the Bitwarden browser extension. Click the button to open it now."
+    "message": "We had trouble opening the SaigonSafe browser extension. Click the button to open it now."
   },
   "openExtension": {
     "message": "Open extension"
   },
   "openingExtensionToolbarErrorPart1": {
-    "message": "We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon ",
+    "message": "We had trouble opening the SaigonSafe browser extension. Open the SaigonSafe icon ",
     "description": "This will be used as part of a larger sentence, broken up to include the Bitwarden icon. The full sentence will read 'We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon [Bitwarden Icon] from the toolbar.'"
   },
   "openingExtensionToolbarErrorPart2": {
@@ -5707,7 +5707,7 @@
     "message": "Secure by design"
   },
   "importDataSecureByDesignBody": {
-    "message": "End-to-end encrypted handoff. Bitwarden never sees your $VENDOR$ login details.",
+    "message": "End-to-end encrypted handoff. SaigonSafe never sees your $VENDOR$ login details.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -5882,7 +5882,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "ගොනුව මෙහි Bitwarden වෙත.",
+    "message": "ගොනුව මෙහි SaigonSafe වෙත.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -6354,7 +6354,7 @@
     "message": "Log in with SSO"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Switch to the SSO sign-in page to finish importing into Bitwarden."
+    "message": "Switch to the SSO sign-in page to finish importing into SaigonSafe."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Encryption key transfer"
@@ -6579,7 +6579,7 @@
     "message": "ක්‍රියාකාරී ගිණුම"
   },
   "bitwardenAccount": {
-    "message": "Bitwarden ගිණුම"
+    "message": "SaigonSafe ගිණුම"
   },
   "availableAccounts": {
     "message": "ලබා ගත හැකි ගිණුම්"
@@ -6625,7 +6625,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "URI ගැළපුම් හඳුනාගැනීම යනු Bitwarden ස්වයං පිරවුම් යෝජනා හඳුනාගන්නා ආකාරයයි.",
+    "message": "URI ගැළපුම් හඳුනාගැනීම යනු SaigonSafe ස්වයං පිරවුම් යෝජනා හඳුනාගන්නා ආකාරයයි.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -6669,15 +6669,15 @@
     "description": "Body content for dialog which asks if the user wants to proceed to the browser's keyboard shortcut settings page"
   },
   "overrideDefaultBrowserAutofillTitle": {
-    "message": "Bitwarden ඔබේ පෙරනිමි මුරපද කළමනාකරු කරන්නද?",
+    "message": "SaigonSafe ඔබේ පෙරනිමි මුරපද කළමනාකරු කරන්නද?",
     "description": "Dialog title facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutofillDescription": {
-    "message": "මෙම විකල්පය නොසලකා හැරීම Bitwarden ස්වයං පිරවුම් යෝජනා සහ ඔබේ බ්‍රවුසරයේ ඒවා අතර ගැටුම් ඇති කළ හැක.",
+    "message": "මෙම විකල්පය නොසලකා හැරීම SaigonSafe ස්වයං පිරවුම් යෝජනා සහ ඔබේ බ්‍රවුසරයේ ඒවා අතර ගැටුම් ඇති කළ හැක.",
     "description": "Dialog message facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutoFillSettings": {
-    "message": "Bitwarden ඔබේ පෙරනිමි මුරපද කළමනාකරු කරන්න",
+    "message": "SaigonSafe ඔබේ පෙරනිමි මුරපද කළමනාකරු කරන්න",
     "description": "Label for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerCalloutTitle": {
@@ -6685,7 +6685,7 @@
     "description": "Title for the callout that prompts users to set Bitwarden as their default password manager"
   },
   "defaultPasswordManagerCalloutDesc": {
-    "message": "Bitwarden ඔබේ පෙරනිමි මුරපද කළමනාකරු කිරීමට ඔබට $BROWSER$ බ්‍රවුසර අවසරයක් ලබා දෙන ලෙස ඉල්ලා සිටිනු ඇත.",
+    "message": "SaigonSafe ඔබේ පෙරනිමි මුරපද කළමනාකරු කිරීමට ඔබට $BROWSER$ බ්‍රවුසර අවසරයක් ලබා දෙන ලෙස ඉල්ලා සිටිනු ඇත.",
     "description": "Description for the callout that prompts users to set Bitwarden as their default password manager",
     "placeholders": {
       "browser": {
@@ -6695,11 +6695,11 @@
     }
   },
   "privacyPermissionAdditionNotGrantedTitle": {
-    "message": "Bitwarden පෙරනිමි මුරපද කළමනාකරු ලෙස සැකසීමට නොහැක",
+    "message": "SaigonSafe පෙරනිමි මුරපද කළමනාකරු ලෙස සැකසීමට නොහැක",
     "description": "Title for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "privacyPermissionAdditionNotGrantedDescription": {
-    "message": "Bitwarden පෙරනිමි මුරපද කළමනාකරු ලෙස සැකසීමට ඔබ Bitwarden වෙත බ්‍රවුසර රහස්‍යතා අවසර ලබා දිය යුතුය.",
+    "message": "SaigonSafe පෙරනිමි මුරපද කළමනාකරු ලෙස සැකසීමට ඔබ SaigonSafe වෙත බ්‍රවුසර රහස්‍යතා අවසර ලබා දිය යුතුය.",
     "description": "Description for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "makeDefault": {
@@ -6707,10 +6707,10 @@
     "description": "Button text for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerPromptTitle": {
-    "message": "Bitwarden ඔබේ බ්‍රවුසරයේ පෙරනිමි මුරපද කළමනාකරු කරන්න"
+    "message": "SaigonSafe ඔබේ බ්‍රවුසරයේ පෙරනිමි මුරපද කළමනාකරු කරන්න"
   },
   "defaultPasswordManagerPromptTitleV2": {
-    "message": "Bitwarden ඔබේ පෙරනිමි මුරපද කළමනාකරු කරන්න",
+    "message": "SaigonSafe ඔබේ පෙරනිමි මුරපද කළමනාකරු කරන්න",
     "description": "Label for the setting to make Bitwarden the default password manager"
   },
   "defaultPasswordManagerSettingHintV2": {
@@ -6722,13 +6722,13 @@
     "description": "Link text to browser autofill settings in the default password manager setting hint."
   },
   "defaultPasswordManagerPromptStep2AfterAllow": {
-    "message": "ඔබේ සැකසුම් වෙනස් කිරීමට Bitwarden වෙත අවසර ලබා දීමට බ්‍රවුසර විමසුමෙන්."
+    "message": "ඔබේ සැකසුම් වෙනස් කිරීමට SaigonSafe වෙත අවසර ලබා දීමට බ්‍රවුසර විමසුමෙන්."
   },
   "defaultPasswordManagerPromptStep3": {
     "message": "ඔබට ආරක්ෂිත පිවිසුම් අත්දැකීමක් භුක්ති විඳිය හැකි වන පරිදි අපි ඔබේ බ්‍රවුසරයේ ගොඩනගා ඇති මුරපද කළමනාකරු ක්‍රියාවිරහිත කරමු."
   },
   "defaultPasswordManagerSuccessToast": {
-    "message": "Bitwarden ඔබේ පෙරනිමි බ්‍රවුසර මුරපද කළමනාකරු කරන ලදී"
+    "message": "SaigonSafe ඔබේ පෙරනිමි බ්‍රවුසර මුරපද කළමනාකරු කරන ලදී"
   },
   "allow": {
     "message": "අවසර දෙන්න",
@@ -7136,16 +7136,16 @@
     "message": "ඇමුණුම බාගන්න"
   },
   "downloadBitwarden": {
-    "message": "Bitwarden බාගන්න"
+    "message": "SaigonSafe බාගන්න"
   },
   "downloadBitwardenOnAllDevices": {
-    "message": "සියලු උපාංගවල Bitwarden බාගන්න"
+    "message": "සියලු උපාංගවල SaigonSafe බාගන්න"
   },
   "getTheMobileApp": {
     "message": "ජංගම යෙදුම ලබා ගන්න"
   },
   "getTheMobileAppDesc": {
-    "message": "Bitwarden ජංගම යෙදුම සමඟ ගමනේදී ඔබේ මුරපද වෙත ප්‍රවේශ වන්න."
+    "message": "SaigonSafe ජංගම යෙදුම සමඟ ගමනේදී ඔබේ මුරපද වෙත ප්‍රවේශ වන්න."
   },
   "getTheDesktopApp": {
     "message": "ඩෙස්ක්ටොප් යෙදුම ලබා ගන්න"
@@ -7700,10 +7700,10 @@
     "message": "වැරදි ලෙස වින්‍යාසගත පද්ධති ගොනු නිසා ජෛවමිතික අගුළු හැරීම නොමැත."
   },
   "biometricsStatusHelptextDesktopDisconnected": {
-    "message": "Bitwarden ඩෙස්ක්ටොප් යෙදුම වසා ඇති බැවින් ජෛවමිතික අගුළු හැරීම නොමැත."
+    "message": "SaigonSafe ඩෙස්ක්ටොප් යෙදුම වසා ඇති බැවින් ජෛවමිතික අගුළු හැරීම නොමැත."
   },
   "biometricsStatusHelptextNotEnabledInDesktop": {
-    "message": "Bitwarden ඩෙස්ක්ටොප් යෙදුමේ $EMAIL$ සඳහා එය සක්‍රීය කර නොමැති බැවින් ජෛවමිතික අගුළු හැරීම නොමැත.",
+    "message": "SaigonSafe ඩෙස්ක්ටොප් යෙදුමේ $EMAIL$ සඳහා එය සක්‍රීය කර නොමැති බැවින් ජෛවමිතික අගුළු හැරීම නොමැත.",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -7735,7 +7735,7 @@
     "description": "Notification message for when a password has been regenerated"
   },
   "saveToBitwarden": {
-    "message": "Bitwarden වෙත සුරකින්න",
+    "message": "SaigonSafe වෙත සුරකින්න",
     "description": "Confirmation message for saving a login to Bitwarden"
   },
   "spaceCharacterDescriptor": {
@@ -7976,13 +7976,13 @@
     "message": "Use folders to organize vault items. They're just for you. No one else will see or use them."
   },
   "introCarouselLabel": {
-    "message": "Bitwarden වෙත සාදරයෙන් පිළිගනිමු"
+    "message": "SaigonSafe වෙත සාදරයෙන් පිළිගනිමු"
   },
   "securityPrioritized": {
     "message": "ආරක්ෂාව, ප්‍රමුඛතාවය"
   },
   "securityPrioritizedBody": {
-    "message": "පිවිසුම්, කාඩ්පත් සහ අනන්‍යතා ඔබේ ආරක්ෂිත භාණ්ඩාගාරයේ සුරකින්න. Bitwarden ඔබට වැදගත් දේ ආරක්ෂා කිරීමට ශුන්‍ය-දැනුම, අගින් අගට සංකේතනය භාවිතා කරයි."
+    "message": "පිවිසුම්, කාඩ්පත් සහ අනන්‍යතා ඔබේ ආරක්ෂිත භාණ්ඩාගාරයේ සුරකින්න. SaigonSafe ඔබට වැදගත් දේ ආරක්ෂා කිරීමට ශුන්‍ය-දැනුම, අගින් අගට සංකේතනය භාවිතා කරයි."
   },
   "quickLogin": {
     "message": "ඉක්මන් සහ පහසු පිවිසුම"
@@ -8000,7 +8000,7 @@
     "message": "ඔබේ දත්ත, ඔබට අවශ්‍ය විට සහ ස්ථානයේ"
   },
   "secureDevicesBody": {
-    "message": "Bitwarden ජංගම, බ්‍රවුසර සහ ඩෙස්ක්ටොප් යෙදුම් සමඟ අසීමිත උපාංග හරහා අසීමිත මුරපද සුරකින්න."
+    "message": "SaigonSafe ජංගම, බ්‍රවුසර සහ ඩෙස්ක්ටොප් යෙදුම් සමඟ අසීමිත උපාංග හරහා අසීමිත මුරපද සුරකින්න."
   },
   "nudgeBadgeAria": {
     "message": "දැනුම්දීම 1"
@@ -8009,7 +8009,7 @@
     "message": "පවතින මුරපද ආනයනය කරන්න"
   },
   "emptyVaultNudgeBody": {
-    "message": "අතින් එක් නොකර ඉක්මනින් Bitwarden වෙත පිවිසුම් මාරු කිරීමට ආනයනකරු භාවිතා කරන්න."
+    "message": "අතින් එක් නොකර ඉක්මනින් SaigonSafe වෙත පිවිසුම් මාරු කිරීමට ආනයනකරු භාවිතා කරන්න."
   },
   "emptyVaultNudgeButton": {
     "message": "දැන් ආනයනය කරන්න"
@@ -8128,7 +8128,7 @@
     "message": "මෙම සැකසුම ගැන"
   },
   "permitCipherDetailsDescription": {
-    "message": "ඔබේ අත්දැකීම වැඩිදියුණු කිරීමට කුමන නිරූපකය හෝ මුරපද URL වෙනස් කිරීම භාවිතා කළ යුතුද යන්න හඳුනා ගැනීමට Bitwarden සුරකින ලද පිවිසුම් URI භාවිතා කරයි. ඔබ මෙම සේවාව භාවිතා කරන විට කිසිදු තොරතුරක් එකතු කිරීම හෝ සුරැකීම සිදු නොවේ."
+    "message": "ඔබේ අත්දැකීම වැඩිදියුණු කිරීමට කුමන නිරූපකය හෝ මුරපද URL වෙනස් කිරීම භාවිතා කළ යුතුද යන්න හඳුනා ගැනීමට SaigonSafe සුරකින ලද පිවිසුම් URI භාවිතා කරයි. ඔබ මෙම සේවාව භාවිතා කරන විට කිසිදු තොරතුරක් එකතු කිරීම හෝ සුරැකීම සිදු නොවේ."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "ඔබේ පරිශීලක නාමය, මුරපදය හෝ සත්‍යාපන කේතය පසුරු පුවරුවට පිටපත් කිරීමට අයිතම අසල ඉක්මන් පිටපත් කිරීමේ බොත්තම් 3ක් එක් කරන්න."
@@ -8137,7 +8137,7 @@
     "message": "මෙම පිටුව බැලීමට ඔබට අවසර නැත. වෙනත් ගිණුමක් සමඟ පිවිසීමට උත්සාහ කරන්න."
   },
   "wasmNotSupported": {
-    "message": "ඔබේ බ්‍රවුසරයේ WebAssembly සහාය නොදක්වයි හෝ සක්‍රීය කර නැත. Bitwarden යෙදුම භාවිතා කිරීමට WebAssembly අවශ්‍යයි.",
+    "message": "ඔබේ බ්‍රවුසරයේ WebAssembly සහාය නොදක්වයි හෝ සක්‍රීය කර නැත. SaigonSafe යෙදුම භාවිතා කිරීමට WebAssembly අවශ්‍යයි.",
     "description": "'WebAssembly' is a technical term and should not be translated."
   },
   "showMore": {
@@ -8225,7 +8225,7 @@
     "message": "දෝෂය: විග්‍රහ කළ නොහැක"
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "ඔබේ සංවිධානය තවදුරටත් Bitwarden වෙත පිවිසීමට ප්‍රධාන මුරපද භාවිතා නොකරයි. ඉදිරියට යාමට, සංවිධානය සහ වසම සත්‍යාපනය කරන්න."
+    "message": "ඔබේ සංවිධානය තවදුරටත් SaigonSafe වෙත පිවිසීමට ප්‍රධාන මුරපද භාවිතා නොකරයි. ඉදිරියට යාමට, සංවිධානය සහ වසම සත්‍යාපනය කරන්න."
   },
   "continueWithLogIn": {
     "message": "පිවිසුම සමඟ ඉදිරියට යන්න"
@@ -8311,7 +8311,7 @@
     "message": "ඔබේ කාලසීමා ක්‍රියාව වෙනස් කිරීමට අගුළු හැරීමේ ක්‍රමයක් සකසන්න"
   },
   "sessionTimeoutSuppressedByConnectedDevice": {
-    "message": "Bitwarden ඩෙස්ක්ටොප් යෙදුම මඟින් කළමනාකරණය කරනු ලැබේ. සංස්කරණය කිරීමට ඩෙස්ක්ටොප් යෙදුම විවෘත කරන්න."
+    "message": "SaigonSafe ඩෙස්ක්ටොප් යෙදුම මඟින් කළමනාකරණය කරනු ලැබේ. සංස්කරණය කිරීමට ඩෙස්ක්ටොප් යෙදුම විවෘත කරන්න."
   },
   "percentageCompleted": {
     "message": "$PERCENT$% සම්පූර්ණයි",
@@ -8429,7 +8429,7 @@
     "message": "Synchronize unlock with desktop"
   },
   "syncUnlockWithDesktopDescription1": {
-    "message": "The Bitwarden browser extension and desktop app lock and unlock together. Biometrics will be used if available."
+    "message": "The SaigonSafe browser extension and desktop app lock and unlock together. Biometrics will be used if available."
   },
   "sharedUnlockUnavailableUntrustedDevice": {
     "message": "ඔබ මෙම උපාංගය මතක තබා ගැනීමට තෝරා නොගත් බැවින් බෙදාගත් අගුළු හැරීම නොමැත. මෙම සැකසුම සක්‍රීය කිරීමට, නැවත පිවිසීමට උත්සාහ කරන්න."
@@ -8438,13 +8438,13 @@
     "message": "නව අවසරයක් අවශ්‍යයි"
   },
   "sharedUnlockDesktopPermissionDesc": {
-    "message": "බෙදාගත් අගුළු හැරීම භාවිතා කිරීමට, Bitwarden හට ඩෙස්ක්ටොප් යෙදුම සමඟ සන්නිවේදනය කිරීමට අවසර අවශ්‍යයි. ඔබ ඉදිරියට යන විට, ඔබේ බ්‍රවුසරය එය අනුමත කරන ලෙස ඔබෙන් අසනු ඇත."
+    "message": "බෙදාගත් අගුළු හැරීම භාවිතා කිරීමට, SaigonSafe හට ඩෙස්ක්ටොප් යෙදුම සමඟ සන්නිවේදනය කිරීමට අවසර අවශ්‍යයි. ඔබ ඉදිරියට යන විට, ඔබේ බ්‍රවුසරය එය අනුමත කරන ලෙස ඔබෙන් අසනු ඇත."
   },
   "sharedUnlockDesktopPermissionWarning": {
-    "message": "Bitwarden අගුළු දමා නැවත පූරණය වේ. ඔබ අනුමත කිරීමෙන් පසු, දිගුව නැවත පූරණය වන අතර ඔබේ භාණ්ඩාගාරය අගුළු දමනු ඇත."
+    "message": "SaigonSafe අගුළු දමා නැවත පූරණය වේ. ඔබ අනුමත කිරීමෙන් පසු, දිගුව නැවත පූරණය වන අතර ඔබේ භාණ්ඩාගාරය අගුළු දමනු ඇත."
   },
   "biometricPermissionDesc": {
-    "message": "ජෛවමිතික අගුළු හැරීම භාවිතා කිරීමට, Bitwarden හට ඩෙස්ක්ටොප් යෙදුම සමඟ සන්නිවේදනය කිරීමට අවසර අවශ්‍යයි. ඔබ ඉදිරියට යන විට, ඔබේ බ්‍රවුසරය එය අනුමත කරන ලෙස ඔබෙන් අසනු ඇත."
+    "message": "ජෛවමිතික අගුළු හැරීම භාවිතා කිරීමට, SaigonSafe හට ඩෙස්ක්ටොප් යෙදුම සමඟ සන්නිවේදනය කිරීමට අවසර අවශ්‍යයි. ඔබ ඉදිරියට යන විට, ඔබේ බ්‍රවුසරය එය අනුමත කරන ලෙස ඔබෙන් අසනු ඇත."
   },
   "enterMonth": {
     "message": "මාසය ඇතුළත් කරන්න."
@@ -8947,15 +8947,15 @@
     "message": "Unable to determine item ID"
   },
   "newExperienceDialogTitle": {
-    "message": "Bitwarden has a new look",
+    "message": "SaigonSafe has a new look",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Better experience, same trusted security. The Bitwarden vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
+    "message": "Better experience, same trusted security. The SaigonSafe vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "A preview of the redesigned Bitwarden vault.",
+    "message": "A preview of the redesigned SaigonSafe vault.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {

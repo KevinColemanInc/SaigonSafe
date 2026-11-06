@@ -319,15 +319,10 @@ describe("HealthAccessService", () => {
       expect(router.createUrlTree).not.toHaveBeenCalled();
     });
 
-    it("sends a User without Premium to the Health Overview", async () => {
-      // The Overview is the coherent landing place: they still see the gauge, with
-      // the categories locked.
+    it("lets a signed-in user without Premium through", async () => {
       setPremium(false);
-
-      const result = await runGuard();
-
-      expect(result).not.toBe(true);
-      expect(router.createUrlTree).toHaveBeenCalledWith(["/tabs/health"]);
+      await expect(runGuard()).resolves.toBe(true);
+      expect(router.createUrlTree).not.toHaveBeenCalled();
     });
 
     it("redirects when there is no active account", async () => {
@@ -339,14 +334,12 @@ describe("HealthAccessService", () => {
       expect(billingAccountProfileStateService.hasPremiumFromAnySource$).not.toHaveBeenCalled();
     });
 
-    it("checks Premium for the active account", async () => {
+    it("does not query billing for local Health details", async () => {
       setPremium(true);
 
       await runGuard();
 
-      expect(billingAccountProfileStateService.hasPremiumFromAnySource$).toHaveBeenCalledWith(
-        userId,
-      );
+      expect(billingAccountProfileStateService.hasPremiumFromAnySource$).not.toHaveBeenCalled();
     });
   });
 });

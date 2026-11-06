@@ -90,6 +90,12 @@ export class DefaultCipherFormService implements CipherFormService {
         config.admin,
       );
       await this.markAssociatedTaskAsComplete(activeUserId, cipher, config);
+      // Keep the next autosave's original snapshot current without re-encrypting
+      // a restricted view (which may omit protected fields).
+      const persisted = await this.cipherService.get(saved.id, activeUserId);
+      if (persisted != null) {
+        config.originalCipher = persisted;
+      }
       return saved;
     } else {
       // The collection save would re-encrypt the restricted result of the first write, so refuse
@@ -135,7 +141,11 @@ export class DefaultCipherFormService implements CipherFormService {
       return null;
     }
 
-    return await this.cipherService.decrypt(savedCipher, activeUserId);
+    const savedCipherView = await this.cipherService.decrypt(savedCipher, activeUserId);
+    // Subsequent auto-saves must compare with the latest persisted revision,
+    // including ownership, collections and password history.
+    config.originalCipher = savedCipher;
+    return savedCipherView;
   }
 
   /**

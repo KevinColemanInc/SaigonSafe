@@ -8,8 +8,7 @@ import { mock, MockProxy } from "jest-mock-extended";
 import { BehaviorSubject, Observable, Subject, of } from "rxjs";
 
 import { CollectionService } from "@bitwarden/admin-console/common";
-import { PremiumUpgradeDialogComponent } from "@bitwarden/angular/billing/components";
-import { NudgeType, NudgesService, PremiumUpsellService } from "@bitwarden/angular/vault";
+import { NudgeType, NudgesService } from "@bitwarden/angular/vault";
 import {
   AutoConfirmExtensionSetupDialogComponent,
   AutomaticUserConfirmationService,
@@ -206,10 +205,6 @@ const mockDialogRef = {
 } as unknown as import("@bitwarden/components").DialogRef<any, any>;
 
 jest
-  .spyOn(PremiumUpgradeDialogComponent, "open")
-  .mockImplementation((_: DialogService) => mockDialogRef as any);
-
-jest
   .spyOn(DecryptionFailureDialogComponent, "open")
   .mockImplementation((_: DialogService, _params: any) => mockDialogRef as any);
 
@@ -333,10 +328,6 @@ describe("VaultComponent", () => {
   const importUpgradeNavigationSvc = mock<ImportUpgradeNavigationService>();
   const importConfirmationPopupSvc = mock<ImportConfirmationPopupService>();
 
-  const premiumUpsellSvc = {
-    showUpsell: jest.fn().mockReturnValue(false),
-  };
-
   const autoConfirmSvc = {
     configuration$: jest.fn().mockReturnValue(of({})),
     canManageAutoConfirm$: jest.fn().mockReturnValue(of(false)),
@@ -350,7 +341,6 @@ describe("VaultComponent", () => {
     // No import result is pending unless a test says so.
     importConfirmationPopupSvc.conditionallyOpen.mockReset();
     importConfirmationPopupSvc.conditionallyOpen.mockResolvedValue(false);
-    premiumUpsellSvc.showUpsell.mockReturnValue(false);
     routeParams$.next(convertToParamMap({}));
     vaultNav$.next({ vaults: [], organizationDataOwnership: false });
     await TestBed.configureTestingModule({
@@ -442,7 +432,6 @@ describe("VaultComponent", () => {
             memberOrganizations$: jest.fn().mockReturnValue(of([])),
           },
         },
-        { provide: PremiumUpsellService, useValue: premiumUpsellSvc },
         {
           provide: CollectionService,
           useValue: { decryptedCollections$: jest.fn().mockReturnValue(of([])) },
@@ -923,11 +912,6 @@ describe("VaultComponent", () => {
     }));
   });
 
-  it("showPremiumDialog opens PremiumUpgradeDialogComponent", () => {
-    component["showPremiumDialog"]();
-    expect(PremiumUpgradeDialogComponent.open).toHaveBeenCalledTimes(1);
-  });
-
   it("navigateToImport navigates to import route", fakeAsync(async () => {
     configSvc.getFeatureFlag.mockResolvedValue(false);
     const ngRouter = TestBed.inject(Router);
@@ -997,7 +981,7 @@ describe("VaultComponent", () => {
     expect(spy).toHaveBeenCalledWith(NudgeType.HasVaultItems, "user-xyz");
   }));
 
-  it("renders Premium spotlight when eligible and opens dialog on click", fakeAsync(() => {
+  it("does not render the Premium promotion even when the upgrade nudge is enabled", fakeAsync(() => {
     activeAccount$.next({
       id: "user-1",
       creationDate: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
@@ -1006,7 +990,6 @@ describe("VaultComponent", () => {
     itemsSvc.cipherCount$.next(10);
 
     hasPremiumFromAnySource$.next(false);
-    premiumUpsellSvc.showUpsell.mockReturnValue(true);
 
     configSvc.getFeatureFlag$.mockImplementation((_flag: string) => of(true));
 
@@ -1024,20 +1007,9 @@ describe("VaultComponent", () => {
 
     fixture.detectChanges();
 
-    const spotlights = Array.from(
-      fixture.nativeElement.querySelectorAll("bit-callout"),
-    ) as HTMLElement[];
-    expect(spotlights.length).toBe(1);
-
-    const spotDe = fixture.debugElement.query(By.css("bit-callout"));
-    expect(spotDe).toBeTruthy();
-
-    const button = spotDe.query(By.css("[slot='end']"));
-    button.nativeElement.click();
-
-    fixture.detectChanges();
-
-    expect(PremiumUpgradeDialogComponent.open).toHaveBeenCalledTimes(1);
+    expect(queryAllSpotlights(fixture)).toHaveLength(0);
+    expect(fixture.nativeElement.textContent).not.toContain("unlockAdvancedSecurity");
+    expect(fixture.nativeElement.textContent).not.toContain("explorePremium");
   }));
 
   it("renders Empty-Vault spotlight when vaultState is Empty and nudge is on", fakeAsync(() => {

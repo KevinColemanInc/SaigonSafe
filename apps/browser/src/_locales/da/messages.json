@@ -1,20 +1,20 @@
 {
   "appName": {
-    "message": "Bitwarden"
+    "message": "SaigonSafe"
   },
   "appLogoLabel": {
-    "message": "Bitwarden-logo"
+    "message": "SaigonSafe-logo"
   },
   "extName": {
-    "message": "Bitwarden Adgangskodehåndtering",
+    "message": "SaigonSafe",
     "description": "Extension name, MUST be less than 40 characters (Safari restriction)"
   },
   "extNameBeta": {
-    "message": "Bitwarden Password Manager Beta",
+    "message": "SaigonSafe Password Manager Beta",
     "description": "Extension name for the beta channel, MUST be less than 40 characters (Safari restriction)"
   },
   "extDesc": {
-    "message": "Hjemme, på arbejde eller på farten sikrer Bitwarden nemt alle adgangskoder, adgangskort og sensitive oplysninger",
+    "message": "Hjemme, på arbejde eller på farten sikrer SaigonSafe nemt alle adgangskoder, adgangskort og sensitive oplysninger",
     "description": "Extension description, MUST be less than 112 characters (Safari restriction)"
   },
   "loginOrCreateNewAccount": {
@@ -27,13 +27,13 @@
     "message": "Opret konto"
   },
   "welcomeToBitwarden": {
-    "message": "Welcome to Bitwarden"
+    "message": "Welcome to SaigonSafe"
   },
   "createYourAccountOrLogIn": {
     "message": "Create your account or log in"
   },
   "newToBitwarden": {
-    "message": "Ny på Bitwarden?"
+    "message": "Ny på SaigonSafe?"
   },
   "logInWithPasskey": {
     "message": "Log ind med adgangsnøgle"
@@ -330,19 +330,19 @@
     "message": "Fortsæt til web-app?"
   },
   "continueToWebAppDesc": {
-    "message": "Tjek flere funktioner ud i Bitwarden-kontoen på web-appen."
+    "message": "Tjek flere funktioner ud i SaigonSafe-kontoen på web-appen."
   },
   "continueToHelpCenter": {
     "message": "Fortsæt til Hjælpecenter?"
   },
   "continueToHelpCenterDesc": {
-    "message": "Læs mere i Hjælpecenter om, hvordan man bruger Bitwarden."
+    "message": "Læs mere i Hjælpecenter om, hvordan man bruger SaigonSafe."
   },
   "continueToBrowserExtensionStore": {
     "message": "Fortsæt til webbrowserudvidelsesbutik?"
   },
   "continueToBrowserExtensionStoreDesc": {
-    "message": "Hjælp andre med at finde ud af, om Bitwarden er det rigtige for dem. Besøg App Store og skriv en bedømmelse nu."
+    "message": "Hjælp andre med at finde ud af, om SaigonSafe er det rigtige for dem. Besøg App Store og skriv en bedømmelse nu."
   },
   "fingerprintPhrase": {
     "message": "Fingeraftrykssætning",
@@ -359,13 +359,13 @@
     "message": "Log ud"
   },
   "aboutBitwarden": {
-    "message": "Om Bitwarden"
+    "message": "Om SaigonSafe"
   },
   "about": {
     "message": "Om"
   },
   "moreFromBitwarden": {
-    "message": "Mere fra Bitwarden"
+    "message": "Mere fra SaigonSafe"
   },
   "continueToBitwardenDotCom": {
     "message": "Fortsæt til bitwarden.com?"
@@ -484,13 +484,13 @@
     "message": "Hjælp & feedback"
   },
   "helpCenter": {
-    "message": "Bitwarden Hjælpecenter"
+    "message": "SaigonSafe Hjælpecenter"
   },
   "communityForums": {
-    "message": "Tjek Bitwardens fællesskabsfora ud"
+    "message": "Tjek SaigonSafes fællesskabsfora ud"
   },
   "contactSupport": {
-    "message": "Kontakt Bitwarden-support"
+    "message": "Kontakt SaigonSafe-support"
   },
   "sync": {
     "message": "Synkronisér"
@@ -512,7 +512,7 @@
     "message": "Opret automatisk stærke, unikke adgangskoder til dine logins."
   },
   "bitWebVaultApp": {
-    "message": "Bitwarden web-app"
+    "message": "SaigonSafe web-app"
   },
   "select": {
     "message": "Vælg"
@@ -1107,10 +1107,10 @@
     "message": "Gør 2-trinsbekræftelse problemfri"
   },
   "totpHelper": {
-    "message": "Bitwarden kan gemme og udfylde 2-trinsbekræftelseskoder. Kopiér og indsæt nøglen i dette felt."
+    "message": "SaigonSafe kan gemme og udfylde 2-trinsbekræftelseskoder. Kopiér og indsæt nøglen i dette felt."
   },
   "totpHelperWithCapture": {
-    "message": "Bitwarden kan gemme og udfylde 2-trinsbekræftelseskoder. Vælg kameraikonet for at tage et skærmfoto af dette websteds godkendelses-QR-kode, eller kopiér og indsæt nøglen i dette felt."
+    "message": "SaigonSafe kan gemme og udfylde 2-trinsbekræftelseskoder. Vælg kameraikonet for at tage et skærmfoto af dette websteds godkendelses-QR-kode, eller kopiér og indsæt nøglen i dette felt."
   },
   "learnMoreAboutAuthenticators": {
     "message": "Læs mere om autentifikatorer"
@@ -1200,7 +1200,7 @@
     "message": "To-trins login gør din konto mere sikker ved at kræve, at du verificerer dit login med en anden enhed, såsom en sikkerhedsnøgle, autentificeringsapp, SMS, telefonopkald eller e-mail. To-trins login kan aktiveres i bitwarden.com web-boksen. Vil du besøge hjemmesiden nu?"
   },
   "twoStepLoginConfirmationContent": {
-    "message": "Øg kontosikkerheden ved at oprette totrinsindlogning i Bitwarden web-appen."
+    "message": "Øg kontosikkerheden ved at oprette totrinsindlogning i SaigonSafe web-appen."
   },
   "twoStepLoginConfirmationTitle": {
     "message": "Fortsæt til web-app?"
@@ -1359,7 +1359,7 @@
     "message": "Gå til indstilling"
   },
   "notificationAddDesc": {
-    "message": "Skal Bitwarden huske denne adgangskode for dig?"
+    "message": "Skal SaigonSafe huske denne adgangskode for dig?"
   },
   "notificationAddSave": {
     "message": "Gem"
@@ -1395,11 +1395,11 @@
     }
   },
   "notificationLoginSaveConfirmation": {
-    "message": "gemt i Bitwarden.",
+    "message": "gemt i SaigonSafe.",
     "description": "Shown to user after item is saved."
   },
   "notificationLoginUpdatedConfirmation": {
-    "message": "opdateret i Bitwarden.",
+    "message": "opdateret i SaigonSafe.",
     "description": "Shown to user after item is updated."
   },
   "selectItemAriaLabel": {
@@ -1497,13 +1497,13 @@
     "message": "Spørg om at gemme nye adgangsnøgler eller logge ind med adgangsnøgler gemt i Boksen. Gælder for alle indloggede konti."
   },
   "notificationChangeDesc": {
-    "message": "Vil du opdatere denne adgangskode i Bitwarden?"
+    "message": "Vil du opdatere denne adgangskode i SaigonSafe?"
   },
   "notificationChangeSave": {
     "message": "Opdatér"
   },
   "notificationUnlockDesc": {
-    "message": "Oplås Bitwarden-boksen for at færdiggøre autoudfyldningsanmodningen."
+    "message": "Oplås SaigonSafe-boksen for at færdiggøre autoudfyldningsanmodningen."
   },
   "notificationUnlock": {
     "message": "Oplås"
@@ -1801,10 +1801,10 @@
     "message": "Denne adgangskode vil blive brugt ved eksport og import af denne fil"
   },
   "accountRestrictedOptionDescription": {
-    "message": "Brug kontokrypteringsnøglen, dannet af kontobrugernavn og Hovedadgangskode, for at kryptere eksporten og hindre import til andre end den aktuelle Bitwarden-konto."
+    "message": "Brug kontokrypteringsnøglen, dannet af kontobrugernavn og Hovedadgangskode, for at kryptere eksporten og hindre import til andre end den aktuelle SaigonSafe-konto."
   },
   "passwordProtectedOptionDescription": {
-    "message": "Opsæt en adgangskode til både at kryptere eksporten samt dekryptere denne ved import til enhver Bitwarden-konto."
+    "message": "Opsæt en adgangskode til både at kryptere eksporten samt dekryptere denne ved import til enhver SaigonSafe-konto."
   },
   "exportTypeHeading": {
     "message": "Eksporttype"
@@ -1833,7 +1833,7 @@
     "message": "Denne eksport krypterer dine data vha. din kontos krypteringsnøgle. Roterer du på et tidspunkt denne kontokrypteringsnøgle, skal du eksportere igen, da du ikke vil kunne dekryptere denne eksportfil."
   },
   "encExportAccountWarningDesc": {
-    "message": "Kontokrypteringsnøgler er unikke for hver Bitwarden-brugerkonto, så du kan ikke importere en krypteret eksport til en anden konto."
+    "message": "Kontokrypteringsnøgler er unikke for hver SaigonSafe-brugerkonto, så du kan ikke importere en krypteret eksport til en anden konto."
   },
   "exportMasterPassword": {
     "message": "Indtast din hovedadgangskode for at eksportere dine data fra boksen."
@@ -2059,7 +2059,7 @@
     "message": "Køb premium"
   },
   "premiumPurchaseAlertV2": {
-    "message": "Der kan købes Premium fra kontoindstillingerne via Bitwarden web-appen."
+    "message": "Der kan købes Premium fra kontoindstillingerne via SaigonSafe web-appen."
   },
   "premiumFeatures": {
     "message": "Opgradér til Premium og modtag:"
@@ -2165,7 +2165,7 @@
     "message": "Autentificerings-app"
   },
   "authenticatorAppDescV2": {
-    "message": "Angiv en kode genereret af en godkendelses-app såsom Bitwarden Authenticator.",
+    "message": "Angiv en kode genereret af en godkendelses-app såsom SaigonSafe Authenticator.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -2198,7 +2198,7 @@
     "message": "Selv-hosted miljø"
   },
   "selfHostedBaseUrlHint": {
-    "message": "Angiv basis-URL'en for den lokalt-hosted Bitwarden-installation. Eks.: https://bitwarden.firma.dk"
+    "message": "Angiv basis-URL'en for den lokalt-hosted SaigonSafe-installation. Eks.: https://bitwarden.firma.dk"
   },
   "selfHostedCustomEnvHeader": {
     "message": "Til avancerede brugere. Man kan angive basis-URL'en for hver tjeneste uafhængigt."
@@ -2251,7 +2251,7 @@
     "message": "Find nemt forslag til autofuldførelse"
   },
   "autofillSpotlightDesc": {
-    "message": "Slå browserens autofuldførelsesindstillinger fra, så de ikke er i konflikt med Bitwarden."
+    "message": "Slå browserens autofuldførelsesindstillinger fra, så de ikke er i konflikt med SaigonSafe."
   },
   "turnOffBrowserAutofill": {
     "message": "Slå $BROWSER$ autofuldførelse fra",
@@ -2308,7 +2308,7 @@
     "message": "Vis autoudfyld-menu i formularfelter"
   },
   "howDoesBitwardenProtectFromPhishing": {
-    "message": "Hvordan beskytter Bitwarden dine data mod phishing?"
+    "message": "Hvordan beskytter SaigonSafe dine data mod phishing?"
   },
   "currentWebsite": {
     "message": "Aktuelt websted"
@@ -3241,7 +3241,7 @@
     "message": "Svag hovedadgangskode"
   },
   "weakMasterPasswordDesc": {
-    "message": "Hovedadgangskoden du har valgt er svag. Du skal bruge en stærk hovedadgangskode (eller en adgangssætning) for at beskytte din Bitwarden-konto korrekt. Er du sikker på, at du vil bruge denne hovedadgangskode?"
+    "message": "Hovedadgangskoden du har valgt er svag. Du skal bruge en stærk hovedadgangskode (eller en adgangssætning) for at beskytte din SaigonSafe-konto korrekt. Er du sikker på, at du vil bruge denne hovedadgangskode?"
   },
   "rotateAccountEncKey": {
     "message": "Rotér også min kontos krypteringsnøgle"
@@ -3253,7 +3253,7 @@
     "message": "Er du sikker på, at du vil rotere din kontos krypteringsnøgle?"
   },
   "updateEncryptionKeyWarning": {
-    "message": "Når du har opdateret din krypteringsnøgle, skal du logge ud og ind igen i alle Bitwarden-applikationer, du aktuelt bruger (f.eks. mobilappen eller browserudvidelser). Hvis du ikke logger ud og ind igen (hvilket henter din nye krypteringsnøgle), kan det medføre datakorruption. Vi forsøger at logge dig ud automatisk, men det kan forsinkes."
+    "message": "Når du har opdateret din krypteringsnøgle, skal du logge ud og ind igen i alle SaigonSafe-applikationer, du aktuelt bruger (f.eks. mobilappen eller browserudvidelser). Hvis du ikke logger ud og ind igen (hvilket henter din nye krypteringsnøgle), kan det medføre datakorruption. Vi forsøger at logge dig ud automatisk, men det kan forsinkes."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "Eventuelle kontobegrænsede eksporter, du har gemt, bliver ugyldige."
@@ -3281,10 +3281,10 @@
     "message": "Indstil PIN-kode"
   },
   "setYourPinCode": {
-    "message": "Indstil din pinkode til at låse Bitwarden op. Dine pin-indstillinger nulstilles, hvis du nogensinde logger helt ud af programmet."
+    "message": "Indstil din pinkode til at låse SaigonSafe op. Dine pin-indstillinger nulstilles, hvis du nogensinde logger helt ud af programmet."
   },
   "setPinCode": {
-    "message": "Du kan bruge denne PIN-kode til at låse Bitwarden op. Din PIN-kode nulstilles, hvis du på et tidspunkt logger helt ud af applikationen."
+    "message": "Du kan bruge denne PIN-kode til at låse SaigonSafe op. Din PIN-kode nulstilles, hvis du på et tidspunkt logger helt ud af applikationen."
   },
   "pinRequired": {
     "message": "Pinkode er påkrævet."
@@ -3305,7 +3305,7 @@
     "message": "Afventer bekræftelse fra skrivebordet"
   },
   "awaitDesktopDesc": {
-    "message": "Bekræft venligst brug af biometri i Bitwarden skrivebordsapplikationen for at aktivere biometri for browseren."
+    "message": "Bekræft venligst brug af biometri i SaigonSafe skrivebordsapplikationen for at aktivere biometri for browseren."
   },
   "lockWithMasterPassOnRestart": {
     "message": "Lås med hovedadgangskode ved genstart af browseren"
@@ -3420,7 +3420,7 @@
     "message": "Formularen hostes af et andet domæne end URI'en for det gemte login. Vælg OK for at autoudfylde alligevel, eller Afbryd for at stoppe."
   },
   "autofillIframeWarningTip": {
-    "message": "For at forhindre denne advarsel i fremtiden, så gem denne URI, $HOSTNAME$, til Bitwarden login-emnet for dette websted.",
+    "message": "For at forhindre denne advarsel i fremtiden, så gem denne URI, $HOSTNAME$, til SaigonSafe login-emnet for dette websted.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -3429,7 +3429,7 @@
     }
   },
   "topLayerHijackWarning": {
-    "message": "Denne side forstyrrer Bitwarden-oplevelsen. Bitwardens inline-menu er midlertidigt deaktiveret som en sikkerhedsforanstaltning."
+    "message": "Denne side forstyrrer SaigonSafe-oplevelsen. SaigonSafes inline-menu er midlertidigt deaktiveret som en sikkerhedsforanstaltning."
   },
   "setMasterPassword": {
     "message": "Indstil hovedadgangskode"
@@ -3531,13 +3531,13 @@
     "message": "Browserintegration er ikke konfigureret"
   },
   "desktopIntegrationDisabledDesc": {
-    "message": "Browserintegration er ikke konfigureret i Bitwarden skrivebordsapplikationen. Aktivér det i indstillingerne i skrivebordsapplikationen."
+    "message": "Browserintegration er ikke konfigureret i SaigonSafe skrivebordsapplikationen. Aktivér det i indstillingerne i skrivebordsapplikationen."
   },
   "startDesktopTitle": {
-    "message": "Start Bitwarden skrivebordsapplikationen"
+    "message": "Start SaigonSafe skrivebordsapplikationen"
   },
   "startDesktopDesc": {
-    "message": "Bitwarden skrivebordsapplikationen skal startes, før oplåsning med biometri kan bruges."
+    "message": "SaigonSafe skrivebordsapplikationen skal startes, før oplåsning med biometri kan bruges."
   },
   "errorEnableBiometricTitle": {
     "message": "Kan ikke aktivere biometri"
@@ -3591,7 +3591,7 @@
     "message": "Biometri mislykkedes"
   },
   "biometricsFailedDesc": {
-    "message": "Biometri kan ikke gennemføres. Overvej at bruge en hovedadgangskode eller at logge ud. Fortsætter problemet, kontakt Bitwarden-supporten."
+    "message": "Biometri kan ikke gennemføres. Overvej at bruge en hovedadgangskode eller at logge ud. Fortsætter problemet, kontakt SaigonSafe-supporten."
   },
   "nativeMessagingPermissionErrorTitle": {
     "message": "Tilladelse ikke givet"
@@ -3634,7 +3634,7 @@
     "message": "Ekskluderede domæner"
   },
   "excludedDomainsDesc": {
-    "message": "Bitwarden vil ikke bede om at gemme login-detaljer for disse domæner. Du skal opdatere siden for at ændringerne kan træde i kraft."
+    "message": "SaigonSafe vil ikke bede om at gemme login-detaljer for disse domæner. Du skal opdatere siden for at ændringerne kan træde i kraft."
   },
   "blockedDomainsDesc": {
     "message": "Autofyldning og andre relaterede funktioner tilbydes ikke på disse websteder. Siden skal opdateres for at effektuere ændringerne."
@@ -3766,24 +3766,24 @@
     "message": "Illustration af en liste med logins, der er i fare."
   },
   "welcomeDialogGraphicAlt": {
-    "message": "Illustration af layoutet på Bitwarden-bokssiden."
+    "message": "Illustration af layoutet på SaigonSafe-bokssiden."
   },
   "generatePasswordSlideDesc": {
-    "message": "Generér hurtigt en stærk, unik adgangskode med Bitwardens autofuldførelsesmenu på webstedet i fare.",
+    "message": "Generér hurtigt en stærk, unik adgangskode med SaigonSafes autofuldførelsesmenu på webstedet i fare.",
     "description": "Description of the generate password slide on the at-risk password page carousel"
   },
   "generatePasswordSlideImgAltPeriod": {
-    "message": "Illustration af Bitwardens autofuldførelsesmenu, der viser en genereret adgangskode."
+    "message": "Illustration af SaigonSafes autofuldførelsesmenu, der viser en genereret adgangskode."
   },
   "updateInBitwarden": {
-    "message": "Opdatér i Bitwarden"
+    "message": "Opdatér i SaigonSafe"
   },
   "updateInBitwardenSlideDesc": {
-    "message": "Bitwarden vil derefter bede dig om at opdatere adgangskoden i adgangskodeadministratoren.",
+    "message": "SaigonSafe vil derefter bede dig om at opdatere adgangskoden i adgangskodeadministratoren.",
     "description": "Description of the update in Bitwarden slide on the at-risk password page carousel"
   },
   "updateInBitwardenSlideImgAltPeriod": {
-    "message": "Illustration af en Bitwarden-meddelelse, der beder brugeren om at opdatere loginoplysningerne."
+    "message": "Illustration af en SaigonSafe-meddelelse, der beder brugeren om at opdatere loginoplysningerne."
   },
   "turnOnAutofill": {
     "message": "Slå autofuldførelse til"
@@ -4345,10 +4345,10 @@
     "message": "Fejl ved hentning af autofuldførelsesdata"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Bitwarden kunne ikke dekryptere bokselementet nedenfor. Kontakt Bitwarden Kundesupport, og angiv element-ID'et nedenfor for at se, om det kan gendannes."
+    "message": "SaigonSafe kunne ikke dekryptere bokselementet nedenfor. Kontakt SaigonSafe Kundesupport, og angiv element-ID'et nedenfor for at se, om det kan gendannes."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Bitwarden kunne ikke dekryptere bokselementerne nedenfor. Kontakt Bitwarden Kundesupport, og angiv element-ID'erne nedenfor for at se, om de kan gendannes."
+    "message": "SaigonSafe kunne ikke dekryptere bokselementerne nedenfor. Kontakt SaigonSafe Kundesupport, og angiv element-ID'erne nedenfor for at se, om de kan gendannes."
   },
   "itemId": {
     "message": "Element-ID",
@@ -4458,11 +4458,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Genereret af Bitwarden.",
+    "message": "Genereret af SaigonSafe.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "Websted: $WEBSITE$. Genereret af Bitwarden.",
+    "message": "Websted: $WEBSITE$. Genereret af SaigonSafe.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -4684,7 +4684,7 @@
     "message": "En notifikation er sendt til din enhed."
   },
   "notificationSentDevicePart1": {
-    "message": "Lås Bitwarden op på din enhed eller på"
+    "message": "Lås SaigonSafe op på din enhed eller på"
   },
   "notificationSentDeviceAnchor": {
     "message": "webappen"
@@ -5184,15 +5184,15 @@
     "message": "Spring til indhold"
   },
   "bitwardenOverlayButton": {
-    "message": "Bitwarden autoudfyld-menuknap",
+    "message": "SaigonSafe autoudfyld-menuknap",
     "description": "Page title for the iframe containing the overlay button"
   },
   "toggleBitwardenVaultOverlay": {
-    "message": "Slå Bitwarden autoudfyld--menu til/fra",
+    "message": "Slå SaigonSafe autoudfyld--menu til/fra",
     "description": "Screen reader and tool tip label for the overlay button"
   },
   "bitwardenVault": {
-    "message": "Bitwarden autoudfyld-menu",
+    "message": "SaigonSafe autoudfyld-menu",
     "description": "Page title in overlay"
   },
   "unlockYourAccountToViewMatchingLogins": {
@@ -5264,7 +5264,7 @@
     "description": "Screen reader text (aria-label) for new identity button within inline menu"
   },
   "bitwardenOverlayMenuAvailable": {
-    "message": "Bitwarden autoudfyld-menu tilgængelig. Tryk på pil ned-tasten for at vælge.",
+    "message": "SaigonSafe autoudfyld-menu tilgængelig. Tryk på pil ned-tasten for at vælge.",
     "description": "Screen reader text for announcing when the overlay opens on the page"
   },
   "turnOn": {
@@ -5301,7 +5301,7 @@
     "message": "Import successful"
   },
   "importConfirmationBody": {
-    "message": "You’ve successfully imported $AMOUNT$ items into Bitwarden.",
+    "message": "You’ve successfully imported $AMOUNT$ items into SaigonSafe.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -5310,7 +5310,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "You’ve successfully imported 1 item into Bitwarden."
+    "message": "You’ve successfully imported 1 item into SaigonSafe."
   },
   "importConfirmationTipLabel": {
     "message": "Tip:"
@@ -5355,13 +5355,13 @@
     "message": "Something went wrong..."
   },
   "openingExtensionError": {
-    "message": "We had trouble opening the Bitwarden browser extension. Click the button to open it now."
+    "message": "We had trouble opening the SaigonSafe browser extension. Click the button to open it now."
   },
   "openExtension": {
     "message": "Open extension"
   },
   "openingExtensionToolbarErrorPart1": {
-    "message": "We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon ",
+    "message": "We had trouble opening the SaigonSafe browser extension. Open the SaigonSafe icon ",
     "description": "This will be used as part of a larger sentence, broken up to include the Bitwarden icon. The full sentence will read 'We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon [Bitwarden Icon] from the toolbar.'"
   },
   "openingExtensionToolbarErrorPart2": {
@@ -5707,7 +5707,7 @@
     "message": "Secure by design"
   },
   "importDataSecureByDesignBody": {
-    "message": "End-to-end encrypted handoff. Bitwarden never sees your $VENDOR$ login details.",
+    "message": "End-to-end encrypted handoff. SaigonSafe never sees your $VENDOR$ login details.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -5882,7 +5882,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "fil her til Bitwarden.",
+    "message": "fil her til SaigonSafe.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -6354,7 +6354,7 @@
     "message": "Log in with SSO"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Switch to the SSO sign-in page to finish importing into Bitwarden."
+    "message": "Switch to the SSO sign-in page to finish importing into SaigonSafe."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Encryption key transfer"
@@ -6579,7 +6579,7 @@
     "message": "Aktiv konto"
   },
   "bitwardenAccount": {
-    "message": "Bitwarden-konto"
+    "message": "SaigonSafe-konto"
   },
   "availableAccounts": {
     "message": "Tilgængelige konti"
@@ -6625,7 +6625,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "URI-matchregistrering er, hvordan Bitwarden identificerer forslag til autofuldførelse.",
+    "message": "URI-matchregistrering er, hvordan SaigonSafe identificerer forslag til autofuldførelse.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -6669,15 +6669,15 @@
     "description": "Body content for dialog which asks if the user wants to proceed to the browser's keyboard shortcut settings page"
   },
   "overrideDefaultBrowserAutofillTitle": {
-    "message": "Lad Bitwarden håndtere adgangskoder som standard?",
+    "message": "Lad SaigonSafe håndtere adgangskoder som standard?",
     "description": "Dialog title facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutofillDescription": {
-    "message": "Ignoreres denne indstilling, kan det forårsage konflikter mellem Bitwardens og webbrowserens autoudfyldningsforslag.",
+    "message": "Ignoreres denne indstilling, kan det forårsage konflikter mellem SaigonSafes og webbrowserens autoudfyldningsforslag.",
     "description": "Dialog message facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutoFillSettings": {
-    "message": "Lad Bitwarden håndtere adgangskoder som standard",
+    "message": "Lad SaigonSafe håndtere adgangskoder som standard",
     "description": "Label for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerCalloutTitle": {
@@ -6685,7 +6685,7 @@
     "description": "Title for the callout that prompts users to set Bitwarden as their default password manager"
   },
   "defaultPasswordManagerCalloutDesc": {
-    "message": "Du bliver bedt om at give $BROWSER$-browseren tilladelse til at gøre Bitwarden til din standardadgangskodeadministrator.",
+    "message": "Du bliver bedt om at give $BROWSER$-browseren tilladelse til at gøre SaigonSafe til din standardadgangskodeadministrator.",
     "description": "Description for the callout that prompts users to set Bitwarden as their default password manager",
     "placeholders": {
       "browser": {
@@ -6695,11 +6695,11 @@
     }
   },
   "privacyPermissionAdditionNotGrantedTitle": {
-    "message": "Kan ikke indstille Bitwarden som standard adgangskodehåndtering",
+    "message": "Kan ikke indstille SaigonSafe som standard adgangskodehåndtering",
     "description": "Title for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "privacyPermissionAdditionNotGrantedDescription": {
-    "message": "Der skal tildeles webbrowser fortrolighedstilladelser til Bitwarden for at indstille den til at håndtere adgangskoder som standard.",
+    "message": "Der skal tildeles webbrowser fortrolighedstilladelser til SaigonSafe for at indstille den til at håndtere adgangskoder som standard.",
     "description": "Description for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "makeDefault": {
@@ -6707,10 +6707,10 @@
     "description": "Button text for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerPromptTitle": {
-    "message": "Gør Bitwarden til browserens standardadgangskodeadministrator"
+    "message": "Gør SaigonSafe til browserens standardadgangskodeadministrator"
   },
   "defaultPasswordManagerPromptTitleV2": {
-    "message": "Gør Bitwarden til din standardadgangskodeadministrator",
+    "message": "Gør SaigonSafe til din standardadgangskodeadministrator",
     "description": "Label for the setting to make Bitwarden the default password manager"
   },
   "defaultPasswordManagerSettingHintV2": {
@@ -6722,13 +6722,13 @@
     "description": "Link text to browser autofill settings in the default password manager setting hint."
   },
   "defaultPasswordManagerPromptStep2AfterAllow": {
-    "message": "fra browserprompten for at give Bitwarden tilladelse til at ændre dine indstillinger."
+    "message": "fra browserprompten for at give SaigonSafe tilladelse til at ændre dine indstillinger."
   },
   "defaultPasswordManagerPromptStep3": {
     "message": "Vi slår din browsers indbyggede adgangskodeadministrator fra, så du kan få en sikker loginoplevelse."
   },
   "defaultPasswordManagerSuccessToast": {
-    "message": "Bitwarden er nu din standardadgangskodeadministrator i browseren"
+    "message": "SaigonSafe er nu din standardadgangskodeadministrator i browseren"
   },
   "allow": {
     "message": "Tillad",
@@ -7136,16 +7136,16 @@
     "message": "Download vedhæftning"
   },
   "downloadBitwarden": {
-    "message": "Download Bitwarden"
+    "message": "Download SaigonSafe"
   },
   "downloadBitwardenOnAllDevices": {
-    "message": "Download Bitwarden på alle enheder"
+    "message": "Download SaigonSafe på alle enheder"
   },
   "getTheMobileApp": {
     "message": "Hent mobilappen"
   },
   "getTheMobileAppDesc": {
-    "message": "Få adgang til dine adgangskoder på farten med Bitwarden-mobilappen."
+    "message": "Få adgang til dine adgangskoder på farten med SaigonSafe-mobilappen."
   },
   "getTheDesktopApp": {
     "message": "Hent skrivebordsappen"
@@ -7700,10 +7700,10 @@
     "message": "Biometrisk oplåsning er utilgængelig grundet fejlopsatte systemfiler."
   },
   "biometricsStatusHelptextDesktopDisconnected": {
-    "message": "Biometrisk oplåsning er utilgængelig, da Bitwarden-appen er lukket."
+    "message": "Biometrisk oplåsning er utilgængelig, da SaigonSafe-appen er lukket."
   },
   "biometricsStatusHelptextNotEnabledInDesktop": {
-    "message": "Biometrisk oplåsning er utilgængelig, da det ikke er aktiveret for $EMAIL$ i Bitwarden computer-appen.",
+    "message": "Biometrisk oplåsning er utilgængelig, da det ikke er aktiveret for $EMAIL$ i SaigonSafe computer-appen.",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -7735,7 +7735,7 @@
     "description": "Notification message for when a password has been regenerated"
   },
   "saveToBitwarden": {
-    "message": "Gem i Bitwarden",
+    "message": "Gem i SaigonSafe",
     "description": "Confirmation message for saving a login to Bitwarden"
   },
   "spaceCharacterDescriptor": {
@@ -7976,13 +7976,13 @@
     "message": "Use folders to organize vault items. They're just for you. No one else will see or use them."
   },
   "introCarouselLabel": {
-    "message": "Velkommen til Bitwarden"
+    "message": "Velkommen til SaigonSafe"
   },
   "securityPrioritized": {
     "message": "Sikkerhed i højsædet"
   },
   "securityPrioritizedBody": {
-    "message": "Gem logins, kort og identiteter i din sikre boks. Bitwarden bruger zero-knowledge, end-to-end-kryptering til at beskytte det, der er vigtigt for dig."
+    "message": "Gem logins, kort og identiteter i din sikre boks. SaigonSafe bruger zero-knowledge, end-to-end-kryptering til at beskytte det, der er vigtigt for dig."
   },
   "quickLogin": {
     "message": "Hurtigt og nemt login"
@@ -8000,7 +8000,7 @@
     "message": "Dine data, når og hvor du har brug for dem"
   },
   "secureDevicesBody": {
-    "message": "Gem ubegrænsede adgangskoder på ubegrænsede enheder med Bitwardens mobil-, browser- og skrivebordsapps."
+    "message": "Gem ubegrænsede adgangskoder på ubegrænsede enheder med SaigonSafes mobil-, browser- og skrivebordsapps."
   },
   "nudgeBadgeAria": {
     "message": "1 meddelelse"
@@ -8009,7 +8009,7 @@
     "message": "Importér eksisterende adgangskoder"
   },
   "emptyVaultNudgeBody": {
-    "message": "Brug importøren til hurtigt at overføre logins til Bitwarden uden manuelt at tilføje dem."
+    "message": "Brug importøren til hurtigt at overføre logins til SaigonSafe uden manuelt at tilføje dem."
   },
   "emptyVaultNudgeButton": {
     "message": "Importér nu"
@@ -8128,7 +8128,7 @@
     "message": "Om denne indstilling"
   },
   "permitCipherDetailsDescription": {
-    "message": "Bitwarden bruger gemte login-URI'er til at identificere, hvilket ikon eller hvilken URL til skift adgangskode der skal bruges for at forbedre din oplevelse. Der indsamles eller gemmes ingen oplysninger, når du bruger denne tjeneste."
+    "message": "SaigonSafe bruger gemte login-URI'er til at identificere, hvilket ikon eller hvilken URL til skift adgangskode der skal bruges for at forbedre din oplevelse. Der indsamles eller gemmes ingen oplysninger, når du bruger denne tjeneste."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "Tilføj 3 hurtige kopiknapper ved siden af elementer for at kopiere dit brugernavn, din adgangskode eller din bekræftelseskode til udklipsholderen."
@@ -8137,7 +8137,7 @@
     "message": "Du har ikke tilladelse til at se denne side. Prøv at logge ind med en anden konto."
   },
   "wasmNotSupported": {
-    "message": "WebAssembly understøttes ikke i din browser, eller er ikke aktiveret. WebAssembly er påkrævet for at bruge Bitwarden-appen.",
+    "message": "WebAssembly understøttes ikke i din browser, eller er ikke aktiveret. WebAssembly er påkrævet for at bruge SaigonSafe-appen.",
     "description": "'WebAssembly' is a technical term and should not be translated."
   },
   "showMore": {
@@ -8225,7 +8225,7 @@
     "message": "Fejl: Kan ikke dekryptere"
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "Din organisation bruger ikke længere hovedadgangskoder til at logge ind på Bitwarden. Bekræft organisationen og domænet for at fortsætte."
+    "message": "Din organisation bruger ikke længere hovedadgangskoder til at logge ind på SaigonSafe. Bekræft organisationen og domænet for at fortsætte."
   },
   "continueWithLogIn": {
     "message": "Fortsæt med login"
@@ -8311,7 +8311,7 @@
     "message": "Angiv en oplåsningsmetode for at ændre din timeouthandling"
   },
   "sessionTimeoutSuppressedByConnectedDevice": {
-    "message": "Administreres af Bitwarden-skrivebordsappen. Åbn skrivebordsappen for at redigere."
+    "message": "Administreres af SaigonSafe-skrivebordsappen. Åbn skrivebordsappen for at redigere."
   },
   "percentageCompleted": {
     "message": "$PERCENT$% fuldført",
@@ -8429,7 +8429,7 @@
     "message": "Synchronize unlock with desktop"
   },
   "syncUnlockWithDesktopDescription1": {
-    "message": "The Bitwarden browser extension and desktop app lock and unlock together. Biometrics will be used if available."
+    "message": "The SaigonSafe browser extension and desktop app lock and unlock together. Biometrics will be used if available."
   },
   "sharedUnlockUnavailableUntrustedDevice": {
     "message": "Delt oplåsning er ikke tilgængelig, fordi du valgte ikke at huske denne enhed. Prøv at logge ind igen for at aktivere denne indstilling."
@@ -8438,13 +8438,13 @@
     "message": "Ny tilladelse påkrævet"
   },
   "sharedUnlockDesktopPermissionDesc": {
-    "message": "For at bruge delt oplåsning har Bitwarden brug for tilladelse til at kommunikere med skrivebordsappen. Når du fortsætter, beder browseren dig om at godkende det."
+    "message": "For at bruge delt oplåsning har SaigonSafe brug for tilladelse til at kommunikere med skrivebordsappen. Når du fortsætter, beder browseren dig om at godkende det."
   },
   "sharedUnlockDesktopPermissionWarning": {
-    "message": "Bitwarden låser og genindlæser. Når du har godkendt, genindlæses udvidelsen og låser din boks."
+    "message": "SaigonSafe låser og genindlæser. Når du har godkendt, genindlæses udvidelsen og låser din boks."
   },
   "biometricPermissionDesc": {
-    "message": "For at bruge biometrisk oplåsning har Bitwarden brug for tilladelse til at kommunikere med skrivebordsappen. Når du fortsætter, beder browseren dig om at godkende det."
+    "message": "For at bruge biometrisk oplåsning har SaigonSafe brug for tilladelse til at kommunikere med skrivebordsappen. Når du fortsætter, beder browseren dig om at godkende det."
   },
   "enterMonth": {
     "message": "Indtast måned."
@@ -8947,15 +8947,15 @@
     "message": "Unable to determine item ID"
   },
   "newExperienceDialogTitle": {
-    "message": "Bitwarden har fået et nyt udseende",
+    "message": "SaigonSafe har fået et nyt udseende",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Better experience, same trusted security. The Bitwarden vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
+    "message": "Better experience, same trusted security. The SaigonSafe vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "A preview of the redesigned Bitwarden vault.",
+    "message": "A preview of the redesigned SaigonSafe vault.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {

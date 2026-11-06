@@ -1,20 +1,20 @@
 {
   "appName": {
-    "message": "Bitwarden"
+    "message": "SaigonSafe"
   },
   "appLogoLabel": {
-    "message": "Bitwarden logó"
+    "message": "SaigonSafe logó"
   },
   "extName": {
-    "message": "Bitwarden Jelszókezelő",
+    "message": "SaigonSafe",
     "description": "Extension name, MUST be less than 40 characters (Safari restriction)"
   },
   "extNameBeta": {
-    "message": "Bitwarden jelszókezelő béta",
+    "message": "SaigonSafe jelszókezelő béta",
     "description": "Extension name for the beta channel, MUST be less than 40 characters (Safari restriction)"
   },
   "extDesc": {
-    "message": "Legyen otthon, munkában, vagy úton, a Bitwarden könnyen biztosítja jelszavát, kulcsait, és kényes információit",
+    "message": "Legyen otthon, munkában, vagy úton, a SaigonSafe könnyen biztosítja jelszavát, kulcsait, és kényes információit",
     "description": "Extension description, MUST be less than 112 characters (Safari restriction)"
   },
   "loginOrCreateNewAccount": {
@@ -27,13 +27,13 @@
     "message": "Fiók létrehozása"
   },
   "welcomeToBitwarden": {
-    "message": "Welcome to Bitwarden"
+    "message": "Welcome to SaigonSafe"
   },
   "createYourAccountOrLogIn": {
     "message": "Create your account or log in"
   },
   "newToBitwarden": {
-    "message": "Új vagyunk a Bitwardenben?"
+    "message": "Új vagyunk a SaigonSafeben?"
   },
   "logInWithPasskey": {
     "message": "Bejelentkezés hozzáférési kulccsal"
@@ -330,19 +330,19 @@
     "message": "Tovább a webes alkalmazáshoz?"
   },
   "continueToWebAppDesc": {
-    "message": "Fedezzük fel a Bitwarden-fiók további funkcióit a webalkalmazásban."
+    "message": "Fedezzük fel a SaigonSafe-fiók további funkcióit a webalkalmazásban."
   },
   "continueToHelpCenter": {
     "message": "Tovább a Segítség Központhoz?"
   },
   "continueToHelpCenterDesc": {
-    "message": "További információ a Bitwarden használatáról a Segítség Központban."
+    "message": "További információ a SaigonSafe használatáról a Segítség Központban."
   },
   "continueToBrowserExtensionStore": {
     "message": "Továbblépés a böngésző bővítmények áruházba?"
   },
   "continueToBrowserExtensionStoreDesc": {
-    "message": "Segítsünk másoknak megtudni, hogy a Bitwarden megfelelő-e számukra. Látogassunk el a böngésző bővítmény áruházba és értékeljük most."
+    "message": "Segítsünk másoknak megtudni, hogy a SaigonSafe megfelelő-e számukra. Látogassunk el a böngésző bővítmény áruházba és értékeljük most."
   },
   "fingerprintPhrase": {
     "message": "Ujjlenyomat kifejezés",
@@ -359,13 +359,13 @@
     "message": "Kijelentkezés"
   },
   "aboutBitwarden": {
-    "message": "Bitwarden névjegy"
+    "message": "SaigonSafe névjegy"
   },
   "about": {
     "message": "Névjegy"
   },
   "moreFromBitwarden": {
-    "message": "További infó a Bitwardenről"
+    "message": "További infó a SaigonSaferől"
   },
   "continueToBitwardenDotCom": {
     "message": "Folytatás a bitwarden.com webhelyen?"
@@ -487,10 +487,10 @@
     "message": "Bitwardsn Segítségközpont"
   },
   "communityForums": {
-    "message": "Bitwarden közösségi fórum felfedezése"
+    "message": "SaigonSafe közösségi fórum felfedezése"
   },
   "contactSupport": {
-    "message": "Kapcsolatfelvétel a Bitwarden támogatással"
+    "message": "Kapcsolatfelvétel a SaigonSafe támogatással"
   },
   "sync": {
     "message": "Szinkronizálás"
@@ -512,7 +512,7 @@
     "message": "Automatikusan létrehoz erős, egyedi jelszavakat a bejelentkezéseidhez."
   },
   "bitWebVaultApp": {
-    "message": "Bitwarden webes alkalmazás"
+    "message": "SaigonSafe webes alkalmazás"
   },
   "select": {
     "message": "Kiválaszt"
@@ -1107,10 +1107,10 @@
     "message": "Tegyük zökkenőmentessé a kétlépcsős azonosítást."
   },
   "totpHelper": {
-    "message": "A Bitwarden képes tárolni és kitölteni a kétlépcsős ellenőrző kódokat. Másoljuk ki és illesszük be a kulcsot ebbe a mezőbe."
+    "message": "A SaigonSafe képes tárolni és kitölteni a kétlépcsős ellenőrző kódokat. Másoljuk ki és illesszük be a kulcsot ebbe a mezőbe."
   },
   "totpHelperWithCapture": {
-    "message": "A Bitwarden képes tárolni és kitölteni a kétlépcsős ellenőrző kódokat. Válasszuk a kamera ikont, hogy képernyőképet készítsünk a webhely hitelesítő QR kódjáról vagy másoljuk ki és illesszük be a kulcsot ebbe a mezőbe."
+    "message": "A SaigonSafe képes tárolni és kitölteni a kétlépcsős ellenőrző kódokat. Válasszuk a kamera ikont, hogy képernyőképet készítsünk a webhely hitelesítő QR kódjáról vagy másoljuk ki és illesszük be a kulcsot ebbe a mezőbe."
   },
   "learnMoreAboutAuthenticators": {
     "message": "További információ a hitelesítőkről"
@@ -1200,7 +1200,7 @@
     "message": "A kétlépcsős bejelentkezés biztonságosabbá teszi a fiókot azáltal, hogy ellenőrizni kell a bejelentkezést egy másik olyan eszközzel mint például biztonsági kulcs, hitelesítő alkalmazás, SMS, telefon hívás vagy email. A kétlépcsős bejelentkezést a bitwarden.com webes széfben lehet engedélyezni. Felkeressük a webhelyet most?"
   },
   "twoStepLoginConfirmationContent": {
-    "message": "Tegyük biztonságosabbá a fiókot a kétlépcsős bejelentkezés beállításával a Bitwarden webalkalmazásban."
+    "message": "Tegyük biztonságosabbá a fiókot a kétlépcsős bejelentkezés beállításával a SaigonSafe webalkalmazásban."
   },
   "twoStepLoginConfirmationTitle": {
     "message": "Tovább a webes alkalmazáshoz?"
@@ -1359,7 +1359,7 @@
     "message": "Ugrás a beállításhoz"
   },
   "notificationAddDesc": {
-    "message": "A Bitwarden megjegyezze ezt a jelszót?"
+    "message": "A SaigonSafe megjegyezze ezt a jelszót?"
   },
   "notificationAddSave": {
     "message": "Mentés"
@@ -1395,11 +1395,11 @@
     }
   },
   "notificationLoginSaveConfirmation": {
-    "message": "mentésre került a Bitwardenbe.",
+    "message": "mentésre került a SaigonSafebe.",
     "description": "Shown to user after item is saved."
   },
   "notificationLoginUpdatedConfirmation": {
-    "message": "frissítésre került a Bitwardenben.",
+    "message": "frissítésre került a SaigonSafeben.",
     "description": "Shown to user after item is updated."
   },
   "selectItemAriaLabel": {
@@ -1497,13 +1497,13 @@
     "message": "Kérés az új hozzáféréi kulcsok mentésére vagy bejelentkezés a széfben tárolt hozzáférési kulcsokkal. Minden bejelentkezett fiókra vonatkozik."
   },
   "notificationChangeDesc": {
-    "message": "Frissítésre kerüljön a jelszó a Bitwardenben?"
+    "message": "Frissítésre kerüljön a jelszó a SaigonSafeben?"
   },
   "notificationChangeSave": {
     "message": "Frissítés"
   },
   "notificationUnlockDesc": {
-    "message": "A Bitwarden széf feloldása az automatikus kitöltési kérés teljesítéséhez."
+    "message": "A SaigonSafe széf feloldása az automatikus kitöltési kérés teljesítéséhez."
   },
   "notificationUnlock": {
     "message": "Feloldás"
@@ -1801,10 +1801,10 @@
     "message": "Ezt a jelszó kerül használatba a fájl exportálására és importálására."
   },
   "accountRestrictedOptionDescription": {
-    "message": "Használjuk a fiók felhasználónevéből és mesterjelszavából származó fióktitkosítási kulcsot az exportálás titkosításához és az importálást csak az aktuális Bitwarden fiókra korlátozzuk."
+    "message": "Használjuk a fiók felhasználónevéből és mesterjelszavából származó fióktitkosítási kulcsot az exportálás titkosításához és az importálást csak az aktuális SaigonSafe fiókra korlátozzuk."
   },
   "passwordProtectedOptionDescription": {
-    "message": "Állítsunk be egy fájl jelszót az exportálás titkosításához és importáljuk azt bármely Bitwarden fiókba a visszafejtéshez használt jelszó használatával."
+    "message": "Állítsunk be egy fájl jelszót az exportálás titkosításához és importáljuk azt bármely SaigonSafe fiókba a visszafejtéshez használt jelszó használatával."
   },
   "exportTypeHeading": {
     "message": "Exportálási típus"
@@ -1833,7 +1833,7 @@
     "message": "Ez az exportálás titkosítja az adatokat a fiók titkosítási kulcsával. Ha valaha a diók forgatási kulcsa más lesz, akkor újra exportálni kell, mert nem lehet visszafejteni ezt az exportálási fájlt."
   },
   "encExportAccountWarningDesc": {
-    "message": "A fiók titkosítási kulcsai minden Bitwarden felhasználói fiókhoz egyediek, ezért nem importálhatunk titkosított exportálást egy másik fiókba."
+    "message": "A fiók titkosítási kulcsai minden SaigonSafe felhasználói fiókhoz egyediek, ezért nem importálhatunk titkosított exportálást egy másik fiókba."
   },
   "exportMasterPassword": {
     "message": "Add meg a jelszavad a széf adataid exportálásához."
@@ -2059,7 +2059,7 @@
     "message": "Prémium funkció megvásárlása"
   },
   "premiumPurchaseAlertV2": {
-    "message": "Prémium szolgáltatást vásárolhatunk a Bitwarden webalkalmazás fiókbeállításai között."
+    "message": "Prémium szolgáltatást vásárolhatunk a SaigonSafe webalkalmazás fiókbeállításai között."
   },
   "premiumFeatures": {
     "message": "Áttérés prémium verzióra és fogadás:"
@@ -2165,7 +2165,7 @@
     "message": "Hitelesítő alkalmazás"
   },
   "authenticatorAppDescV2": {
-    "message": "Adjunk meg egy hitelesítő alkalmazás, például a Bitwarden Authenticator által generált kódot.",
+    "message": "Adjunk meg egy hitelesítő alkalmazás, például a SaigonSafe Authenticator által generált kódot.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -2198,7 +2198,7 @@
     "message": "Saját üzemeltetésű környezet"
   },
   "selfHostedBaseUrlHint": {
-    "message": "Adjuk meg a helyileg tárolt Bitwarden telepítés alap webcímét. Példa: https://bitwarden.company.com"
+    "message": "Adjuk meg a helyileg tárolt SaigonSafe telepítés alap webcímét. Példa: https://bitwarden.company.com"
   },
   "selfHostedCustomEnvHeader": {
     "message": "Speciális konfigurációhoz külön-külön megadhatjuk az egyes szolgáltatások alap webcímét."
@@ -2251,7 +2251,7 @@
     "message": "Az automatikus kitöltési javaslatok könnyű megtalálása"
   },
   "autofillSpotlightDesc": {
-    "message": "Kapcsoljuk ki a böngésző automatikus kitöltési beállításait, így azok nem ütköznek a Bitwardennel."
+    "message": "Kapcsoljuk ki a böngésző automatikus kitöltési beállításait, így azok nem ütköznek a SaigonSafenel."
   },
   "turnOffBrowserAutofill": {
     "message": "$BROWSER$ automatikus kitöltés kikapcsolása",
@@ -2308,7 +2308,7 @@
     "message": "Automatikus kitöltési javaslatok megjelenítése űrlapmezőknél"
   },
   "howDoesBitwardenProtectFromPhishing": {
-    "message": "Hogyan védi meg a Bitwarden az adathalászattól az adatokat?"
+    "message": "Hogyan védi meg a SaigonSafe az adathalászattól az adatokat?"
   },
   "currentWebsite": {
     "message": "Jelenlegi webhely"
@@ -3241,7 +3241,7 @@
     "message": "Gyenge mesterjelszó"
   },
   "weakMasterPasswordDesc": {
-    "message": "A választott mesterjelszó gyenge. Erős jelszót (vagy kifejezést) kell használni a Bitwarden fiók megfelelő védelme érdekében. Biztosan ezt a mesterjelszót szeretnénk használni?"
+    "message": "A választott mesterjelszó gyenge. Erős jelszót (vagy kifejezést) kell használni a SaigonSafe fiók megfelelő védelme érdekében. Biztosan ezt a mesterjelszót szeretnénk használni?"
   },
   "rotateAccountEncKey": {
     "message": "A felhasználói fiókom titkosítókódját is cseréljük le"
@@ -3253,7 +3253,7 @@
     "message": "Biztosan cserére kerüljön a fiók titkosító kulcsa?"
   },
   "updateEncryptionKeyWarning": {
-    "message": "A titkosítási kulcs frissítése után ki kell jelentkezni és vissza kell jelentkezni az összes jelenleg használt Bitwarden alkalmazásba (például a mobilalkalmazás vagy a böngésző bővítmények). A kijelentkezés és a bejelentkezés elmulasztása (amely letölti az új titkosítási kulcsot) adatvesztést okozhat. Megkíséreljük az automatikusan kijelentkeztetést, azonban ez késhet."
+    "message": "A titkosítási kulcs frissítése után ki kell jelentkezni és vissza kell jelentkezni az összes jelenleg használt SaigonSafe alkalmazásba (például a mobilalkalmazás vagy a böngésző bővítmények). A kijelentkezés és a bejelentkezés elmulasztása (amely letölti az új titkosítási kulcsot) adatvesztést okozhat. Megkíséreljük az automatikusan kijelentkeztetést, azonban ez késhet."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "A fiókhoz korlátozottan mentett exportálások érvénytelenek lesznek."
@@ -3281,10 +3281,10 @@
     "message": "PIN kód beállítása"
   },
   "setYourPinCode": {
-    "message": "A pinkód beállítása a Bitwarden feloldásához. A pinkód beállítás alaphelyzetbe kerül, ha teljesen kijelentkezünk az alkalmazásból."
+    "message": "A pinkód beállítása a SaigonSafe feloldásához. A pinkód beállítás alaphelyzetbe kerül, ha teljesen kijelentkezünk az alkalmazásból."
   },
   "setPinCode": {
-    "message": "Ezt a PIN kódot használhatjuk a Bitwarden feloldásához. A PIN kód alaphelyzetbe kerül, ha valaha is teljesen kijelentkezünk az alkalmazásból."
+    "message": "Ezt a PIN kódot használhatjuk a SaigonSafe feloldásához. A PIN kód alaphelyzetbe kerül, ha valaha is teljesen kijelentkezünk az alkalmazásból."
   },
   "pinRequired": {
     "message": "A pinkód szükséges."
@@ -3305,7 +3305,7 @@
     "message": "Várakozás megerősítésre az asztali alkalmazásból"
   },
   "awaitDesktopDesc": {
-    "message": "Erősítsük meg a biometrikus adatok használatát a Bitwarden asztali alkalmazásban a biometrikus adatok engedélyezéséhez a böngészőben."
+    "message": "Erősítsük meg a biometrikus adatok használatát a SaigonSafe asztali alkalmazásban a biometrikus adatok engedélyezéséhez a böngészőben."
   },
   "lockWithMasterPassOnRestart": {
     "message": "Lezárás mesterjelszóval a böngésző újraindításakor"
@@ -3420,7 +3420,7 @@
     "message": "Az űrlapot egy másik domain tárolja, mint a mentett bejelentkezés URI-ja. Az automatikus kitöltéshez válasszuk az OK gombot, a leállításhoz pedig a Mégsem lehetőséget."
   },
   "autofillIframeWarningTip": {
-    "message": "Ennek a figyelmeztetésnek a jövőbeni elkerülése érdekében mentsük el ezt az URI-t - $HOSTNAME$ - a Bitwarden bejelentkezési elemébe ennél a webhelynél.",
+    "message": "Ennek a figyelmeztetésnek a jövőbeni elkerülése érdekében mentsük el ezt az URI-t - $HOSTNAME$ - a SaigonSafe bejelentkezési elemébe ennél a webhelynél.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -3429,7 +3429,7 @@
     }
   },
   "topLayerHijackWarning": {
-    "message": "Ez az oldal zavarja a Bitwarden élményt. Biztonsági intézkedésként ideiglenesen letiltásra került a Bitwarden belső menü."
+    "message": "Ez az oldal zavarja a SaigonSafe élményt. Biztonsági intézkedésként ideiglenesen letiltásra került a SaigonSafe belső menü."
   },
   "setMasterPassword": {
     "message": "Mesterjelszó beállítása"
@@ -3531,13 +3531,13 @@
     "message": "A böngésző integráció nincs beüzemelve."
   },
   "desktopIntegrationDisabledDesc": {
-    "message": "A böngésző integráció nincs beüzemelve a Bitwarden asztali alkalmazásban. Engedélyezzük az asztali alkalmazás beállításai között."
+    "message": "A böngésző integráció nincs beüzemelve a SaigonSafe asztali alkalmazásban. Engedélyezzük az asztali alkalmazás beállításai között."
   },
   "startDesktopTitle": {
-    "message": "A Bitwarden asztali alkalmazás indítása"
+    "message": "A SaigonSafe asztali alkalmazás indítása"
   },
   "startDesktopDesc": {
-    "message": "A Bitwarden asztali alkalmazást el kell indítani a biometrikus adatokkal feloldás használatához."
+    "message": "A SaigonSafe asztali alkalmazást el kell indítani a biometrikus adatokkal feloldás használatához."
   },
   "errorEnableBiometricTitle": {
     "message": "Nem lehet beüzemelni a biometrikus adatokat."
@@ -3591,7 +3591,7 @@
     "message": "A biometria nem sikerült."
   },
   "biometricsFailedDesc": {
-    "message": "A biometrikus adatokat nem lehet kitölteni, fontoljuk meg a mesterjelszó használatát vagy a kijelentkezést. Ha ez továbbra is fennáll, forduljunk a Bitwarden ügyfélszolgálatához."
+    "message": "A biometrikus adatokat nem lehet kitölteni, fontoljuk meg a mesterjelszó használatát vagy a kijelentkezést. Ha ez továbbra is fennáll, forduljunk a SaigonSafe ügyfélszolgálatához."
   },
   "nativeMessagingPermissionErrorTitle": {
     "message": "A jogosultság nincs megadva."
@@ -3634,7 +3634,7 @@
     "message": "Kizárt domainek"
   },
   "excludedDomainsDesc": {
-    "message": "A Bitwarden nem fogja kérni a domainek bejelentkezési adatainak mentését. A változások életbe lépéséhez frissíteni kell az oldalt."
+    "message": "A SaigonSafe nem fogja kérni a domainek bejelentkezési adatainak mentését. A változások életbe lépéséhez frissíteni kell az oldalt."
   },
   "blockedDomainsDesc": {
     "message": "Az automatikus kitöltés és az egyéb kapcsolódó funkciók ezeken a webhelyeken nincsenek a kínálatban. A változtatások életbe lépéséhez frissíteni kell az oldalt."
@@ -3766,24 +3766,24 @@
     "message": "A kockázatos bejelentkezések listájának illusztrációja."
   },
   "welcomeDialogGraphicAlt": {
-    "message": "A Bitwarden széf oldal elrendezésének illusztrációja."
+    "message": "A SaigonSafe széf oldal elrendezésének illusztrációja."
   },
   "generatePasswordSlideDesc": {
-    "message": "Gyorsan generálhatunk erős, egyedi jelszót a Bitwarden automatikus kitöltési menüjével a kockázatos webhelyen.",
+    "message": "Gyorsan generálhatunk erős, egyedi jelszót a SaigonSafe automatikus kitöltési menüjével a kockázatos webhelyen.",
     "description": "Description of the generate password slide on the at-risk password page carousel"
   },
   "generatePasswordSlideImgAltPeriod": {
-    "message": "A Bitwarden automatikus kitöltési menüjének illusztrációja, amely egy generált jelszót jelenít meg."
+    "message": "A SaigonSafe automatikus kitöltési menüjének illusztrációja, amely egy generált jelszót jelenít meg."
   },
   "updateInBitwarden": {
-    "message": "Frissítés a Bitwardenben"
+    "message": "Frissítés a SaigonSafeben"
   },
   "updateInBitwardenSlideDesc": {
-    "message": "A Bitwarden ezután felkér a jelszó frissítésére a jelszókezelőben.",
+    "message": "A SaigonSafe ezután felkér a jelszó frissítésére a jelszókezelőben.",
     "description": "Description of the update in Bitwarden slide on the at-risk password page carousel"
   },
   "updateInBitwardenSlideImgAltPeriod": {
-    "message": "Illusztráció a Bitwarden értesítéséről, amely felszólítja a felhasználót a bejelentkezési adatok frissítésére."
+    "message": "Illusztráció a SaigonSafe értesítéséről, amely felszólítja a felhasználót a bejelentkezési adatok frissítésére."
   },
   "turnOnAutofill": {
     "message": "Automatikus kitöltés bekapcsolása"
@@ -4345,10 +4345,10 @@
     "message": "Hiba történt az automatikus kitöltési adatok beolvasásakor."
   },
   "couldNotDecryptVaultItem": {
-    "message": "A Bitwarden nem tudta visszafejteni a lentebb felsorolt széf elemet. Lépjünk kapcsolatba a Bitwarden ügyfélszolgálatával és adjuk meg az alábbi elem azonosítót, hogy megtudjuk, helyreállítható-e."
+    "message": "A SaigonSafe nem tudta visszafejteni a lentebb felsorolt széf elemet. Lépjünk kapcsolatba a SaigonSafe ügyfélszolgálatával és adjuk meg az alábbi elem azonosítót, hogy megtudjuk, helyreállítható-e."
   },
   "couldNotDecryptVaultItems": {
-    "message": "A Bitwarden nem tudta visszafejteni a lentebb felsorolt széf elemeket. Lépjünk kapcsolatba a Bitwarden ügyfélszolgálatával és adjuk meg az alábbi elemek azonosítót, hogy megtudjuk, helyreállíthatók-e."
+    "message": "A SaigonSafe nem tudta visszafejteni a lentebb felsorolt széf elemeket. Lépjünk kapcsolatba a SaigonSafe ügyfélszolgálatával és adjuk meg az alábbi elemek azonosítót, hogy megtudjuk, helyreállíthatók-e."
   },
   "itemId": {
     "message": "Elem azonosító",
@@ -4458,11 +4458,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Generálta: Bitwarden.",
+    "message": "Generálta: SaigonSafe.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "Webhely: $WEBSITE$. Generálta: Bitwarden.",
+    "message": "Webhely: $WEBSITE$. Generálta: SaigonSafe.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -4684,7 +4684,7 @@
     "message": "Egy értesítés lett elküldve az eszközre."
   },
   "notificationSentDevicePart1": {
-    "message": "A Bitwarden zárolás feloldása az eszközön vagy: "
+    "message": "A SaigonSafe zárolás feloldása az eszközön vagy: "
   },
   "notificationSentDeviceAnchor": {
     "message": "webalkalmazás"
@@ -5184,15 +5184,15 @@
     "message": "Ugrás a tartalomra"
   },
   "bitwardenOverlayButton": {
-    "message": "Bitwarden automatikus kitöltés menü gomb",
+    "message": "SaigonSafe automatikus kitöltés menü gomb",
     "description": "Page title for the iframe containing the overlay button"
   },
   "toggleBitwardenVaultOverlay": {
-    "message": "Bitwarden automatikus kitöltés menü váltás",
+    "message": "SaigonSafe automatikus kitöltés menü váltás",
     "description": "Screen reader and tool tip label for the overlay button"
   },
   "bitwardenVault": {
-    "message": "Bitwarden automatikus kitöltési menü",
+    "message": "SaigonSafe automatikus kitöltési menü",
     "description": "Page title in overlay"
   },
   "unlockYourAccountToViewMatchingLogins": {
@@ -5264,7 +5264,7 @@
     "description": "Screen reader text (aria-label) for new identity button within inline menu"
   },
   "bitwardenOverlayMenuAvailable": {
-    "message": "Bitwarden automatikus kitöltés menü elérhető. Nyomja meg a lefele nyilat a kiválasztáshoz.",
+    "message": "SaigonSafe automatikus kitöltés menü elérhető. Nyomja meg a lefele nyilat a kiválasztáshoz.",
     "description": "Screen reader text for announcing when the overlay opens on the page"
   },
   "turnOn": {
@@ -5301,7 +5301,7 @@
     "message": "Import successful"
   },
   "importConfirmationBody": {
-    "message": "You’ve successfully imported $AMOUNT$ items into Bitwarden.",
+    "message": "You’ve successfully imported $AMOUNT$ items into SaigonSafe.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -5310,7 +5310,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "You’ve successfully imported 1 item into Bitwarden."
+    "message": "You’ve successfully imported 1 item into SaigonSafe."
   },
   "importConfirmationTipLabel": {
     "message": "Tip:"
@@ -5355,13 +5355,13 @@
     "message": "Something went wrong..."
   },
   "openingExtensionError": {
-    "message": "We had trouble opening the Bitwarden browser extension. Click the button to open it now."
+    "message": "We had trouble opening the SaigonSafe browser extension. Click the button to open it now."
   },
   "openExtension": {
     "message": "Open extension"
   },
   "openingExtensionToolbarErrorPart1": {
-    "message": "We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon ",
+    "message": "We had trouble opening the SaigonSafe browser extension. Open the SaigonSafe icon ",
     "description": "This will be used as part of a larger sentence, broken up to include the Bitwarden icon. The full sentence will read 'We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon [Bitwarden Icon] from the toolbar.'"
   },
   "openingExtensionToolbarErrorPart2": {
@@ -5707,7 +5707,7 @@
     "message": "Biztonságos a tervezéssel"
   },
   "importDataSecureByDesignBody": {
-    "message": "Végpontok közötti titkosított átadás. A Bitwarden soha nem látja $VENDOR$ bejelentkezési adatait.",
+    "message": "Végpontok közötti titkosított átadás. A SaigonSafe soha nem látja $VENDOR$ bejelentkezési adatait.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -5882,7 +5882,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "fájlt ide a Bitwardenhez.",
+    "message": "fájlt ide a SaigonSafehez.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -6354,7 +6354,7 @@
     "message": "Log in with SSO"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Switch to the SSO sign-in page to finish importing into Bitwarden."
+    "message": "Switch to the SSO sign-in page to finish importing into SaigonSafe."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Encryption key transfer"
@@ -6579,7 +6579,7 @@
     "message": "Aktív fiók"
   },
   "bitwardenAccount": {
-    "message": "Bitwarden fiók"
+    "message": "SaigonSafe fiók"
   },
   "availableAccounts": {
     "message": "Elérhető fiókok"
@@ -6625,7 +6625,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "Az URI egyezés észlelése az, ahogyan a Bitwarden azonosítja az automatikus kitöltési javaslatokat.",
+    "message": "Az URI egyezés észlelése az, ahogyan a SaigonSafe azonosítja az automatikus kitöltési javaslatokat.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -6669,15 +6669,15 @@
     "description": "Body content for dialog which asks if the user wants to proceed to the browser's keyboard shortcut settings page"
   },
   "overrideDefaultBrowserAutofillTitle": {
-    "message": "Legyen a Bitwarden az alapértelmezett jelszókezelő?",
+    "message": "Legyen a SaigonSafe az alapértelmezett jelszókezelő?",
     "description": "Dialog title facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutofillDescription": {
-    "message": "Ennek az opciónak a figyelmen kívül hagyása ütközést okozhat a Bitwarden automatikus kitöltési menü és a böngésző között.",
+    "message": "Ennek az opciónak a figyelmen kívül hagyása ütközést okozhat a SaigonSafe automatikus kitöltési menü és a böngésző között.",
     "description": "Dialog message facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutoFillSettings": {
-    "message": "Legyen a Bitwarden az alapértelmezett jelszókezelő",
+    "message": "Legyen a SaigonSafe az alapértelmezett jelszókezelő",
     "description": "Label for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerCalloutTitle": {
@@ -6685,7 +6685,7 @@
     "description": "Title for the callout that prompts users to set Bitwarden as their default password manager"
   },
   "defaultPasswordManagerCalloutDesc": {
-    "message": "Felkérést kapunk, hogy adjunk $BROWSER$ böngésző jogosultságote a Bitwarden alapértelmezett jelszókezelőjévé alakításához.",
+    "message": "Felkérést kapunk, hogy adjunk $BROWSER$ böngésző jogosultságote a SaigonSafe alapértelmezett jelszókezelőjévé alakításához.",
     "description": "Description for the callout that prompts users to set Bitwarden as their default password manager",
     "placeholders": {
       "browser": {
@@ -6695,11 +6695,11 @@
     }
   },
   "privacyPermissionAdditionNotGrantedTitle": {
-    "message": "A Bitwarden nem állítható be alapértelmezett jelszókezelőként.",
+    "message": "A SaigonSafe nem állítható be alapértelmezett jelszókezelőként.",
     "description": "Title for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "privacyPermissionAdditionNotGrantedDescription": {
-    "message": "Ki kell osztani a böngésző adatvédelmi jogosultságait a Bitwardennek az alapértelmezett jelszókezelőként történő beállításhoz.",
+    "message": "Ki kell osztani a böngésző adatvédelmi jogosultságait a SaigonSafenek az alapértelmezett jelszókezelőként történő beállításhoz.",
     "description": "Description for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "makeDefault": {
@@ -6707,10 +6707,10 @@
     "description": "Button text for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerPromptTitle": {
-    "message": "Legyen a Bitwarden az alapértelmezett böngésző jelszókezelő."
+    "message": "Legyen a SaigonSafe az alapértelmezett böngésző jelszókezelő."
   },
   "defaultPasswordManagerPromptTitleV2": {
-    "message": "Legyen a Bitwarden az alapértelmezett jelszókezelő",
+    "message": "Legyen a SaigonSafe az alapértelmezett jelszókezelő",
     "description": "Label for the setting to make Bitwarden the default password manager"
   },
   "defaultPasswordManagerSettingHintV2": {
@@ -6722,13 +6722,13 @@
     "description": "Link text to browser autofill settings in the default password manager setting hint."
   },
   "defaultPasswordManagerPromptStep2AfterAllow": {
-    "message": "a böngésző felszólításából, hogy adjunk engedélyt a Bitwardennek a beállítások módosítására."
+    "message": "a böngésző felszólításából, hogy adjunk engedélyt a SaigonSafenek a beállítások módosítására."
   },
   "defaultPasswordManagerPromptStep3": {
     "message": "A böngésző beépített jelszókezelője kikapcsolásra kerül, hogy biztonságos bejelentkezési élményt kapjunk."
   },
   "defaultPasswordManagerSuccessToast": {
-    "message": "Legyen a Bitwarden az alapértelmezett jelszókezelő"
+    "message": "Legyen a SaigonSafe az alapértelmezett jelszókezelő"
   },
   "allow": {
     "message": "Engedélyezés",
@@ -7136,16 +7136,16 @@
     "message": "Melléklet letöltése"
   },
   "downloadBitwarden": {
-    "message": "Bitwarden letöltése"
+    "message": "SaigonSafe letöltése"
   },
   "downloadBitwardenOnAllDevices": {
-    "message": "Bitwarden letöltése minden eszközön"
+    "message": "SaigonSafe letöltése minden eszközön"
   },
   "getTheMobileApp": {
     "message": "Mobilalkalmazás beszerzése"
   },
   "getTheMobileAppDesc": {
-    "message": "Útközben is hozzáférhetünk a jelszabkhoz a Bitwarden mobilalkalmazással."
+    "message": "Útközben is hozzáférhetünk a jelszabkhoz a SaigonSafe mobilalkalmazással."
   },
   "getTheDesktopApp": {
     "message": "Asztali alkalmazás beszerzése"
@@ -7700,10 +7700,10 @@
     "message": "A biometrikus feloldás nem érhető el a rosszul konfigurált rendszerfájlok miatt."
   },
   "biometricsStatusHelptextDesktopDisconnected": {
-    "message": "A biometrikus feloldás nem érhető el, mert a Bitwarden asztali alkalmazás be van zárva."
+    "message": "A biometrikus feloldás nem érhető el, mert a SaigonSafe asztali alkalmazás be van zárva."
   },
   "biometricsStatusHelptextNotEnabledInDesktop": {
-    "message": "A biometrikus feloldás nem érhető el, mert nincs engedélyezve $EMAIL$ számára a Bitwarden asztali alkalmazásban.",
+    "message": "A biometrikus feloldás nem érhető el, mert nincs engedélyezve $EMAIL$ számára a SaigonSafe asztali alkalmazásban.",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -7735,7 +7735,7 @@
     "description": "Notification message for when a password has been regenerated"
   },
   "saveToBitwarden": {
-    "message": "Mentés a Bitwardenbe",
+    "message": "Mentés a SaigonSafebe",
     "description": "Confirmation message for saving a login to Bitwarden"
   },
   "spaceCharacterDescriptor": {
@@ -7976,13 +7976,13 @@
     "message": "Használjunk mappákat a széf elemek rendszerezéséhez. Ezek sajátok — senki más nem látja vagy használhatja ezeket."
   },
   "introCarouselLabel": {
-    "message": "Üdvözlet a Bitwardenben"
+    "message": "Üdvözlet a SaigonSafeben"
   },
   "securityPrioritized": {
     "message": "Biztonság, prioritásos"
   },
   "securityPrioritizedBody": {
-    "message": "Mentsük el a bejelentkezési adatokat, kártyákat és azonosításokat a biztonságos széfbe. A Bitwarden tudás nélküli, végpontok közötti titkosítást használ a felhasználók számára fontos dolgok védelmére."
+    "message": "Mentsük el a bejelentkezési adatokat, kártyákat és azonosításokat a biztonságos széfbe. A SaigonSafe tudás nélküli, végpontok közötti titkosítást használ a felhasználók számára fontos dolgok védelmére."
   },
   "quickLogin": {
     "message": "Gyors és könnyű bejelentkezés"
@@ -8000,7 +8000,7 @@
     "message": "Saját adatok, mikor és hol van rá szükség"
   },
   "secureDevicesBody": {
-    "message": "Mentsünk el a korlátlan jelszót korlátlan számú eszközön a Bitwarden mobil, böngésző és asztali alkalmazásokkal."
+    "message": "Mentsünk el a korlátlan jelszót korlátlan számú eszközön a SaigonSafe mobil, böngésző és asztali alkalmazásokkal."
   },
   "nudgeBadgeAria": {
     "message": "1 értesítés"
@@ -8009,7 +8009,7 @@
     "message": "Létező jelszavak importálása"
   },
   "emptyVaultNudgeBody": {
-    "message": "Az importálóval gyorsan átvihetünk bejelentkezéseket a Bitwardenbe anélkül, hogy manuálisan hozzáadnánk azokat."
+    "message": "Az importálóval gyorsan átvihetünk bejelentkezéseket a SaigonSafebe anélkül, hogy manuálisan hozzáadnánk azokat."
   },
   "emptyVaultNudgeButton": {
     "message": "Importálás most"
@@ -8128,7 +8128,7 @@
     "message": "Informció erről a beállításról"
   },
   "permitCipherDetailsDescription": {
-    "message": "A Bitwarden mentett bejelentkezési webcímeket használ annak azonosítására, hogy melyik ikont vagy jelszó webcímet kell használni az élmény javítása érdekében. A szolgáltatás használatakor nincs információ gyűjtés vagy mentés."
+    "message": "A SaigonSafe mentett bejelentkezési webcímeket használ annak azonosítására, hogy melyik ikont vagy jelszó webcímet kell használni az élmény javítása érdekében. A szolgáltatás használatakor nincs információ gyűjtés vagy mentés."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "Adjunk hozzá 3 gyorsmásoló gombot az elemek mellé a felhasználónév, a jelszó vagy az ellenőrző kód vágólapra másolásához."
@@ -8137,7 +8137,7 @@
     "message": "Nincs jogosultság az oldal megtekintéséhez. Próbáljunk meg másik fiókkal bejelentkezni."
   },
   "wasmNotSupported": {
-    "message": "A WebAssembly nem támogatott a böngészőben vagy nincs engedélyezve. A WebAssembly szükséges a Bitwarden alkalmazás használatához.",
+    "message": "A WebAssembly nem támogatott a böngészőben vagy nincs engedélyezve. A WebAssembly szükséges a SaigonSafe alkalmazás használatához.",
     "description": "'WebAssembly' is a technical term and should not be translated."
   },
   "showMore": {
@@ -8225,7 +8225,7 @@
     "message": "Hiba: nem fejthető vissza."
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "A szervezet már nem használ mesterjelszavakat a Bitwardenbe bejelentkezéshez. A folytatáshoz ellenőrizzük a szervezetet és a tartományt."
+    "message": "A szervezet már nem használ mesterjelszavakat a SaigonSafebe bejelentkezéshez. A folytatáshoz ellenőrizzük a szervezetet és a tartományt."
   },
   "continueWithLogIn": {
     "message": "Folytatás bejelentkezéssel"
@@ -8311,7 +8311,7 @@
     "message": "Állítsunk be egy feloldási módot a széf időkifutási műveletének módosításához."
   },
   "sessionTimeoutSuppressedByConnectedDevice": {
-    "message": "A Bitwarden böngésző bővítmény alkalmazás kezeli. Nyissuk meg a böngésző alkalmazást szerkesztésre."
+    "message": "A SaigonSafe böngésző bővítmény alkalmazás kezeli. Nyissuk meg a böngésző alkalmazást szerkesztésre."
   },
   "percentageCompleted": {
     "message": "$PERCENT$% kész",
@@ -8429,7 +8429,7 @@
     "message": "Synchronize unlock with desktop"
   },
   "syncUnlockWithDesktopDescription1": {
-    "message": "The Bitwarden browser extension and desktop app lock and unlock together. Biometrics will be used if available."
+    "message": "The SaigonSafe browser extension and desktop app lock and unlock together. Biometrics will be used if available."
   },
   "sharedUnlockUnavailableUntrustedDevice": {
     "message": "A megosztott feloldás nem érhető el, mert azt választottuk, hogy nem emlékszünk erre az eszközre. A beállítás engedélyezéséhez próbáljunk meg újra bejelentkezni."
@@ -8438,13 +8438,13 @@
     "message": "Új jogosultság szükséges"
   },
   "sharedUnlockDesktopPermissionDesc": {
-    "message": "A megosztott feloldás használatához a Bitwardennek jogosultságra van szüksége az asztali alkalmazással kommunikáláshoz. Amikor folytatjuk, a böngésző kérni fogja annak jóváhagyását."
+    "message": "A megosztott feloldás használatához a SaigonSafenek jogosultságra van szüksége az asztali alkalmazással kommunikáláshoz. Amikor folytatjuk, a böngésző kérni fogja annak jóváhagyását."
   },
   "sharedUnlockDesktopPermissionWarning": {
-    "message": "A Bitwarden zárol és újratölt. A jóváhagyás után a bővítmény újratöltődik és lezárja a széfet."
+    "message": "A SaigonSafe zárol és újratölt. A jóváhagyás után a bővítmény újratöltődik és lezárja a széfet."
   },
   "biometricPermissionDesc": {
-    "message": "A biometrikus feloldás használatához a Bitwardennek jogosultságra van szüksége az asztali alkalmazással  kommunikáláshoz. Amikor folytatjuk, a böngésző kérni fogja annak jóváhagyását."
+    "message": "A biometrikus feloldás használatához a SaigonSafenek jogosultságra van szüksége az asztali alkalmazással  kommunikáláshoz. Amikor folytatjuk, a böngésző kérni fogja annak jóváhagyását."
   },
   "enterMonth": {
     "message": "A hónap megadása."
@@ -8947,15 +8947,15 @@
     "message": "Nem határozható meg az elem azonosítója."
   },
   "newExperienceDialogTitle": {
-    "message": "A Bitwarden új külsővel rendelkezik.",
+    "message": "A SaigonSafe új külsővel rendelkezik.",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Jobb élmény, ugyanaz a megbízható biztonság. A Bitwarden széf a visszajelzések alapján újratervezésre került, így a dolgok könnyebben megtalálhatók és úgy működnek, ahogy az elvárható.",
+    "message": "Jobb élmény, ugyanaz a megbízható biztonság. A SaigonSafe széf a visszajelzések alapján újratervezésre került, így a dolgok könnyebben megtalálhatók és úgy működnek, ahogy az elvárható.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "Az újratervezett Bitwarden széf előnézete.",
+    "message": "Az újratervezett SaigonSafe széf előnézete.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {

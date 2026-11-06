@@ -48,7 +48,7 @@ export class MainContextMenuHandler {
     return [
       {
         id: ROOT_ID,
-        title: "Bitwarden",
+        title: "SaigonSafe",
       },
       {
         id: AUTOFILL_ID,
@@ -70,7 +70,7 @@ export class MainContextMenuHandler {
         id: COPY_VERIFICATION_CODE_ID,
         parentId: ROOT_ID,
         title: this.i18nService.t("copyVerificationCode"),
-        requiresPremiumAccess: true,
+        requiresAccount: true,
       },
       {
         id: nextSeparator(),
@@ -205,11 +205,7 @@ export class MainContextMenuHandler {
 
     try {
       const account = await firstValueFrom(this.accountService.activeAccount$);
-      const hasPremium =
-        !!account?.id &&
-        (await firstValueFrom(
-          this.billingAccountProfileStateService.hasPremiumFromAnySource$(account.id),
-        ));
+      const hasActiveAccount = !!account?.id;
 
       const isCardRestricted = (
         await firstValueFrom(this.restrictedItemTypesService.restricted$)
@@ -228,8 +224,8 @@ export class MainContextMenuHandler {
       const enabledFlags = new Set(uniqueFlags.filter((_, i) => flagResults[i]));
 
       let items = this.initContextMenuItems;
-      if (!hasPremium) {
-        items = items.filter((i) => !i.requiresPremiumAccess);
+      if (!hasActiveAccount) {
+        items = items.filter((i) => !i.requiresAccount);
       }
       if (isCardRestricted) {
         items = items.filter((i) => !i.id?.startsWith(AUTOFILL_CARD_ID));
@@ -245,7 +241,7 @@ export class MainContextMenuHandler {
 
       for (const {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        requiresPremiumAccess, // destructuring these out of being passed to `create`
+        requiresAccount, // destructuring these out of being passed to `create`
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         requiresUnblockedUri,
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -372,12 +368,11 @@ export class MainContextMenuHandler {
       }
 
       const account = await firstValueFrom(this.accountService.activeAccount$);
-      const canAccessPremium =
-        !!account?.id &&
-        (await firstValueFrom(
-          this.billingAccountProfileStateService.hasPremiumFromAnySource$(account.id),
-        ));
-      if (canAccessPremium && (!cipher || !Utils.isNullOrEmpty(cipher.login?.totp))) {
+      const canUseTotp = !!account?.id;
+      if (
+        canUseTotp &&
+        (!cipher || (cipher.type === CipherType.Login && !Utils.isNullOrEmpty(cipher.login?.totp)))
+      ) {
         await createChildItem(COPY_VERIFICATION_CODE_ID);
       }
 

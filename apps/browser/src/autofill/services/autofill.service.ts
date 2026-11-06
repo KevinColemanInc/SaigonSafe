@@ -486,16 +486,9 @@ export default class AutofillService implements AutofillServiceInterface {
     }
 
     const activeAccount = await firstValueFrom(this.accountService.activeAccount$);
-    let canAccessPremium = false;
-    if (activeAccount?.id) {
-      canAccessPremium = await firstValueFrom(
-        this.billingAccountProfileStateService.hasPremiumFromAnySource$(activeAccount.id),
-      );
-    }
     const defaultUriMatch = await this.getDefaultUriMatchStrategy();
-
-    // check for premium subscription entitlement or organizational policy
-    const canUseTotp = canAccessPremium || options.cipher.organizationUseTotp;
+    // SaigonSafe computes TOTP locally for every signed-in account.
+    const canUseTotp = !!activeAccount?.id;
 
     const outcomes = await Promise.all(
       options.pageDetails.map(async (pd): Promise<AutofillOutcome> => {

@@ -164,12 +164,12 @@ describe("context-menu", () => {
       expect(removeAllSpy).toHaveBeenCalledTimes(1);
     });
 
-    it("has menu enabled, but does not have premium", async () => {
+    it("includes local TOTP for a free account", async () => {
       billingAccountProfileStateService.hasPremiumFromAnySource$.mockReturnValue(of(false));
 
       const createdMenu = await sut.init();
       expect(createdMenu).toBeTruthy();
-      expect(createSpy).toHaveBeenCalledTimes(10);
+      expect(createSpy).toHaveBeenCalledTimes(11);
     });
 
     it("has menu enabled and has premium", async () => {
@@ -189,13 +189,13 @@ describe("context-menu", () => {
       expect(createdMenu).toBeTruthy();
       expect(createSpy).toHaveBeenCalledTimes(10);
     });
-    it("has menu enabled, does not have premium, and card type is restricted", async () => {
+    it("keeps card restrictions for a free account with local TOTP", async () => {
       billingAccountProfileStateService.hasPremiumFromAnySource$.mockReturnValue(of(false));
       restricted$.next([{ cipherType: CipherType.Card, allowViewOrgIds: [] }]);
 
       const createdMenu = await sut.init();
       expect(createdMenu).toBeTruthy();
-      expect(createSpy).toHaveBeenCalledTimes(9);
+      expect(createSpy).toHaveBeenCalledTimes(10);
     });
 
     it("adds triage separator and menu item when the fillAssistDevTools dev flag is enabled", async () => {
@@ -206,7 +206,7 @@ describe("context-menu", () => {
       expect(createdMenu).toBeTruthy();
       // 10 base items + 1 separator + 1 triage item + the webmapper tree (also
       // gated on fillAssistDevTools).
-      expect(createSpy).toHaveBeenCalledTimes(12 + webmapperContextMenuItems().length);
+      expect(createSpy).toHaveBeenCalledTimes(13 + webmapperContextMenuItems().length);
       expect(createSpy).toHaveBeenCalledWith(
         expect.objectContaining({ id: AUTOFILL_TRIAGE_ID }),
         expect.any(Function),
@@ -223,7 +223,7 @@ describe("context-menu", () => {
 
       const createdMenu = await sut.init();
       expect(createdMenu).toBeTruthy();
-      expect(createSpy).toHaveBeenCalledTimes(10);
+      expect(createSpy).toHaveBeenCalledTimes(11);
       expect(createSpy).not.toHaveBeenCalledWith(
         expect.objectContaining({ id: AUTOFILL_TRIAGE_ID }),
         expect.any(Function),
@@ -422,7 +422,7 @@ describe("context-menu", () => {
 
       await sut.noLogins();
 
-      expect(createSpy).toHaveBeenCalledTimes(5);
+      expect(createSpy).toHaveBeenCalledTimes(6);
       expect(createSpy).toHaveBeenCalledWith(noLoginsContextMenuItems[0], expect.any(Function));
       expect(createSpy).toHaveBeenCalledWith(noLoginsContextMenuItems[1], expect.any(Function));
       expect(createSpy).toHaveBeenCalledWith(

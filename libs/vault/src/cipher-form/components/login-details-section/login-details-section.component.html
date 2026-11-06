@@ -68,6 +68,16 @@
           (toggledChange)="logVisibleEvent($event, EventType.Cipher_ClientToggledPasswordVisible)"
         ></button>
       }
+      @if (loginDetailsForm.controls.password.enabled && canGeneratePasswordInPlace) {
+        <button
+          type="button"
+          bitIconButton="bwi-refresh"
+          bitSuffix
+          data-testid="generate-password-in-place-button"
+          [label]="'generatePasswordInPlace' | i18n"
+          [bitAction]="generatePasswordInPlace"
+        ></button>
+      }
       @if (loginDetailsForm.controls.password.enabled) {
         <button
           type="button"

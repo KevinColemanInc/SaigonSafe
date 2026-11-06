@@ -223,12 +223,7 @@ export class CopyCipherFieldService {
 
     const login = CipherViewLikeUtils.getLogin(cipher);
 
-    return (
-      !!login?.totp &&
-      (cipher.organizationUseTotp ||
-        (await firstValueFrom(
-          this.billingAccountProfileStateService.hasPremiumFromAnySource$(activeAccount.id),
-        )))
-    );
+    // Local generation does not require a server subscription.
+    return !!login?.totp;
   }
 }
