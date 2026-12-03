@@ -1,8 +1,9 @@
 import { mock } from "jest-mock-extended";
-import { firstValueFrom, Subject } from "rxjs";
+import { firstValueFrom, of, Subject } from "rxjs";
 
 import { Message, MessageListener } from "@bitwarden/common/platform/messaging";
 import { UserId } from "@bitwarden/common/types/guid";
+import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
 import { CipherService } from "@bitwarden/common/vault/services/cipher.service";
 import { CipherListView } from "@bitwarden/sdk-internal";
 
@@ -19,6 +20,7 @@ describe("ForegroundCipherService", () => {
   let messages$: Subject<Message<Record<string, unknown>>>;
   let sendMessageWithResponse: jest.SpyInstance;
   let service: ForegroundCipherService;
+  let localListViews: jest.SpyInstance;
 
   const listViews = (name: string) => [{ id: "cipher-id", name }] as unknown as CipherListView[];
 
@@ -33,6 +35,9 @@ describe("ForegroundCipherService", () => {
       mock<any>(),
     ) as ConstructorParameters<typeof CipherService>;
     service = new ForegroundCipherService(new MessageListener(messages$), ...cipherServiceDeps);
+    localListViews = jest
+      .spyOn(service as any, "localCipherListViewsIncludingRestricted$")
+      .mockReturnValue(of(listViews("local")));
   });
 
   afterEach(() => {
@@ -43,11 +48,12 @@ describe("ForegroundCipherService", () => {
     const views = await firstValueFrom(service.cipherListViewsIncludingRestricted$(userId));
 
     expect(views).toEqual(listViews("first"));
+    expect(localListViews).not.toHaveBeenCalled();
     expect(sendMessageWithResponse).toHaveBeenCalledWith(GET_CIPHER_LIST_VIEWS, { userId });
   });
 
   it("fetches again when the background announces new list views", async () => {
-    const emitted: (CipherListView[] | null)[] = [];
+    const emitted: (CipherListView[] | CipherView[] | null)[] = [];
     service.cipherListViewsIncludingRestricted$(userId).subscribe((views) => emitted.push(views));
     await Promise.resolve();
 
@@ -70,23 +76,34 @@ describe("ForegroundCipherService", () => {
     expect(sendMessageWithResponse).toHaveBeenCalledTimes(1);
   });
 
-  it("waits for the background's announcement when the background did not answer", async () => {
-    // Chrome calls back without a response when no listener is registered yet.
-    sendMessageWithResponse.mockResolvedValueOnce(undefined);
-    const emitted: (CipherListView[] | null)[] = [];
-    service.cipherListViewsIncludingRestricted$(userId).subscribe((views) => emitted.push(views));
-    await Promise.resolve();
-    expect(emitted).toEqual([null]);
+  it.each([undefined, { result: null }, { error: { message: "Background failed" } }])(
+    "loads local list views when the background supplies no list (%p)",
+    async (response) => {
+      sendMessageWithResponse.mockResolvedValueOnce(response);
 
-    messages$.next({ command: CIPHER_LIST_VIEWS_CHANGED });
-    await Promise.resolve();
-    await Promise.resolve();
+      await expect(
+        firstValueFrom(service.cipherListViewsIncludingRestricted$(userId)),
+      ).resolves.toEqual(listViews("local"));
+      expect(localListViews).toHaveBeenCalledWith(userId);
+    },
+  );
 
-    expect(emitted.at(-1)).toEqual(listViews("first"));
+  it("loads local list views when the background stalls", async () => {
+    jest.useFakeTimers();
+    try {
+      sendMessageWithResponse.mockReturnValueOnce(new Promise(() => {}));
+      const result = firstValueFrom(service.cipherListViewsIncludingRestricted$(userId));
+
+      await jest.advanceTimersByTimeAsync(2000);
+
+      await expect(result).resolves.toEqual(listViews("local"));
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it("drops its copy of the list views when the cache is cleared", async () => {
-    const emitted: (CipherListView[] | null)[] = [];
+    const emitted: (CipherListView[] | CipherView[] | null)[] = [];
     service.cipherListViewsIncludingRestricted$(userId).subscribe((views) => emitted.push(views));
     await Promise.resolve();
 

@@ -1,4 +1,4 @@
-import { filter, map, startWith, Subject, switchMap } from "rxjs";
+import { catchError, defer, filter, of, startWith, Subject, switchMap, timeout } from "rxjs";
 
 import { MessageListener } from "@bitwarden/common/platform/messaging";
 import { UserId } from "@bitwarden/common/types/guid";
@@ -8,6 +8,8 @@ import { CipherListView } from "@bitwarden/sdk-internal";
 
 import { BrowserApi } from "../../platform/browser/browser-api";
 
+const BACKGROUND_LIST_TIMEOUT_MS = 2000;
+
 export const GET_CIPHER_LIST_VIEWS = "getCipherListViews";
 
 /** What the background's `ListViewsAnnouncerService` sends each time its list views change. */
@@ -15,7 +17,7 @@ export const CIPHER_LIST_VIEWS_CHANGED = "cipherListViewsChanged";
 
 /**
  * The popup's cipher service. Takes the list views from the background, which already
- * decrypted them, instead of decrypting the whole vault again on every popup open.
+ * decrypted them. If the background is unavailable, decrypts the local vault in the popup.
  */
 export class ForegroundCipherService extends CipherService {
   private readonly clearListViews$ = new Subject<UserId | null>();
@@ -35,13 +37,21 @@ export class ForegroundCipherService extends CipherService {
         filter((message) => message.command === CIPHER_LIST_VIEWS_CHANGED),
         startWith(null),
         switchMap(() =>
-          BrowserApi.sendMessageWithResponse<{ result: CipherListView[] }>(GET_CIPHER_LIST_VIEWS, {
-            userId,
-          }),
+          defer(() =>
+            BrowserApi.sendMessageWithResponse<{ result?: CipherListView[] }>(
+              GET_CIPHER_LIST_VIEWS,
+              { userId },
+            ),
+          ).pipe(
+            timeout({ first: BACKGROUND_LIST_TIMEOUT_MS }),
+            catchError(() => of(undefined)),
+            switchMap((response) =>
+              response?.result != null
+                ? of(response.result)
+                : this.localCipherListViewsIncludingRestricted$(userId),
+            ),
+          ),
         ),
-        // No answer, e.g. from a background still starting after a restart, is not ready yet;
-        // the background announces its list views once it has decrypted them.
-        map((response) => response?.result ?? null),
       ),
     this.clearListViews$,
   );

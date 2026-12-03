@@ -147,7 +147,7 @@ export class CipherService implements CipherServiceAbstraction {
    * Decrypted list views including restricted ciphers, for the vault lists and their filters;
    * everything else uses {@link cipherListViews$}.
    */
-  cipherListViewsIncludingRestricted$: (
+  protected localCipherListViewsIncludingRestricted$: (
     userId: UserId,
   ) => Observable<CipherListView[] | CipherView[] | null> = perUserCache$((userId: UserId) => {
     let decryptMeasurement: Measurement;
@@ -186,6 +186,8 @@ export class CipherService implements CipherServiceAbstraction {
       map(([views, localData]) => this.attachLocalData(views, localData)),
     );
   }, this.clearCipherViewsForUser$);
+
+  cipherListViewsIncludingRestricted$ = this.localCipherListViewsIncludingRestricted$;
 
   /**
    * Observable that emits an array of decrypted ciphers for given userId.

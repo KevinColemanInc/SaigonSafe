@@ -185,7 +185,7 @@ export default class RuntimeBackground {
       case GET_CIPHER_LIST_VIEWS: {
         // The list views are decrypted vault data, so only extension pages get them.
         if (!BrowserApi.senderIsInternal(sender, this.logService)) {
-          return [];
+          return null;
         }
         return await firstValueFrom(
           this.main.cipherService
