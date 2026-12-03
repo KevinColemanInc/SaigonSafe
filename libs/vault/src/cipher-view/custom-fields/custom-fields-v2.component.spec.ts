@@ -4,10 +4,15 @@ import { mock } from "jest-mock-extended";
 
 import { EventCollectionService } from "@bitwarden/common/dirt/event-logs";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { CipherType } from "@bitwarden/common/vault/enums";
+import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
+import { CipherType, FieldType } from "@bitwarden/common/vault/enums";
 import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
+import { FieldView } from "@bitwarden/common/vault/models/view/field.view";
 import { IdentityView } from "@bitwarden/common/vault/models/view/identity.view";
 import { LoginView } from "@bitwarden/common/vault/models/view/login.view";
+import { ToastService } from "@bitwarden/components";
+
+import { setSecondaryUsername } from "../../utils/secondary-username";
 
 import { CustomFieldV2Component } from "./custom-fields-v2.component";
 
@@ -24,6 +29,8 @@ describe("CustomFieldV2Component", () => {
       providers: [
         { provide: I18nService, useValue: { t: (key: string) => key } },
         { provide: EventCollectionService, useValue: mock<EventCollectionService>() },
+        { provide: PlatformUtilsService, useValue: mock<PlatformUtilsService>() },
+        { provide: ToastService, useValue: mock<ToastService>() },
       ],
     }).compileComponents();
 
@@ -60,5 +67,23 @@ describe("CustomFieldV2Component", () => {
     fixture.detectChanges();
 
     expect(component.fieldOptions).toEqual(IdentityView.prototype.linkedFieldOptions);
+  });
+
+  it("omits the secondary username without hiding other fields or showing an empty section", () => {
+    component.cipher = new CipherView();
+    component.cipher.type = CipherType.Login;
+    setSecondaryUsername(component.cipher, "secondary");
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector("section")).toBeNull();
+    const hidden = Object.assign(new FieldView(), {
+      name: "Private field",
+      type: FieldType.Hidden,
+      value: "secret",
+    });
+    component.cipher.fields!.push(hidden);
+    fixture.detectChanges();
+    expect(component.fields).toEqual([hidden]);
+    expect(fixture.nativeElement.querySelectorAll('[data-testid="custom-field"]')).toHaveLength(1);
+    expect(fixture.nativeElement.querySelector('input[type="password"]').value).toBe("secret");
   });
 });

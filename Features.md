@@ -1,14 +1,5 @@
 # SaigonSafe features and differences from Bitwarden
 
-Updated: November 9, 2026.
-
-This inventory compares the current SaigonSafe working tree with its recorded
-Bitwarden upstream base, commit `01a989e8f3b6bee449b1f03feef264019519b640`
-(November 5, 2026). It includes local, uncommitted changes and describes implemented
-behavior, rather than planned features or a comparison with later Bitwarden releases.
-Most differences concern the browser extension; changes in shared libraries are
-identified where relevant.
-
 ## Free authenticator codes
 
 | Feature | What it does |
@@ -18,12 +9,6 @@ identified where relevant.
 | Free TOTP context-menu actions | Makes verification-code copying available through the browser's right-click menu for signed-in free accounts. |
 | Free TOTP autofill | Fills verification-code fields without a Premium entitlement, including inline suggestions for eligible one-time-code inputs. Existing unlock, URI, frame, and navigation checks still apply. |
 | Subscription-free authenticator workflow | Supports adding an authenticator key, capturing its QR code on supported browser surfaces, generating codes, copying, and autofilling as a free workflow. QR capture itself is inherited from upstream. |
-
-Sources: [autofill service](apps/browser/src/autofill/services/autofill.service.ts),
-[inline field recognition](apps/browser/src/autofill/services/inline-menu-field-qualification.service.ts),
-[context menus](apps/browser/src/autofill/browser/main-context-menu-handler.ts),
-[shared code display](libs/vault/src/cipher-view/login-credentials/login-credentials-view.component.ts),
-[shared copy service](libs/vault/src/services/copy-cipher-field.service.ts).
 
 ## Free security analysis
 
@@ -41,11 +26,6 @@ Sources: [autofill service](apps/browser/src/autofill/services/autofill.service.
 checking and is not guaranteed to work entirely offline. Local security is the
 offline-only option and covers only the eligible logins described above.
 
-Sources: [Local security report](apps/browser/src/tools/popup/local-security/local-security-report.service.ts),
-[report interface](apps/browser/src/tools/popup/local-security/local-security.component.html),
-[Health access rules](apps/browser/src/dirt/health/popup/services/health-access.service.ts),
-[Health overview](apps/browser/src/dirt/health/popup/health.component.ts).
-
 ## Vault editing and password generation
 
 | Feature | What it does |
@@ -56,13 +36,6 @@ Sources: [Local security report](apps/browser/src/tools/popup/local-security/loc
 | Autosave retry and overlapping-edit handling | Retains edits after failures, allows retry with Save or another edit, serializes writes, and preserves newer input entered while a save is in progress. Existing ownership rules and restricted-write protections still apply. |
 | Generate a password in place | Adds a refresh button beside the password field to generate and insert a password without opening the generator dialog. Uses the account's saved generator settings and policies and attempts to record the result in generator history. |
 | Reliable notes display | Binds the notes textarea to the current item's value so switching items displays the correct notes. This is a display fix to the inherited notes feature. |
-
-Sources: [browser editor](apps/browser/src/vault/popup/components/vault/add-edit/add-edit.component.ts),
-[shared form and autosave](libs/vault/src/cipher-form/components/cipher-form.component.ts),
-[save service](libs/vault/src/cipher-form/services/default-cipher-form.service.ts),
-[inline generator](apps/browser/src/vault/popup/services/browser-cipher-form-generation.service.ts),
-[password-field button](libs/vault/src/cipher-form/components/login-details-section/login-details-section.component.html),
-[notes display](libs/vault/src/cipher-view/additional-options/additional-options.component.html).
 
 ## Opening the vault, startup, and logout
 
@@ -77,13 +50,6 @@ Sources: [browser editor](apps/browser/src/vault/popup/components/vault/add-edit
 | Longer configuration cache interval | Changes the shared default configuration retrieval interval from one hour to 48 hours and removes the browser development build's five-second override. Explicit pane-open/focus refreshes still occur. |
 | Forget remembered two-factor authentication on logout | Clears the logged-out account's remembered two-factor token, identified by email, so the remembered token cannot skip two-factor verification on the next login. |
 
-Sources: [toolbar behavior](apps/browser/src/background/toolbar.background.ts),
-[popup handling](apps/browser/src/platform/browser/browser-popup-utils.ts),
-[background startup and logout](apps/browser/src/background/main.background.ts),
-[cached vault loading](apps/browser/src/vault/popup/services/vault-popup-items.service.ts),
-[configuration service](libs/common/src/platform/services/config/default-config.service.ts),
-[pane refresh](apps/browser/src/popup/app.component.ts).
-
 ## Subscription and promotion experience
 
 | Feature | What it does |
@@ -96,50 +62,6 @@ Sources: [toolbar behavior](apps/browser/src/background/toolbar.background.ts),
 These changes do not fabricate a Premium entitlement or alter server billing state.
 Attachments, Send/file sharing, archive, emergency access, and account recovery retain
 their existing connected-server requirements and permissions.
-
-Sources: [Settings interface](apps/browser/src/tools/popup/settings/settings-v2.component.html),
-[vault interface](apps/browser/src/vault/popup/components/vault/vault.component.html),
-[shared upsell service](libs/angular/src/vault/services/premium-upsell.service.ts),
-[shared badge](libs/angular/src/billing/components/premium-badge/premium-badge.component.ts),
-[browser upgrade handling](apps/browser/src/billing/popup/services/browser-premium-upgrade-prompt.service.ts),
-[routes](apps/browser/src/popup/app-routing.module.ts).
-
-## SaigonSafe identity and artwork
-
-| Feature | What it does |
-| --- | --- |
-| SaigonSafe browser identity | Uses SaigonSafe names in extension manifests, toolbar titles, context menus, browser page titles, About, onboarding, and localized first-party browser copy, including beta identity. |
-| Custom logo, wordmark, and illustrations | Replaces first-party Bitwarden shield/wordmark artwork with SaigonSafe's S monogram, wordmarks, autofill marks, onboarding art, and light/dark illustrations. Shared logo exports also use SaigonSafe artwork. |
-| Branded toolbar status variants | Supplies SaigonSafe icons for normal, locked, logged-out, and notification states, including Safari assets. |
-| Distinct local-build icons | Uses purple-and-gold icons for local Chrome/Firefox builds and jade production icons, making local builds recognizable without overwriting production artwork. |
-
-Third-party trademarks and upstream copyright/license notices remain attributed.
-Rebranded text does not establish separate SaigonSafe cloud services, mobile apps,
-or support offerings.
-
-Sources: [artwork source](scripts/branding/saigonsafe.cjs),
-[artwork documentation](scripts/branding/README.md),
-[browser text rebranding](scripts/branding/rebrand-browser-messages.cjs),
-[icon selection](apps/browser/webpack/brand-icons.cjs),
-[shared SVG assets](libs/assets/src/svg/svgs).
-
-## Build and maintenance differences
-
-| Feature | What it does |
-| --- | --- |
-| Reproducible branding generation and checks | Generates browser artwork from one source, records SVG sources and asset checksums, and provides artwork/text `--check` commands. Standard Chrome and Firefox build commands automatically check artwork. |
-| Separate browser build outputs and caches | Writes standard builds to `apps/browser/build/<browser>` and separates webpack caches by browser, manifest version, and configuration, preventing Chrome and Firefox builds from overwriting each other. Packaging, development launch paths, Safari resources, and end-to-end paths follow the matching browser output. |
-| Dedicated unpacked build commands | Adds `build:unpacked:chrome` and `build:unpacked:firefox`, writing to separate `apps/browser/dist/chrome` and `apps/browser/dist/firefox` directories. The Firefox unpacked command explicitly builds Manifest V3. |
-| Firefox MV3 manifest compatibility | Limits `use_dynamic_url` to Chrome, including entries nested in manifest arrays, so generated Firefox manifests omit the Chrome-specific setting. |
-| Build/package Makefile shortcuts | Adds `make build-firefox`, `make build-chrome`, `make deploy-firefox`, and `make deploy-chrome`. The deploy targets build and package local ZIP files; they do not publish to a store. |
-| Documented customization and update rules | Records the upstream base, preserved customizations, local-feature boundaries, build locations, and update checks to guide future upstream merges. |
-
-Sources: [build scripts](apps/browser/package.json),
-[webpack configuration](apps/browser/webpack.base.js),
-[manifest transformation](apps/browser/webpack/manifest.js),
-[Makefile](Makefile),
-[upstream update notes](docs/saigonsafe-upstream-update.md),
-[repository instructions](AGENTS.md).
 
 ## Inherited capabilities
 

@@ -50,6 +50,7 @@ import {
   TypographyModule,
 } from "@bitwarden/components";
 
+import { getOtherCustomFields, getSecondaryUsernameField } from "../../utils/secondary-username";
 import { CipherFormConfig } from "../abstractions/cipher-form-config.service";
 import { CipherFormService } from "../abstractions/cipher-form.service";
 import { CipherForm, CipherFormContainer } from "../cipher-form-container";
@@ -114,13 +115,127 @@ export class CipherFormComponent
   private readyForAutoSave = false;
   private editRevision = 0;
   private savedRevision = 0;
+  private lastSavedCipher: CipherView | null = null;
+  private discarded = false;
+  private autoSavePaused = false;
 
   // FIXME(https://bitwarden.atlassian.net/browse/CL-903): Migrate to Signals
   // eslint-disable-next-line @angular-eslint/prefer-signals
   @Input() autoSaveEnabled = false;
 
-  autoSaveStatus: "" | "autoSavePending" | "autoSaveSaving" | "autoSaveSaved" | "autoSaveFailed" =
-    "";
+  autoSaveStatus:
+    | ""
+    | "autoSavePending"
+    | "autoSaveSaving"
+    | "autoSaveSaved"
+    | "autoSaveFailed"
+    | "passwordChangesRequireSave" = "";
+
+  /** Password replacements must be explicitly saved, including restored draft edits. */
+  get hasUnsavedPasswordChanges(): boolean {
+    return (
+      this.config?.mode === "edit" &&
+      this.updatedCipherView?.type === CipherType.Login &&
+      (this.updatedCipherView.login?.password ?? "") !==
+        (this.lastSavedCipher?.login?.password ?? "")
+    );
+  }
+
+  get hasUnsavedLoginChanges(): boolean {
+    return (
+      ["edit", "partial-edit"].includes(this.config?.mode) &&
+      this.updatedCipherView?.type === CipherType.Login &&
+      this.changedLoginFieldNames.length > 0
+    );
+  }
+
+  /** Labels only: never include field values in a discard warning. */
+  get changedLoginFieldNames(): string[] {
+    const before = this.lastSavedCipher;
+    const after = this.updatedCipherView;
+    if (!before || !after) {
+      return [];
+    }
+    const uris = (cipher: CipherView) =>
+      (cipher.login?.uris ?? [])
+        .filter((entry) => entry.uri)
+        .map((entry) => ({ uri: entry.uri, match: entry.match ?? null }));
+    const fields: [string, unknown, unknown][] = [
+      ["name", before.name, after.name],
+      ["username", before.login?.username, after.login?.username],
+      [
+        "secondaryUsername",
+        getSecondaryUsernameField(before)?.value,
+        getSecondaryUsernameField(after)?.value,
+      ],
+      ["password", before.login?.password, after.login?.password],
+      ["authenticatorKey", before.login?.totp, after.login?.totp],
+      ["typePasskey", before.login?.fido2Credentials ?? [], after.login?.fido2Credentials ?? []],
+      ["uri", uris(before), uris(after)],
+      ["autoFillOnPageLoad", before.login?.autofillOnPageLoad, after.login?.autofillOnPageLoad],
+      [
+        "httpAuthenticationSettingLabel",
+        !!before.login?.httpAuthenticationEnabled,
+        !!after.login?.httpAuthenticationEnabled,
+      ],
+      ["notes", before.notes, after.notes],
+      ["passwordPrompt", before.reprompt, after.reprompt],
+      ["favorite", before.favorite, after.favorite],
+      ["folder", before.folderId, after.folderId],
+      ["ownership", before.organizationId, after.organizationId],
+      [
+        "collections",
+        [...(before.collectionIds ?? [])].sort(),
+        [...(after.collectionIds ?? [])].sort(),
+      ],
+      ["customFields", getOtherCustomFields(before), getOtherCustomFields(after)],
+    ];
+    return fields
+      .filter(
+        ([, previous, current]) => JSON.stringify(previous ?? "") !== JSON.stringify(current ?? ""),
+      )
+      .map(([label]) => this.i18nService.t(label));
+  }
+
+  /** Stop queued saves and clear the draft only after the user confirms discarding. */
+  async discardChanges(): Promise<void> {
+    this.discarded = true;
+    await this.waitForPendingSave();
+    this.cipherFormCacheService.clearCache();
+  }
+
+  pauseAutoSave(): void {
+    this.autoSavePaused = true;
+  }
+
+  resumeAutoSave(): void {
+    this.autoSavePaused = false;
+    if (!this.discarded && this.editRevision !== this.savedRevision) {
+      this.autoSaveChanges.next();
+    }
+  }
+
+  /** Rebuild child sections so arrays, passkeys, visibility, and hints all reset together. */
+  async undoChanges(): Promise<void> {
+    await this.waitForPendingSave();
+    if (!this.lastSavedCipher) {
+      return;
+    }
+    const savedCipher = CipherView.fromJSON(JSON.parse(JSON.stringify(this.lastSavedCipher)));
+    this.cipherFormCacheService.clearCache();
+    // Overlay prefills are draft edits too; do not reapply them after Undo.
+    this.config = { ...this.config, initialValues: undefined };
+    await this.init(savedCipher);
+  }
+
+  /** Let an earlier write settle before describing which edits would be lost. */
+  async waitForPendingSave(): Promise<void> {
+    try {
+      await this.saveInFlight;
+    } catch {
+      // A failed earlier autosave must not prevent discarding the unsaved draft.
+    }
+  }
 
   /**
    * The form ID to use for the form. Used to connect it to a submit button.
@@ -290,11 +405,13 @@ export class CipherFormComponent
     this._firstInitialized = true;
   }
 
-  async init() {
+  async init(restoredCipher?: CipherView) {
     this.formChangesSubscription?.unsubscribe();
     this.readyForAutoSave = false;
     this.autoSaveStatus = "";
     this.editRevision = this.savedRevision = 0;
+    this.lastSavedCipher = null;
+    this.discarded = false;
     this.loading = true;
 
     // Force change detection so that all child components are destroyed and re-created
@@ -313,14 +430,14 @@ export class CipherFormComponent
         throw new Error("Original cipher is required for edit or clone mode");
       }
 
-      this.originalCipherView = await this.addEditFormService.decryptCipher(
-        this.config.originalCipher,
-      );
+      this.originalCipherView = restoredCipher
+        ? CipherView.fromJSON(JSON.parse(JSON.stringify(restoredCipher)))
+        : await this.addEditFormService.decryptCipher(this.config.originalCipher);
 
       // decryptCipher again to ensure we have a separate instance of CipherView
-      this.updatedCipherView = await this.addEditFormService.decryptCipher(
-        this.config.originalCipher,
-      );
+      this.updatedCipherView = restoredCipher
+        ? CipherView.fromJSON(JSON.parse(JSON.stringify(restoredCipher)))
+        : await this.addEditFormService.decryptCipher(this.config.originalCipher);
 
       if (this.config.mode === "clone") {
         this.updatedCipherView.id = null;
@@ -341,6 +458,7 @@ export class CipherFormComponent
       }
     }
 
+    this.lastSavedCipher = CipherView.fromJSON(JSON.parse(JSON.stringify(this.updatedCipherView)));
     this.setInitialCipherFromCache();
 
     this.formChangesSubscription = this.cipherForm.valueChanges
@@ -351,7 +469,9 @@ export class CipherFormComponent
           return;
         }
         this.editRevision++;
-        this.autoSaveStatus = "autoSavePending";
+        this.autoSaveStatus = this.hasUnsavedPasswordChanges
+          ? "passwordChangesRequireSave"
+          : "autoSavePending";
         this.autoSaveChanges.next();
       });
     this.loading = false;
@@ -415,6 +535,9 @@ export class CipherFormComponent
   private async autoSave(flush = false): Promise<void> {
     if (
       !this.autoSaveEnabled ||
+      this.discarded ||
+      this.autoSavePaused ||
+      this.hasUnsavedPasswordChanges ||
       this.config?.mode !== "edit" ||
       this.loading ||
       this.cipherForm.invalid ||
@@ -457,7 +580,10 @@ export class CipherFormComponent
     }
     if (
       !manual &&
-      (this.editRevision === this.savedRevision ||
+      (this.discarded ||
+        this.autoSavePaused ||
+        this.hasUnsavedPasswordChanges ||
+        this.editRevision === this.savedRevision ||
         (expectedRevision !== undefined && expectedRevision !== this.editRevision))
     ) {
       return;
@@ -527,6 +653,7 @@ export class CipherFormComponent
     // Some save endpoints mutate their input before a request finishes. Save a
     // separate view so a failed request cannot damage the edits used for retry.
     const cipherToSave = CipherView.fromJSON(JSON.parse(JSON.stringify(this.updatedCipherView)));
+    const savedSnapshot = CipherView.fromJSON(JSON.parse(JSON.stringify(cipherToSave)));
     // Remember policy-disabled controls before temporarily blocking edits during a write.
     const disabledControls: AbstractControl[] = [];
     const collectDisabled = (control: AbstractControl) => {
@@ -593,6 +720,7 @@ export class CipherFormComponent
         }
       }
       this.savedRevision = revision;
+      this.lastSavedCipher = savedSnapshot;
       if (hasNewerEdits) {
         this.cipherFormCacheService.cacheCipherView(this.updatedCipherView);
       } else {
@@ -600,7 +728,11 @@ export class CipherFormComponent
         this.cipherForm.markAsPristine();
       }
       if (this.autoSaveEnabled) {
-        this.autoSaveStatus = hasNewerEdits ? "autoSavePending" : "autoSaveSaved";
+        this.autoSaveStatus = this.hasUnsavedPasswordChanges
+          ? "passwordChangesRequireSave"
+          : hasNewerEdits
+            ? "autoSavePending"
+            : "autoSaveSaved";
       }
       if (!manual) {
         return;

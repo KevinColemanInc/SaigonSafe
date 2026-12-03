@@ -37,6 +37,7 @@ import {
 } from "@bitwarden/components";
 
 import { BitTotpCountdownComponent } from "../../components/totp-countdown/totp-countdown.component";
+import { getSecondaryUsernameField } from "../../utils/secondary-username";
 import { ReadOnlyCipherCardComponent } from "../read-only-cipher-card/read-only-cipher-card.component";
 
 type RiskBadge = {
@@ -144,6 +145,10 @@ export class LoginCredentialsViewComponent implements OnChanges {
   totpCodeCopyObj: TotpCodeValues;
 
   private datePipe = inject(DatePipe);
+
+  get secondaryUsername(): string | undefined {
+    return getSecondaryUsernameField(this.cipher)?.value;
+  }
 
   constructor(
     private billingAccountProfileStateService: BillingAccountProfileStateService,

@@ -603,6 +603,30 @@
   "cardholderName": {
     "message": "Cardholder name"
   },
+  "passwordVisibilityAction": {
+    "message": "Visibility"
+  },
+  "checkPasswordAction": {
+    "message": "Check breaches"
+  },
+  "copyNewPasswordAction": {
+    "message": "Copy new"
+  },
+  "primaryUsername": {
+    "message": "Primary username"
+  },
+  "secondaryUsername": {
+    "message": "Secondary username"
+  },
+  "addSecondaryUsername": {
+    "message": "Add secondary username"
+  },
+  "removeSecondaryUsername": {
+    "message": "Remove secondary username"
+  },
+  "copySecondaryUsername": {
+    "message": "Copy secondary username"
+  },
   "loginCredentials": {
     "message": "Login credentials"
   },

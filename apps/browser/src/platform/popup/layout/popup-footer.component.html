@@ -1,11 +1,20 @@
 <footer
   class="tw-p-3 bit-compact:tw-p-2 tw-border-0 tw-border-solid tw-border-t tw-border-border-base tw-bg-background"
 >
-  <div class="tw-max-w-screen-sm tw-mx-auto tw-flex tw-justify-between tw-w-full tw-items-center">
-    <div class="tw-flex tw-justify-start tw-gap-2">
+  <div
+    class="tw-max-w-screen-sm tw-mx-auto tw-flex tw-justify-between tw-w-full tw-items-center"
+    [class.tw-flex-wrap]="wrapActions()"
+    [class.tw-gap-2]="wrapActions()"
+  >
+    <div class="tw-flex tw-justify-start tw-gap-2" [class.tw-flex-wrap]="wrapActions()">
       <ng-content></ng-content>
     </div>
-    <div class="tw-inline-flex tw-items-center tw-gap-2 tw-h-9">
+    <div
+      class="tw-inline-flex tw-items-center tw-gap-2"
+      [class.tw-flex-wrap]="wrapActions()"
+      [class.tw-min-h-9]="wrapActions()"
+      [class.tw-h-9]="!wrapActions()"
+    >
       <ng-content select="[slot=end]"></ng-content>
     </div>
   </div>

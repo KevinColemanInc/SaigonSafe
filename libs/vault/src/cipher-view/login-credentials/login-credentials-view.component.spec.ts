@@ -14,9 +14,10 @@ import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/pl
 import { mockAccountInfoWith } from "@bitwarden/common/spec";
 import { UserId } from "@bitwarden/common/types/guid";
 import { PremiumUpgradePromptService } from "@bitwarden/common/vault/abstractions/premium-upgrade-prompt.service";
-import { CipherType } from "@bitwarden/common/vault/enums";
+import { CipherType, FieldType } from "@bitwarden/common/vault/enums";
 import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
 import { Fido2CredentialView } from "@bitwarden/common/vault/models/view/fido2-credential.view";
+import { FieldView } from "@bitwarden/common/vault/models/view/field.view";
 import { LoginView } from "@bitwarden/common/vault/models/view/login.view";
 import {
   BitFormFieldComponent,
@@ -25,6 +26,11 @@ import {
   CopyClickDirective,
   ToastService,
 } from "@bitwarden/components";
+
+import {
+  SECONDARY_USERNAME_FIELD_NAME,
+  setSecondaryUsername,
+} from "../../utils/secondary-username";
 
 import { LoginCredentialsViewComponent } from "./login-credentials-view.component";
 
@@ -105,6 +111,38 @@ describe("LoginCredentialsViewComponent", () => {
       const usernameCopyClickDirective = usernameCopyButton.injector.get(CopyClickDirective);
 
       expect(usernameCopyClickDirective.valueToCopy()).toBe(cipher.login.username);
+    });
+  });
+
+  describe("secondary username", () => {
+    it("displays and copies the secondary custom field alongside the primary username", () => {
+      component.cipher = CipherView.fromJSON(JSON.parse(JSON.stringify(cipher)));
+      setSecondaryUsername(component.cipher, "alternate@example.com");
+      fixture.detectChanges();
+      expect(
+        fixture.nativeElement.querySelector('[data-testid="login-secondary-username"]').value,
+      ).toBe("alternate@example.com");
+      expect(fixture.nativeElement.querySelector('[data-testid="login-username"]').value).toBe(
+        "cipher-username",
+      );
+      const button = fixture.debugElement.query(By.css('[data-testid="copy-secondary-username"]'));
+      expect(button.injector.get(CopyClickDirective).valueToCopy()).toBe("alternate@example.com");
+    });
+
+    it("does not expose a hidden custom field with the same name", () => {
+      component.cipher = CipherView.fromJSON(JSON.parse(JSON.stringify(cipher)));
+      component.cipher.fields = [
+        Object.assign(new FieldView(), {
+          type: FieldType.Hidden,
+          name: SECONDARY_USERNAME_FIELD_NAME,
+          value: "secret",
+        }),
+      ];
+      component.cipher.viewPassword = false;
+      fixture.detectChanges();
+      expect(
+        fixture.nativeElement.querySelector('[data-testid="login-secondary-username"]'),
+      ).toBeNull();
     });
   });
 

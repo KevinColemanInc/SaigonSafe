@@ -28,6 +28,7 @@ import { DialogService } from "@bitwarden/components";
 import {
   ArchiveCipherUtilitiesService,
   CipherFormConfig,
+  CipherFormComponent,
   CipherFormConfigService,
   CipherFormMode,
   OptionalInitialValues,
@@ -42,6 +43,7 @@ import { VaultPopupAfterDeletionNavigationService } from "../../../services/vaul
 import { VaultPopupAutofillService } from "../../../services/vault-popup-autofill.service";
 
 import { AddEditComponent } from "./add-edit.component";
+import { DiscardLoginChangesDialogComponent } from "./discard-login-changes-dialog.component";
 
 // 'qrcode-parser' is used by `BrowserTotpCaptureService` but is an es6 module that jest can't compile.
 // Mock the entire module here to prevent jest from throwing an error. I wasn't able to find a way to mock the
@@ -66,6 +68,7 @@ describe("AddEditComponent", () => {
   const collect = jest.fn().mockResolvedValue(null);
   const navigateAfterDeletion = jest.fn().mockResolvedValue(undefined);
   const openSimpleDialog = jest.fn().mockResolvedValue(true);
+  const openDialog = jest.fn();
   const cipherArchiveService = mock<CipherArchiveService>();
 
   beforeEach(async () => {
@@ -77,6 +80,7 @@ describe("AddEditComponent", () => {
     collect.mockClear();
     navigateAfterDeletion.mockClear();
     openSimpleDialog.mockClear();
+    openDialog.mockReset();
 
     cipherArchiveService.userCanArchive$.mockReturnValue(of(false));
 
@@ -157,6 +161,7 @@ describe("AddEditComponent", () => {
       .overrideProvider(DialogService, {
         useValue: {
           openSimpleDialog,
+          open: openDialog,
         },
       })
       .compileComponents();
@@ -456,6 +461,143 @@ describe("AddEditComponent", () => {
   });
 
   describe("handleBackButton", () => {
+    it("warns about all pending fields, undoes them, and keeps the editor open", async () => {
+      const form = {
+        hasUnsavedLoginChanges: true,
+        changedLoginFieldNames: ["username", "notes"],
+        pauseAutoSave: jest.fn(),
+        resumeAutoSave: jest.fn(),
+        waitForPendingSave: jest.fn().mockResolvedValue(undefined),
+        undoChanges: jest.fn().mockResolvedValue(undefined),
+        discardChanges: jest.fn(),
+      };
+      jest
+        .spyOn(component, "cipherFormComponent")
+        .mockReturnValue(form as unknown as CipherFormComponent);
+      openDialog.mockReturnValue({ closed: of(true) });
+
+      await component.undoChanges();
+
+      expect(openDialog).toHaveBeenCalledWith(DiscardLoginChangesDialogComponent, {
+        data: { fields: ["username", "notes"], action: "undo" },
+      });
+      expect(form.pauseAutoSave).toHaveBeenCalledTimes(1);
+      expect(form.resumeAutoSave).toHaveBeenCalledTimes(1);
+      expect(form.undoChanges).toHaveBeenCalledTimes(1);
+      expect(form.discardChanges).not.toHaveBeenCalled();
+      expect(back).not.toHaveBeenCalled();
+    });
+
+    it("keeps edits and resumes autosave when Undo is declined", async () => {
+      const form = {
+        changedLoginFieldNames: ["password"],
+        pauseAutoSave: jest.fn(),
+        resumeAutoSave: jest.fn(),
+        waitForPendingSave: jest.fn().mockResolvedValue(undefined),
+        undoChanges: jest.fn(),
+      };
+      jest
+        .spyOn(component, "cipherFormComponent")
+        .mockReturnValue(form as unknown as CipherFormComponent);
+      openDialog.mockReturnValue({ closed: of(false) });
+      await component.undoChanges();
+      expect(form.undoChanges).not.toHaveBeenCalled();
+      expect(form.resumeAutoSave).toHaveBeenCalledTimes(1);
+      expect(back).not.toHaveBeenCalled();
+    });
+
+    it("cancels username-only edits without autosaving them", async () => {
+      const form = {
+        hasUnsavedLoginChanges: true,
+        changedLoginFieldNames: ["username"],
+        pauseAutoSave: jest.fn(),
+        resumeAutoSave: jest.fn(),
+        waitForPendingSave: jest.fn().mockResolvedValue(undefined),
+        discardChanges: jest.fn().mockResolvedValue(undefined),
+        flushAutoSave: jest.fn(),
+      };
+      jest
+        .spyOn(component, "cipherFormComponent")
+        .mockReturnValue(form as unknown as CipherFormComponent);
+      jest.spyOn(component, "autoSaveEnabled", "get").mockReturnValue(true);
+      openDialog.mockReturnValue({ closed: of(true) });
+      expect(component.closeButtonLabel).toBe("cancel");
+      await component.handleBackButton();
+      expect(form.discardChanges).toHaveBeenCalledTimes(1);
+      expect(form.flushAutoSave).not.toHaveBeenCalled();
+      expect(back).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([false, undefined])(
+      "keeps password edits when discard is declined or dismissed (%s)",
+      async (result) => {
+        const form = {
+          hasUnsavedLoginChanges: true,
+          changedLoginFieldNames: ["password", "username", "notes"],
+          waitForPendingSave: jest.fn().mockResolvedValue(undefined),
+          pauseAutoSave: jest.fn(),
+          resumeAutoSave: jest.fn(),
+          discardChanges: jest.fn(),
+          flushAutoSave: jest.fn(),
+        };
+        jest
+          .spyOn(component, "cipherFormComponent")
+          .mockReturnValue(form as unknown as CipherFormComponent);
+        jest.spyOn(component, "autoSaveEnabled", "get").mockReturnValue(true);
+        openDialog.mockReturnValue({ closed: of(result) });
+
+        expect(component.closeButtonLabel).toBe("cancel");
+        await component.handleBackButton();
+
+        expect(openDialog).toHaveBeenCalledWith(DiscardLoginChangesDialogComponent, {
+          data: { fields: ["password", "username", "notes"], action: "cancel" },
+        });
+        expect(form.discardChanges).not.toHaveBeenCalled();
+        expect(form.flushAutoSave).not.toHaveBeenCalled();
+        expect(back).not.toHaveBeenCalled();
+      },
+    );
+
+    it("discards confirmed password edits without flushing them to the vault", async () => {
+      const form = {
+        hasUnsavedLoginChanges: true,
+        changedLoginFieldNames: ["password"],
+        waitForPendingSave: jest.fn().mockResolvedValue(undefined),
+        pauseAutoSave: jest.fn(),
+        resumeAutoSave: jest.fn(),
+        discardChanges: jest.fn().mockResolvedValue(undefined),
+        flushAutoSave: jest.fn(),
+      };
+      jest
+        .spyOn(component, "cipherFormComponent")
+        .mockReturnValue(form as unknown as CipherFormComponent);
+      jest.spyOn(component, "autoSaveEnabled", "get").mockReturnValue(true);
+      openDialog.mockReturnValue({ closed: of(true) });
+
+      await component.handleBackButton();
+
+      expect(form.discardChanges).toHaveBeenCalledTimes(1);
+      expect(form.flushAutoSave).not.toHaveBeenCalled();
+      expect(back).toHaveBeenCalledTimes(1);
+    });
+
+    it("uses Close and flushes ordinary autosaved edits", async () => {
+      const form = {
+        hasUnsavedLoginChanges: false,
+        flushAutoSave: jest.fn().mockResolvedValue(true),
+      };
+      jest
+        .spyOn(component, "cipherFormComponent")
+        .mockReturnValue(form as unknown as CipherFormComponent);
+      jest.spyOn(component, "autoSaveEnabled", "get").mockReturnValue(true);
+
+      expect(component.closeButtonLabel).toBe("close");
+      await component.handleBackButton();
+      expect(form.flushAutoSave).toHaveBeenCalled();
+      expect(openDialog).not.toHaveBeenCalled();
+      expect(back).toHaveBeenCalledTimes(1);
+    });
+
     it("disables warning and aborts fido2 popout", async () => {
       // @ts-expect-error - `inFido2PopoutWindow` is a private getter, mock the response here
       // for the test rather than setting up the dependencies.
@@ -483,6 +625,28 @@ describe("AddEditComponent", () => {
       await component.handleBackButton();
 
       expect(back).toHaveBeenCalled();
+    });
+  });
+
+  describe("Undo button", () => {
+    it.each([false, true])("keeps Undo next to Cancel with save-and-fill %s", (saveAndFill) => {
+      jest.spyOn(component, "loading", "get").mockReturnValue(true);
+      jest.spyOn(component, "isEditingLogin", "get").mockReturnValue(true);
+      const form = { hasUnsavedLoginChanges: true };
+      jest
+        .spyOn(component, "cipherFormComponent")
+        .mockReturnValue(form as unknown as CipherFormComponent);
+      component["saveAndFillEnabled"] = saveAndFill;
+      fixture.detectChanges();
+      const undo: HTMLButtonElement = fixture.nativeElement.querySelector(
+        '[data-testid="undo-login-changes"]',
+      );
+      expect(undo).not.toBeNull();
+      expect(undo.nextElementSibling?.textContent).toContain("cancel");
+      expect(undo.getAttribute("aria-disabled")).not.toBe("true");
+      form.hasUnsavedLoginChanges = false;
+      fixture.detectChanges();
+      expect(undo.getAttribute("aria-disabled")).toBe("true");
     });
   });
 

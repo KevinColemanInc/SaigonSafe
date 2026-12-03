@@ -13,6 +13,20 @@ autofill safeguards, additional vault item types, Health screens, and Node 24 / 
 SaigonSafe artwork, toolbar status variants, autofill branding, browser identities,
 autosave, inline password generation, notes display, and remembered-2FA logout cleanup
 are retained. Autosave also honors upstream organization ownership and restricted-write checks.
+Password edits pause autosave until an explicit Save. Pending login edits change Close
+to Cancel. Undo, Cancel, and the editor's Back button list the unsaved fields before
+resetting them to their latest saved values; Undo keeps the editor open, while Cancel
+and Back close it. Already autosaved edits stay saved. Autosave pauses during the warning
+and resumes if the user keeps editing. Confirming clears the cached draft, and Undo
+rebuilds the form to reset arrays, passkeys, visibility, and generated-password hints.
+In-place generation stays inside the password input. Visibility, breach checking,
+the full generator, and copying generated passwords appear below the input.
+These actions use compact bordered buttons with wrapping and larger touch targets.
+Login credentials label the existing username as Primary username and offer an optional
+Secondary username. The secondary value is stored as a standard text custom field named
+`Secondary username`, appears with its own copy action in the credentials card, and is
+edited there rather than duplicated in Custom fields. Other custom fields, hidden-field
+permissions, and the primary autofill username retain their existing behavior.
 
 ## Opening and offline startup
 

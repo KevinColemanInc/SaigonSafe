@@ -10,12 +10,14 @@ import { ConfigService } from "@bitwarden/common/platform/abstractions/config/co
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { CipherArchiveService } from "@bitwarden/common/vault/abstractions/cipher-archive.service";
 import { RestrictedCipherWriteError } from "@bitwarden/common/vault/abstractions/cipher.service";
+import { CipherType } from "@bitwarden/common/vault/enums";
 import { Cipher } from "@bitwarden/common/vault/models/domain/cipher";
 import { AttachmentView } from "@bitwarden/common/vault/models/view/attachment.view";
 import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
 import { Fido2CredentialView } from "@bitwarden/common/vault/models/view/fido2-credential.view";
 import { ToastService } from "@bitwarden/components";
 
+import { getSecondaryUsernameField, setSecondaryUsername } from "../../utils/secondary-username";
 import { CipherFormConfig } from "../abstractions/cipher-form-config.service";
 import { CipherFormService } from "../abstractions/cipher-form.service";
 import { CipherFormCacheService } from "../services/default-cipher-form-cache.service";
@@ -182,6 +184,206 @@ describe("CipherFormComponent", () => {
       notes.markAsDirty();
       notes.setValue(value);
     }
+
+    it("saves the secondary username as a custom field and restores it on Undo", fakeAsync(() => {
+      component["updatedCipherView"]!.type = CipherType.Login;
+      component["lastSavedCipher"]!.type = CipherType.Login;
+      component.patchCipher((cipher) => {
+        setSecondaryUsername(cipher, "saved-secondary");
+        return cipher;
+      });
+      edit("saved notes");
+      tick(3000);
+      expect(
+        getSecondaryUsernameField(mockAddEditFormService.saveCipher.mock.calls[0][0])?.value,
+      ).toBe("saved-secondary");
+      component.patchCipher((cipher) => {
+        setSecondaryUsername(cipher, "unsaved-secondary");
+        return cipher;
+      });
+      expect(component.changedLoginFieldNames).toEqual(["secondaryUsername"]);
+      void component.undoChanges();
+      flushMicrotasks();
+      expect(getSecondaryUsernameField(component.getInitialCipherView())?.value).toBe(
+        "saved-secondary",
+      );
+      expect(component.changedLoginFieldNames).toEqual([]);
+    }));
+
+    it("pauses queued autosaves while the user reviews fields, then resumes on decline", fakeAsync(() => {
+      edit("pending notes");
+      component.pauseAutoSave();
+      tick(6000);
+      expect(mockAddEditFormService.saveCipher).not.toHaveBeenCalled();
+      expect(component.hasUnsavedLoginChanges).toBe(true);
+      component.resumeAutoSave();
+      tick(3000);
+      expect(mockAddEditFormService.saveCipher).toHaveBeenCalledTimes(1);
+      expect(component.hasUnsavedLoginChanges).toBe(false);
+    }));
+
+    it("restores unsaved fields to the latest saved snapshot without another write", fakeAsync(() => {
+      edit("saved notes");
+      tick(3000);
+      edit("unsaved notes");
+      component.pauseAutoSave();
+      let completed = false;
+      void component.undoChanges().then(() => (completed = true));
+      flushMicrotasks();
+      component.resumeAutoSave();
+      tick(3000);
+      expect(completed).toBe(true);
+      expect(component["updatedCipherView"]!.notes).toBe("saved notes");
+      expect(component.getInitialCipherView()!.notes).toBe("saved notes");
+      expect(component.hasUnsavedLoginChanges).toBe(false);
+      expect(component.changedLoginFieldNames).toEqual([]);
+      expect(mockAddEditFormService.saveCipher).toHaveBeenCalledTimes(1);
+    }));
+
+    describe("password edits", () => {
+      let password: FormControl<string>;
+
+      beforeEach(() => {
+        component["readyForAutoSave"] = false;
+        component["updatedCipherView"]!.type = CipherType.Login;
+        component["lastSavedCipher"]!.type = CipherType.Login;
+        component["updatedCipherView"]!.login.password = "original";
+        component["lastSavedCipher"]!.login.password = "original";
+        password = new FormControl("original", { nonNullable: true });
+        password.valueChanges.subscribe((value) => {
+          component.patchCipher((cipher) => {
+            cipher.login.password = value;
+            return cipher;
+          });
+        });
+        component.registerChildForm(
+          "loginDetails",
+          new FormGroup({
+            password,
+            username: new FormControl(""),
+            totp: new FormControl(""),
+          }),
+        );
+        component.ngAfterViewChecked();
+      });
+
+      it("holds generated or typed passwords and accompanying edits until manual Save", fakeAsync(() => {
+        password.setValue("new-password");
+        edit("new notes");
+        tick(3000);
+        expect(component.hasUnsavedPasswordChanges).toBe(true);
+        expect(component.autoSaveStatus).toBe("passwordChangesRequireSave");
+        expect(component.changedLoginFieldNames).toEqual(["password", "notes"]);
+        expect(mockAddEditFormService.saveCipher).not.toHaveBeenCalled();
+        let flushed: boolean | undefined;
+        void component.flushAutoSave().then((result) => (flushed = result));
+        flushMicrotasks();
+        expect(flushed).toBe(false);
+        void component.submit();
+        flushMicrotasks();
+        expect(mockAddEditFormService.saveCipher).toHaveBeenCalledTimes(1);
+        expect(component.hasUnsavedPasswordChanges).toBe(false);
+        expect(component.changedLoginFieldNames).toEqual([]);
+      }));
+
+      it("resumes autosave when the password is reverted", fakeAsync(() => {
+        password.setValue("replacement");
+        edit("keep notes");
+        password.setValue("original");
+        expect(component.hasUnsavedPasswordChanges).toBe(false);
+        expect(component.changedLoginFieldNames).toEqual(["notes"]);
+        tick(3000);
+        expect(mockAddEditFormService.saveCipher).toHaveBeenCalledTimes(1);
+      }));
+
+      it("clears a discarded draft and prevents queued autosaves", fakeAsync(() => {
+        const clear = jest.spyOn(component["cipherFormCacheService"], "clearCache");
+        password.setValue("replacement");
+        void component.discardChanges();
+        flushMicrotasks();
+        tick(3000);
+        expect(clear).toHaveBeenCalledTimes(1);
+        expect(mockAddEditFormService.saveCipher).not.toHaveBeenCalled();
+      }));
+
+      it("preserves a password edited during an earlier autosave and reports only unsaved fields", fakeAsync(() => {
+        let finishSave: (value: CipherView) => void;
+        mockAddEditFormService.saveCipher.mockImplementationOnce(
+          () => new Promise((resolve) => (finishSave = resolve)),
+        );
+        edit("already saving");
+        tick(3000);
+        password.setValue("replacement");
+        tick(3000);
+        finishSave!(mockAddEditFormService.saveCipher.mock.calls[0][0]);
+        flushMicrotasks();
+        expect(component.hasUnsavedPasswordChanges).toBe(true);
+        expect(component.autoSaveStatus).toBe("passwordChangesRequireSave");
+        expect(component.changedLoginFieldNames).toEqual(["password"]);
+        expect(mockAddEditFormService.saveCipher).toHaveBeenCalledTimes(1);
+      }));
+
+      it("keeps a failed replacement pending for retry", fakeAsync(() => {
+        mockAddEditFormService.saveCipher.mockRejectedValueOnce(new Error("offline"));
+        password.setValue("replacement");
+        void component.submit().catch(() => {});
+        flushMicrotasks();
+        expect(component.hasUnsavedPasswordChanges).toBe(true);
+        expect(component.changedLoginFieldNames).toEqual(["password"]);
+        tick(3000);
+        expect(mockAddEditFormService.saveCipher).toHaveBeenCalledTimes(1);
+      }));
+
+      it("restores password and passkey removals, clears prefills, and resets pending save state", fakeAsync(() => {
+        component["lastSavedCipher"]!.login.fido2Credentials = [
+          Object.assign(new Fido2CredentialView(), { credentialId: "existing-passkey" }),
+        ];
+        component.config.initialValues = { password: "overlay-password" };
+        password.setValue("replacement");
+        component.patchCipher((cipher) => {
+          cipher.login.fido2Credentials = [];
+          return cipher;
+        });
+        component.pauseAutoSave();
+        void component.undoChanges();
+        flushMicrotasks();
+        component.resumeAutoSave();
+        tick(3000);
+        expect(component["updatedCipherView"]!.login.password).toBe("original");
+        expect(component["updatedCipherView"]!.login.fido2Credentials[0].credentialId).toBe(
+          "existing-passkey",
+        );
+        expect(component.config.initialValues).toBeUndefined();
+        expect(component.hasUnsavedPasswordChanges).toBe(false);
+        expect(component.hasUnsavedLoginChanges).toBe(false);
+        expect(component.autoSaveStatus).toBe("");
+        expect(mockAddEditFormService.saveCipher).not.toHaveBeenCalled();
+      }));
+
+      it("reports changed field names without values or URI metadata", () => {
+        component["lastSavedCipher"]!.login.uris = [
+          { uri: "https://example.com", match: null, uriChecksum: "old-checksum" } as any,
+        ];
+        component.patchCipher((cipher) => {
+          cipher.login.uris = [
+            { uri: "https://example.com", match: null, uriChecksum: "new-checksum" } as any,
+          ];
+          cipher.login.username = "private-username";
+          cipher.notes = "private-notes";
+          cipher.login.totp = "private-totp-seed";
+          cipher.login.httpAuthenticationEnabled = true;
+          return cipher;
+        });
+        password.setValue("private-new-password");
+        expect(component.changedLoginFieldNames).toEqual([
+          "username",
+          "password",
+          "authenticatorKey",
+          "httpAuthenticationSettingLabel",
+          "notes",
+        ]);
+      });
+    });
 
     it("waits three seconds after the last edit and stays on the edit screen", fakeAsync(() => {
       const saved = jest.spyOn(component.cipherSaved, "emit");

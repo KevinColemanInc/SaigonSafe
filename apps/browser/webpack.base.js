@@ -219,6 +219,10 @@ module.exports.buildConfig = function buildConfig(params) {
           from: path.resolve(__dirname, "../../libs/angular/src/billing/images/premium"),
           to: "popup/images/premium",
         },
+        {
+          from: path.resolve(__dirname, "src/platform/fonts/OpenMono-OFL.txt"),
+          to: "popup/fonts/OpenMono-OFL.txt",
+        },
         { from: path.resolve(__dirname, "src/autofill/content/autofill.css"), to: "content" },
       ],
     }),

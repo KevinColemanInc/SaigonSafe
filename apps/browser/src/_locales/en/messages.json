@@ -7323,6 +7323,30 @@
     "message": "card number ends with",
     "description": "Used within the inline menu to provide an aria description when users are attempting to fill a card cipher."
   },
+  "passwordVisibilityAction": {
+    "message": "Visibility"
+  },
+  "checkPasswordAction": {
+    "message": "Check breaches"
+  },
+  "copyNewPasswordAction": {
+    "message": "Copy new"
+  },
+  "primaryUsername": {
+    "message": "Primary username"
+  },
+  "secondaryUsername": {
+    "message": "Secondary username"
+  },
+  "addSecondaryUsername": {
+    "message": "Add secondary username"
+  },
+  "removeSecondaryUsername": {
+    "message": "Remove secondary username"
+  },
+  "copySecondaryUsername": {
+    "message": "Copy secondary username"
+  },
   "loginCredentials": {
     "message": "Login credentials"
   },
@@ -9623,6 +9647,33 @@
   },
   "generatePasswordInPlace": {
     "message": "Generate password here using saved settings"
+  },
+  "copyNewPassword": {
+    "message": "Copy new password"
+  },
+  "passwordChangesRequireSave": {
+    "message": "Password changed. Use Save to keep your changes, or Cancel to discard them."
+  },
+  "discardLoginChangesTitle": {
+    "message": "Discard changes?"
+  },
+  "discardLoginChangesDescription": {
+    "message": "The following fields will return to their last saved values and the editor will close. Your unsaved changes to these fields will be lost:"
+  },
+  "keepEditingLogin": {
+    "message": "Keep editing"
+  },
+  "discardLoginChanges": {
+    "message": "Discard and close"
+  },
+  "undoLoginChanges": {
+    "message": "Undo"
+  },
+  "undoLoginChangesTitle": {
+    "message": "Undo changes?"
+  },
+  "undoLoginChangesDescription": {
+    "message": "The following fields will return to their last saved values. Your unsaved changes to these fields will be lost:"
   },
   "saigonSafeLocalSecurity": {
     "message": "Local security"

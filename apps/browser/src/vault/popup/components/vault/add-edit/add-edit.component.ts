@@ -68,6 +68,11 @@ import {
 import { VaultPopoutType } from "../../../utils/vault-popout-window";
 import { OpenAttachmentsComponent } from "../attachments/open-attachments/open-attachments.component";
 
+import {
+  DiscardLoginChangesDialogComponent,
+  LoginChangesDialogData,
+} from "./discard-login-changes-dialog.component";
+
 /**
  * Available routes to navigate to after editing a cipher.
  * Useful when the user could be coming from a different view other than the main vault (e.g., archive).
@@ -203,6 +208,55 @@ export class AddEditComponent implements OnInit, OnDestroy {
   routeAfterDeletion: ROUTES_AFTER_EDIT_DELETION = "/tabs/vault";
   protected saveAndFillEnabled = false;
   private fillOnSuccessfulSave = false;
+  private confirmingDiscard = false;
+
+  get closeButtonLabel(): "close" | "cancel" {
+    return this.autoSaveEnabled && !this.cipherFormComponent()?.hasUnsavedLoginChanges
+      ? "close"
+      : "cancel";
+  }
+
+  get isEditingLogin(): boolean {
+    return (
+      this.config?.cipherType === CipherType.Login &&
+      ["edit", "partial-edit"].includes(this.config?.mode)
+    );
+  }
+
+  undoChanges = async () => {
+    await this.confirmResetLoginChanges("undo");
+  };
+
+  private async confirmResetLoginChanges(action: "undo" | "cancel"): Promise<boolean> {
+    const form = this.cipherFormComponent();
+    if (!form || this.confirmingDiscard) {
+      return false;
+    }
+    this.confirmingDiscard = true;
+    form.pauseAutoSave();
+    try {
+      await form.waitForPendingSave();
+      const fields = form.changedLoginFieldNames;
+      if (fields.length > 0) {
+        const dialog = this.dialogService.open<boolean, LoginChangesDialogData>(
+          DiscardLoginChangesDialogComponent,
+          { data: { fields, action } },
+        );
+        if ((await firstValueFrom(dialog.closed)) !== true) {
+          return false;
+        }
+      }
+      if (action === "undo") {
+        await form.undoChanges();
+      } else {
+        await form.discardChanges();
+      }
+      return true;
+    } finally {
+      form.resumeAutoSave();
+      this.confirmingDiscard = false;
+    }
+  }
 
   get autoSaveEnabled() {
     return (
@@ -340,8 +394,17 @@ export class AddEditComponent implements OnInit, OnDestroy {
    * Handle back button
    */
   handleBackButton = async () => {
+    if (this.confirmingDiscard) {
+      return;
+    }
+    const form = this.cipherFormComponent();
+    if (form?.hasUnsavedLoginChanges) {
+      if (!(await this.confirmResetLoginChanges("cancel"))) {
+        return;
+      }
+    }
     // Closing within the extension flushes the debounce before navigating away.
-    if (this.autoSaveEnabled && !(await this.cipherFormComponent()?.flushAutoSave())) {
+    else if (this.autoSaveEnabled && !(await form?.flushAutoSave())) {
       return;
     }
 

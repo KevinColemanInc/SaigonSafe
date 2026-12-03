@@ -7,7 +7,7 @@
 
   <bit-card>
     <bit-form-field>
-      <bit-label>{{ "username" | i18n }}</bit-label>
+      <bit-label>{{ "primaryUsername" | i18n }}</bit-label>
       <input bitInput formControlName="username" />
       @if (loginDetailsForm.controls.username.enabled) {
         <button
@@ -21,16 +21,58 @@
       }
     </bit-form-field>
 
+    @if (showSecondaryUsername) {
+      <bit-form-field>
+        <bit-label>{{ "secondaryUsername" | i18n }}</bit-label>
+        <input
+          bitInput
+          formControlName="secondaryUsername"
+          #secondaryUsernameInput
+          data-testid="secondary-username"
+        />
+        @if (loginDetailsForm.controls.secondaryUsername.enabled) {
+          <button
+            type="button"
+            bitIconButton="bwi-minus-circle"
+            bitSuffix
+            [label]="'removeSecondaryUsername' | i18n"
+            data-testid="remove-secondary-username"
+            (click)="removeSecondaryUsername()"
+          ></button>
+        }
+      </bit-form-field>
+    } @else if (loginDetailsForm.controls.secondaryUsername.enabled) {
+      <button
+        type="button"
+        bitButton
+        buttonType="secondary"
+        size="small"
+        startIcon="bwi-plus"
+        class="tw-mb-4 [@media(pointer:coarse)]:tw-min-h-11"
+        #addSecondaryUsernameButton
+        data-testid="add-secondary-username"
+        (click)="addSecondaryUsername()"
+      >
+        {{ "addSecondaryUsername" | i18n }}
+      </button>
+    }
+
     <bit-form-field>
       <bit-label>{{ "password" | i18n }}</bit-label>
-      <input bitInput formControlName="password" type="password" class="tw-font-mono" />
+      <input
+        bitInput
+        formControlName="password"
+        [type]="passwordRevealed && viewHiddenFields ? 'text' : 'password'"
+        [spellcheck]="passwordRevealed ? false : undefined"
+        class="tw-font-mono"
+      />
       @if (loginDetailsForm.controls.password.enabled) {
         <bit-hint>
           @if (newPasswordGenerated) {
             <ng-container>
               {{ "securePasswordGenerated" | i18n }}
             </ng-container>
-          } @else {
+          } @else if (!canGeneratePasswordInPlace) {
             <ng-container>
               <span class="tw-sr-only">
                 {{ "useGeneratorHelpTextPartOne" | i18n }}
@@ -45,29 +87,6 @@
           }
         </bit-hint>
       }
-      @if (
-        loginDetailsForm.controls.password.enabled &&
-        loginDetailsForm.controls.password.value?.length > 0
-      ) {
-        <button
-          type="button"
-          bitIconButton="bwi-check-circle"
-          bitSuffix
-          data-testid="check-password-button"
-          [label]="'checkPassword' | i18n"
-          [bitAction]="checkPassword"
-        ></button>
-      }
-      @if (viewHiddenFields) {
-        <button
-          type="button"
-          bitIconButton
-          bitSuffix
-          data-testid="toggle-password-visibility"
-          bitPasswordInputToggle
-          (toggledChange)="logVisibleEvent($event, EventType.Cipher_ClientToggledPasswordVisible)"
-        ></button>
-      }
       @if (loginDetailsForm.controls.password.enabled && canGeneratePasswordInPlace) {
         <button
           type="button"
@@ -78,17 +97,78 @@
           [bitAction]="generatePasswordInPlace"
         ></button>
       }
-      @if (loginDetailsForm.controls.password.enabled) {
-        <button
-          type="button"
-          bitIconButton="bwi-generate"
-          bitSuffix
-          data-testid="generate-password-button"
-          [label]="'generatePassword' | i18n"
-          [bitAction]="generatePassword"
-        ></button>
-      }
     </bit-form-field>
+
+    @if (loginDetailsForm.controls.password.enabled || viewHiddenFields) {
+      <div
+        class="tw-flex tw-flex-wrap tw-items-center tw-gap-2 tw-mb-4 [&>button]:tw-max-w-full [@media(pointer:coarse)]:[&>button]:tw-min-h-11"
+      >
+        @if (viewHiddenFields) {
+          <button
+            type="button"
+            bitButton
+            buttonType="secondary"
+            size="small"
+            [startIcon]="passwordRevealed ? 'bwi-eye-slash' : 'bwi-eye'"
+            [attr.aria-pressed]="passwordRevealed"
+            data-testid="toggle-password-visibility"
+            (click)="togglePasswordVisibility()"
+          >
+            {{ "passwordVisibilityAction" | i18n }}
+          </button>
+        }
+        @if (
+          loginDetailsForm.controls.password.enabled && loginDetailsForm.controls.password.value
+        ) {
+          <button
+            type="button"
+            bitButton
+            buttonType="secondary"
+            size="small"
+            startIcon="bwi-check-circle"
+            data-testid="check-password-button"
+            [bitAction]="checkPassword"
+          >
+            {{ "checkPasswordAction" | i18n }}
+          </button>
+        }
+        @if (loginDetailsForm.controls.password.enabled) {
+          <button
+            type="button"
+            bitButton
+            buttonType="secondary"
+            size="small"
+            startIcon="bwi-generate"
+            data-testid="generate-password-button"
+            [bitAction]="generatePassword"
+          >
+            {{ "generator" | i18n }}
+          </button>
+        }
+        @if (
+          newPasswordGenerated &&
+          canGeneratePasswordInPlace &&
+          loginDetailsForm.controls.password.enabled &&
+          viewHiddenFields &&
+          loginDetailsForm.controls.password.value
+        ) {
+          <button
+            type="button"
+            bitButton
+            buttonType="secondary"
+            size="small"
+            startIcon="bwi-clone"
+            data-testid="copy-new-password-button"
+            [appCopyClick]="loginDetailsForm.controls.password.value"
+            [valueLabel]="'password' | i18n"
+            showToast
+            (click)="logVisibleEvent(true, EventType.Cipher_ClientCopiedPassword)"
+          >
+            {{ "copyNewPasswordAction" | i18n }}
+          </button>
+        }
+      </div>
+    }
 
     @if (hasPasskey) {
       <bit-form-field>

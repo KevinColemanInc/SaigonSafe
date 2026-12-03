@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { booleanAttribute, ChangeDetectionStrategy, Component, input } from "@angular/core";
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -6,4 +6,6 @@ import { ChangeDetectionStrategy, Component } from "@angular/core";
   templateUrl: "popup-footer.component.html",
   imports: [],
 })
-export class PopupFooterComponent {}
+export class PopupFooterComponent {
+  readonly wrapActions = input(false, { transform: booleanAttribute });
+}

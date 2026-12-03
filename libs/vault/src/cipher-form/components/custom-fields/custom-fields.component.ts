@@ -41,6 +41,7 @@ import {
   TypographyModule,
 } from "@bitwarden/components";
 
+import { getOtherCustomFields, getSecondaryUsernameField } from "../../../utils/secondary-username";
 import { CipherFormContainer } from "../../cipher-form-container";
 
 import {
@@ -181,7 +182,7 @@ export class CustomFieldsComponent implements OnInit, AfterViewInit {
     const prefillCipher = this.cipherFormContainer.getInitialCipherView();
 
     // When available, populate the form with the existing fields
-    prefillCipher?.fields?.forEach((field) => {
+    getOtherCustomFields(prefillCipher).forEach((field) => {
       let value: string | boolean = field.value;
 
       if (field.type === FieldType.Boolean) {
@@ -203,8 +204,13 @@ export class CustomFieldsComponent implements OnInit, AfterViewInit {
         customField.controls.value.disable();
       }
 
-      this.fields.push(customField);
+      this.fields.push(customField, { emitEvent: false });
     });
+
+    // Publish the complete array once so prefill cannot reorder the separately edited username.
+    if (prefillCipher?.fields?.length) {
+      this.updateCipher(this.fields.getRawValue());
+    }
 
     // Disable the form if in partial-edit mode
     // Must happen after the initial fields are populated
@@ -406,7 +412,13 @@ export class CustomFieldsComponent implements OnInit, AfterViewInit {
     this.numberOfFieldsChange.emit(newFields.length);
 
     this.cipherFormContainer.patchCipher((cipher) => {
-      cipher.fields = newFields;
+      // The login section edits this field separately; never overwrite it with a stale form array.
+      const secondaryUsername = getSecondaryUsernameField(cipher);
+      const secondaryIndex = secondaryUsername ? cipher.fields.indexOf(secondaryUsername) : -1;
+      cipher.fields = [...newFields];
+      if (secondaryUsername) {
+        cipher.fields.splice(secondaryIndex, 0, secondaryUsername);
+      }
       return cipher;
     });
   }

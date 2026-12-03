@@ -1,7 +1,16 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
 import { DatePipe } from "@angular/common";
-import { Component, DestroyRef, inject, OnInit, Optional } from "@angular/core";
+import {
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  OnInit,
+  Optional,
+  viewChild,
+} from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
 import { firstValueFrom, map } from "rxjs";
@@ -14,7 +23,9 @@ import { Fido2CredentialView } from "@bitwarden/common/vault/models/view/fido2-c
 import { LoginView } from "@bitwarden/common/vault/models/view/login.view";
 import {
   AsyncActionsModule,
+  ButtonModule,
   CardComponent,
+  CopyClickDirective,
   DialogService,
   FormFieldModule,
   IconButtonModule,
@@ -25,6 +36,7 @@ import {
   TypographyModule,
 } from "@bitwarden/components";
 
+import { getSecondaryUsernameField, setSecondaryUsername } from "../../../utils/secondary-username";
 import { CipherFormGenerationService } from "../../abstractions/cipher-form-generation.service";
 import { TotpCaptureService } from "../../abstractions/totp-capture.service";
 import { CipherFormContainer } from "../../cipher-form-container";
@@ -49,15 +61,18 @@ import {
     FormFieldModule,
     IconButtonModule,
     AsyncActionsModule,
+    ButtonModule,
     PopoverModule,
     AutofillOptionsComponent,
     LinkModule,
+    CopyClickDirective,
   ],
 })
 export class LoginDetailsSectionComponent implements OnInit {
   EventType = EventType;
   loginDetailsForm = this.formBuilder.group({
     username: [""],
+    secondaryUsername: [""],
     password: [""],
     totp: [""],
   });
@@ -66,6 +81,34 @@ export class LoginDetailsSectionComponent implements OnInit {
    * Flag indicating whether a new password has been generated for the current form.
    */
   newPasswordGenerated: boolean;
+  passwordRevealed = false;
+  showSecondaryUsername = false;
+  private readonly changeDetectorRef = inject(ChangeDetectorRef);
+  private readonly secondaryUsernameInput = viewChild("secondaryUsernameInput", {
+    read: ElementRef<HTMLInputElement>,
+  });
+  private readonly addSecondaryUsernameButton = viewChild("addSecondaryUsernameButton", {
+    read: ElementRef<HTMLButtonElement>,
+  });
+
+  addSecondaryUsername(): void {
+    if (this.loginDetailsForm.controls.secondaryUsername.disabled) {
+      return;
+    }
+    this.showSecondaryUsername = true;
+    this.changeDetectorRef.detectChanges();
+    this.secondaryUsernameInput()?.nativeElement.focus();
+  }
+
+  removeSecondaryUsername(): void {
+    if (this.loginDetailsForm.controls.secondaryUsername.disabled) {
+      return;
+    }
+    this.loginDetailsForm.controls.secondaryUsername.setValue("");
+    this.showSecondaryUsername = false;
+    this.changeDetectorRef.detectChanges();
+    this.addSecondaryUsernameButton()?.nativeElement.focus();
+  }
 
   /**
    * Whether the TOTP field can be captured from the current tab. Only available in the browser extension and
@@ -139,6 +182,7 @@ export class LoginDetailsSectionComponent implements OnInit {
             password: value.password,
             totp: value.totp?.trim(),
           } as LoginView);
+          setSecondaryUsername(cipher, value.secondaryUsername);
 
           return cipher;
         });
@@ -149,6 +193,11 @@ export class LoginDetailsSectionComponent implements OnInit {
     const prefillCipher = this.cipherFormContainer.getInitialCipherView();
 
     if (prefillCipher) {
+      const secondaryUsername = getSecondaryUsernameField(prefillCipher);
+      this.showSecondaryUsername = !!secondaryUsername;
+      this.loginDetailsForm.controls.secondaryUsername.setValue(secondaryUsername?.value ?? "", {
+        emitEvent: false,
+      });
       this.initFromExistingCipher(prefillCipher.login);
     } else {
       this.initNewCipher();
@@ -256,6 +305,17 @@ export class LoginDetailsSectionComponent implements OnInit {
   get canGeneratePasswordInPlace(): boolean {
     return typeof this.generationService.generatePasswordInPlace === "function";
   }
+
+  togglePasswordVisibility = async () => {
+    if (!this.viewHiddenFields) {
+      return;
+    }
+    this.passwordRevealed = !this.passwordRevealed;
+    await this.logVisibleEvent(
+      this.passwordRevealed,
+      EventType.Cipher_ClientToggledPasswordVisible,
+    );
+  };
 
   generatePasswordInPlace = async () => {
     const passwordControl = this.loginDetailsForm.controls.password;

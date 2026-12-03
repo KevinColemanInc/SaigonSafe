@@ -19,7 +19,7 @@ const notificationHeaderMessageStyles = (theme: Theme) => css`
   line-height: 28px;
   white-space: nowrap;
   color: ${themes[theme].text.main};
-  font-family: Inter, sans-serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 500;
 `;

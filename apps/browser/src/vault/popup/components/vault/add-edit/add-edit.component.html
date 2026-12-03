@@ -37,7 +37,7 @@
     </p>
   }
 
-  <popup-footer slot="footer">
+  <popup-footer slot="footer" [wrapActions]="isEditingLogin">
     @if (saveAndFillEnabled) {
       <button [bitAction]="submitAndFill" type="button" bitButton buttonType="primary">
         {{ "saveAndFill" | i18n }}
@@ -53,18 +53,38 @@
       {{ (previouslyCouldArchive ? "unarchiveAndSave" : "save") | i18n }}
     </button>
     @if (saveAndFillEnabled) {
-      <button
-        (click)="handleBackButton()"
-        bitButton
-        type="button"
-        buttonType="subtleGhost"
-        slot="end"
-      >
-        {{ (autoSaveEnabled ? "close" : "cancel") | i18n }}
-      </button>
+      <ng-container slot="end">
+        @if (isEditingLogin) {
+          <button
+            [bitAction]="undoChanges"
+            [disabled]="!cipherFormComponent()?.hasUnsavedLoginChanges"
+            bitButton
+            type="button"
+            buttonType="subtleGhost"
+            data-testid="undo-login-changes"
+          >
+            {{ "undoLoginChanges" | i18n }}
+          </button>
+        }
+        <button (click)="handleBackButton()" bitButton type="button" buttonType="subtleGhost">
+          {{ closeButtonLabel | i18n }}
+        </button>
+      </ng-container>
     } @else {
+      @if (isEditingLogin) {
+        <button
+          [bitAction]="undoChanges"
+          [disabled]="!cipherFormComponent()?.hasUnsavedLoginChanges"
+          bitButton
+          type="button"
+          buttonType="subtleGhost"
+          data-testid="undo-login-changes"
+        >
+          {{ "undoLoginChanges" | i18n }}
+        </button>
+      }
       <button (click)="handleBackButton()" bitButton type="button" buttonType="secondary">
-        {{ (autoSaveEnabled ? "close" : "cancel") | i18n }}
+        {{ closeButtonLabel | i18n }}
       </button>
     }
     @if (canDeleteCipher$ | async) {

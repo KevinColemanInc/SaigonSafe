@@ -150,17 +150,17 @@ export const border = {
 export const typography = {
   body1: `
     line-height: 24px;
-    font-family: Inter, sans-serif;
+    font-family: var(--font-sans);
     font-size: 16px;
   `,
   body2: `
     line-height: 20px;
-    font-family: Inter, sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
   `,
   helperMedium: `
     line-height: 16px;
-    font-family: Inter, sans-serif;
+    font-family: var(--font-sans);
     font-size: 12px;
   `,
 };

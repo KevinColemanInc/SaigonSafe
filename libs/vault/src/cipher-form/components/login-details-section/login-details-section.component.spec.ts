@@ -1,7 +1,6 @@
 import { DatePipe } from "@angular/common";
 import { Component } from "@angular/core";
 import { ComponentFixture, fakeAsync, TestBed, tick } from "@angular/core/testing";
-import { By } from "@angular/platform-browser";
 import { mock, MockProxy } from "jest-mock-extended";
 import { BehaviorSubject, of } from "rxjs";
 
@@ -9,22 +8,26 @@ import { AuditService } from "@bitwarden/common/abstractions/audit.service";
 import { EventCollectionService, EventType } from "@bitwarden/common/dirt/event-logs";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
+import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
+import { CipherType, FieldType } from "@bitwarden/common/vault/enums";
 import { Cipher } from "@bitwarden/common/vault/models/domain/cipher";
 import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
 import { Fido2CredentialView } from "@bitwarden/common/vault/models/view/fido2-credential.view";
+import { FieldView } from "@bitwarden/common/vault/models/view/field.view";
 import { LoginView } from "@bitwarden/common/vault/models/view/login.view";
 import {
-  BitPasswordInputToggleDirective,
   CenterPositionStrategy,
   DialogRef,
   DialogService,
   ToastService,
 } from "@bitwarden/components";
 
+import { getSecondaryUsernameField, setSecondaryUsername } from "../../../utils/secondary-username";
 import { CipherFormGenerationService } from "../../abstractions/cipher-form-generation.service";
 import { TotpCaptureService } from "../../abstractions/totp-capture.service";
 import { CipherFormContainer } from "../../cipher-form-container";
 import { AutofillOptionsComponent } from "../autofill-options/autofill-options.component";
+import { CustomFieldsComponent } from "../custom-fields/custom-fields.component";
 
 import {
   DeletePasskeyDialogComponent,
@@ -52,6 +55,7 @@ describe("LoginDetailsSectionComponent", () => {
   let i18nService: MockProxy<I18nService>;
   let configService: MockProxy<ConfigService>;
   let dialogService: MockProxy<DialogService>;
+  let platformUtilsService: MockProxy<PlatformUtilsService>;
 
   const collect = jest.fn().mockResolvedValue(null);
   const getInitialCipherView = jest.fn((): any => null);
@@ -71,6 +75,8 @@ describe("LoginDetailsSectionComponent", () => {
     i18nService = mock<I18nService>();
     configService = mock<ConfigService>();
     dialogService = mock<DialogService>();
+    platformUtilsService = mock<PlatformUtilsService>();
+    i18nService.t.mockImplementation((key) => key);
     collect.mockClear();
 
     await TestBed.configureTestingModule({
@@ -83,6 +89,7 @@ describe("LoginDetailsSectionComponent", () => {
         { provide: TotpCaptureService, useValue: totpCaptureService },
         { provide: I18nService, useValue: i18nService },
         { provide: ConfigService, useValue: configService },
+        { provide: PlatformUtilsService, useValue: platformUtilsService },
         { provide: EventCollectionService, useValue: { collect } },
       ],
     })
@@ -152,6 +159,7 @@ describe("LoginDetailsSectionComponent", () => {
 
     expect(component.loginDetailsForm.getRawValue()).toEqual({
       username: "original-username",
+      secondaryUsername: "",
       password: "original-password",
       totp: "original-totp",
     });
@@ -176,6 +184,7 @@ describe("LoginDetailsSectionComponent", () => {
 
     expect(component.loginDetailsForm.getRawValue()).toEqual({
       username: "new-username",
+      secondaryUsername: "",
       password: "new-password",
       totp: "original-totp",
     });
@@ -228,6 +237,100 @@ describe("LoginDetailsSectionComponent", () => {
 
       expect(updatedCipher.login.username).toBe("new-username");
       expect(updatedCipher.login.password).toBe("original-password");
+    });
+  });
+
+  describe("secondary username", () => {
+    let current: CipherView;
+
+    beforeEach(() => {
+      current = new CipherView();
+      current.type = CipherType.Login;
+      current.login.username = "primary";
+      current.fields = [Object.assign(new FieldView(), { name: "Account ID", value: "1234" })];
+      cipherFormContainer.config.cipherType = CipherType.Login;
+      cipherFormContainer.patchCipher.mockImplementation((patch) => {
+        current = patch(current);
+      });
+    });
+
+    it("adds and removes the optional field, keeping focus and the primary username", () => {
+      fixture.nativeElement.querySelector('[data-testid="add-secondary-username"]').click();
+      const input = fixture.nativeElement.querySelector('[data-testid="secondary-username"]');
+      expect(document.activeElement).toBe(input);
+      input.value = "secondary";
+      input.dispatchEvent(new Event("input"));
+      expect(getSecondaryUsernameField(current)?.value).toBe("secondary");
+      fixture.nativeElement.querySelector('[data-testid="remove-secondary-username"]').click();
+      expect(document.activeElement).toBe(
+        fixture.nativeElement.querySelector('[data-testid="add-secondary-username"]'),
+      );
+      expect(getSecondaryUsernameField(current)).toBeUndefined();
+      expect(current.fields).toHaveLength(1);
+      expect(current.login.username).toBe(component.loginDetailsForm.controls.username.value);
+    });
+
+    it("restores an existing secondary username and preserves it while other custom fields change", () => {
+      setSecondaryUsername(current, "secondary");
+      getInitialCipherView.mockReturnValue(
+        CipherView.fromJSON(JSON.parse(JSON.stringify(current))),
+      );
+      component.ngOnInit();
+      fixture.detectChanges();
+      expect(component.loginDetailsForm.controls.secondaryUsername.value).toBe("secondary");
+      expect(fixture.nativeElement.querySelector('[data-testid="secondary-username"]').value).toBe(
+        "secondary",
+      );
+      const customFixture = TestBed.createComponent(CustomFieldsComponent);
+      customFixture.detectChanges();
+      const custom = customFixture.componentInstance;
+      expect(custom.fields.length).toBe(1);
+      custom.fields.at(0).patchValue({ value: "5678" });
+      component.loginDetailsForm.controls.secondaryUsername.setValue("updated-secondary");
+      custom.addField(FieldType.Text, "Another field");
+      custom.fields.at(1).patchValue({ value: "another value" });
+      expect(current.fields?.map((field) => [field.name, field.value])).toEqual([
+        ["Account ID", "5678"],
+        ["Secondary username", "updated-secondary"],
+        ["Another field", "another value"],
+      ]);
+      expect(current.login.username).toBe("primary");
+      component.removeSecondaryUsername();
+      custom.fields.at(0).patchValue({ value: "latest" });
+      expect(getSecondaryUsernameField(current)).toBeUndefined();
+      expect(current.fields).toHaveLength(2);
+      customFixture.destroy();
+    });
+
+    it("disables the secondary username and its actions in partial-edit mode", () => {
+      setSecondaryUsername(current, "secondary");
+      getInitialCipherView.mockReturnValue(current);
+      cipherFormContainer.config.mode = "partial-edit";
+      component.ngOnInit();
+      fixture.detectChanges();
+      expect(
+        fixture.nativeElement.querySelector('[data-testid="secondary-username"]').disabled,
+      ).toBe(true);
+      expect(
+        fixture.nativeElement.querySelector('[data-testid="remove-secondary-username"]'),
+      ).toBeNull();
+      component.removeSecondaryUsername();
+      expect(getSecondaryUsernameField(current)?.value).toBe("secondary");
+    });
+
+    it("preserves custom field order while initializing both editor sections", () => {
+      current.fields!.push(Object.assign(new FieldView(), { name: "Other ID", value: "5678" }));
+      setSecondaryUsername(current, "secondary");
+      current.fields!.push(Object.assign(new FieldView(), { name: "Last ID", value: "9012" }));
+      const names = current.fields!.map((field) => field.name);
+      getInitialCipherView.mockReturnValue(
+        CipherView.fromJSON(JSON.parse(JSON.stringify(current))),
+      );
+      component.ngOnInit();
+      const customFixture = TestBed.createComponent(CustomFieldsComponent);
+      customFixture.detectChanges();
+      expect(current.fields!.map((field) => field.name)).toEqual(names);
+      customFixture.destroy();
     });
   });
 
@@ -292,7 +395,7 @@ describe("LoginDetailsSectionComponent", () => {
       expect(getTogglePasswordVisibilityBtn()).toBeNull();
     });
 
-    it("logs password viewed event when toggledChange is true", async () => {
+    it("reveals the password below the input and logs only when revealing", async () => {
       cipherFormContainer.config.mode = "edit";
       cipherFormContainer.config.originalCipher = {
         id: "111-222-333",
@@ -301,10 +404,12 @@ describe("LoginDetailsSectionComponent", () => {
       jest.spyOn(component, "viewHiddenFields", "get").mockReturnValue(true);
       fixture.detectChanges();
 
-      const passwordToggle = fixture.debugElement.query(
-        By.directive(BitPasswordInputToggleDirective),
-      );
-      await passwordToggle.triggerEventHandler("toggledChange", true);
+      const button = getTogglePasswordVisibilityBtn();
+      expect(button.closest("bit-form-field")).toBeNull();
+      await component.togglePasswordVisibility();
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('[formControlName="password"]').type).toBe("text");
+      expect(button.getAttribute("aria-pressed")).toBe("true");
 
       expect(collect).toHaveBeenCalledWith(
         EventType.Cipher_ClientToggledPasswordVisible,
@@ -313,7 +418,11 @@ describe("LoginDetailsSectionComponent", () => {
         "333-444-555",
       );
 
-      await passwordToggle.triggerEventHandler("toggledChange", false);
+      await component.togglePasswordVisibility();
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('[formControlName="password"]').type).toBe(
+        "password",
+      );
 
       expect(collect).toHaveBeenCalledTimes(1);
     });
@@ -356,6 +465,43 @@ describe("LoginDetailsSectionComponent", () => {
     describe("in-place password generation", () => {
       const inlineButton = () =>
         fixture.nativeElement.querySelector('[data-testid="generate-password-in-place-button"]');
+
+      it("places the full generator outside the password field", () => {
+        expect(getGeneratePasswordBtn().closest("bit-form-field")).toBeNull();
+        expect(inlineButton().closest("bit-form-field")).not.toBeNull();
+      });
+
+      it("offers a labelled copy action for the current generated password", fakeAsync(() => {
+        jest.spyOn(component, "viewHiddenFields", "get").mockReturnValue(true);
+        expect(
+          fixture.nativeElement.querySelector('[data-testid="copy-new-password-button"]'),
+        ).toBeNull();
+        generationService.generatePasswordInPlace!.mockResolvedValue("inline-password");
+        inlineButton().click();
+        tick();
+        fixture.detectChanges();
+        const copy = fixture.nativeElement.querySelector(
+          '[data-testid="copy-new-password-button"]',
+        );
+        expect(copy.textContent).toContain("copyNewPassword");
+        copy.click();
+        expect(platformUtilsService.copyToClipboard).toHaveBeenCalledWith("inline-password");
+        component.loginDetailsForm.controls.password.setValue("edited-password");
+        fixture.detectChanges();
+        copy.click();
+        expect(platformUtilsService.copyToClipboard).toHaveBeenLastCalledWith("edited-password");
+        jest.spyOn(component, "viewHiddenFields", "get").mockReturnValue(false);
+        fixture.detectChanges();
+        expect(
+          fixture.nativeElement.querySelector('[data-testid="copy-new-password-button"]'),
+        ).toBeNull();
+        jest.spyOn(component, "viewHiddenFields", "get").mockReturnValue(true);
+        component.loginDetailsForm.controls.password.disable();
+        fixture.detectChanges();
+        expect(
+          fixture.nativeElement.querySelector('[data-testid="copy-new-password-button"]'),
+        ).toBeNull();
+      }));
 
       it("fills the password directly and preserves the existing generator action", fakeAsync(() => {
         generationService.generatePasswordInPlace!.mockResolvedValue("inline-password");
@@ -406,6 +552,12 @@ describe("LoginDetailsSectionComponent", () => {
     });
 
     describe("password checking", () => {
+      it("places the labelled breach check outside the password field", () => {
+        component.loginDetailsForm.controls.password.setValue("password");
+        fixture.detectChanges();
+        expect(getCheckPasswordBtn().closest("bit-form-field")).toBeNull();
+        expect(getCheckPasswordBtn().textContent).toContain("checkPassword");
+      });
       it("should show the password check button when a password is present and editable", () => {
         component.loginDetailsForm.controls.password.setValue("password");
         fixture.detectChanges();
