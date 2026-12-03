@@ -3,7 +3,7 @@ import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, Data, NavigationEnd, Router, RouterModule } from "@angular/router";
 import { filter, map, of, switchMap, tap } from "rxjs";
 
-import { SaigonSafeLogo, BitSvg } from "@bitwarden/assets/svg";
+import { BitSvg, SaigonSafeLogo } from "@bitwarden/assets/svg";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import {
   SvgModule,

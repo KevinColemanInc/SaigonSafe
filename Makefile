@@ -19,8 +19,8 @@ build-chrome:
 
 deploy-firefox:
 	npm run dist:firefox --workspace=apps/browser
-	@printf '%s\n' 'Firefox package: apps/browser/dist/dist-firefox.zip'
+	@printf '%s\n' 'Firefox package: apps/browser/dist/oss-dist-firefox.zip'
 
 deploy-chrome:
 	npm run dist:chrome --workspace=apps/browser
-	@printf '%s\n' 'Chrome package: apps/browser/dist/dist-chrome.zip'
+	@printf '%s\n' 'Chrome package: apps/browser/dist/oss-dist-chrome.zip'

@@ -2,7 +2,7 @@ import { ComponentFixture, fakeAsync, flush, TestBed, tick } from "@angular/core
 import { By } from "@angular/platform-browser";
 import { ActivatedRoute, Router } from "@angular/router";
 import { mock } from "jest-mock-extended";
-import { BehaviorSubject, firstValueFrom, of, Subject } from "rxjs";
+import { BehaviorSubject, delay, firstValueFrom, of, Subject } from "rxjs";
 
 import { CollectionService } from "@bitwarden/admin-console/common";
 import { ApiService } from "@bitwarden/common/abstractions/api.service";
@@ -32,6 +32,7 @@ import { CipherRiskService } from "@bitwarden/common/vault/abstractions/cipher-r
 import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
 import { FolderService } from "@bitwarden/common/vault/abstractions/folder/folder.service.abstraction";
 import { RevealedCipherService } from "@bitwarden/common/vault/abstractions/revealed-cipher.service";
+import { TotpService } from "@bitwarden/common/vault/abstractions/totp.service";
 import { VaultSettingsService } from "@bitwarden/common/vault/abstractions/vault-settings/vault-settings.service";
 import { CipherRepromptType, CipherType } from "@bitwarden/common/vault/enums";
 import { CipherData } from "@bitwarden/common/vault/models/data/cipher.data";
@@ -157,6 +158,12 @@ describe("ViewComponent", () => {
         { provide: RevealedCipherService, useValue: revealedCipherService },
         { provide: CipherService, useValue: mockCipherService },
         { provide: LogService, useValue: mock<LogService>() },
+        {
+          provide: TotpService,
+          useValue: mock<TotpService>({
+            getCode$: jest.fn().mockReturnValue(of({ code: "123456", period: 30 }).pipe(delay(0))),
+          }),
+        },
         {
           provide: VaultSettingsService,
           useValue: mock<VaultSettingsService>({

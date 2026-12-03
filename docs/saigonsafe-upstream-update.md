@@ -1,10 +1,14 @@
 # SaigonSafe upstream update
 
-Upstream: bitwarden/clients `main`, commit `01a989e8f3b6bee449b1f03feef264019519b640` (2026-11-05 UTC).
-Previous base: `93f0ccee5dc81810e2cdeca67c0df6bb78536b58`.
-Local checkpoint: `871bab2c98`.
+Upstream: bitwarden/clients `main`, commit `05ae46a5d64741b3c15c0ddd474a284edb6488a6` (2026-12-02 UTC).
 
-This merge incorporates 2,055 upstream commits, including the new vault presentation,
+The December rebase incorporates 373 upstream commits since `01a989e8f3`. The
+pre-rebase fork is recorded in `backup/saigonsafe-before-2026-12-rebase`. Firefox
+builds now require Firefox 141 or later, following the upstream manifest.
+November merge base: `93f0ccee5dc81810e2cdeca67c0df6bb78536b58`.
+November local checkpoint: `871bab2c98`.
+
+The November merge incorporated 2,055 upstream commits, including the new vault presentation,
 autofill safeguards, additional vault item types, Health screens, and Node 24 / Angular 21 tooling.
 SaigonSafe artwork, toolbar status variants, autofill branding, browser identities,
 autosave, inline password generation, notes display, and remembered-2FA logout cleanup
@@ -56,7 +60,7 @@ server. SaigonSafe does not claim to provide cloud storage or server capabilitie
 ## Updating again
 
 1. Checkpoint local changes and fetch `https://github.com/bitwarden/clients.git` main.
-2. Merge while retaining upstream behavior and SaigonSafe's local additions.
+2. Rebase while retaining upstream behavior and SaigonSafe's local additions.
 3. Run `node scripts/branding/rebrand-browser-messages.cjs` for new first-party copy.
    Preserve actual third-party product names and upstream notices.
 4. Run `node scripts/branding/generate-browser-assets.cjs` if artwork sources change.
@@ -95,7 +99,7 @@ The existing unpacked commands retain their explicit output paths:
 
 These commands leave `apps/browser/build` and the other browser's unpacked build intact.
 
-## Validation
+## November update validation
 
 - Node 24.22.2 / npm 11 dependency installation from the upstream lockfile.
 - Chrome MV3 and Firefox builds, plus browser TypeScript and targeted ESLint checks.

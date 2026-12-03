@@ -78,6 +78,7 @@
     "test:watch:all": "jest --watchAll",
     "test:clearCache": "jest --clear-cache",
     "update:dev:chrome": "./scripts/update-manifest-dev.sh",
+    "update:beta:chrome": "./scripts/update-manifest-beta.sh chrome",
     "update:beta": "./scripts/update-manifest-beta.sh"
   }
 }

@@ -13,7 +13,8 @@ set -u
 set -o pipefail
 
 SCRIPT_ROOT="$(dirname "$0")"
-BUILD_DIR="$SCRIPT_ROOT/../build/${1:-chrome}"
+BROWSER="${1:-chrome}"
+BUILD_DIR="$SCRIPT_ROOT/../build/$BROWSER"
 MANIFEST_PATH="$BUILD_DIR/manifest.json"
 
 if [[ ! "${BETA_NUMBER:-}" =~ ^[0-9]+$ ]]; then
@@ -39,10 +40,11 @@ MANIFEST_PATH_TMP="${MANIFEST_PATH}.tmp"
 
 if jq --arg version "$BASE_VERSION.$BETA_NUMBER" \
   --arg version_name "$BASE_VERSION-beta.$BETA_NUMBER" \
-  '.version = $version | .version_name = $version_name' \
+  --arg browser "$BROWSER" \
+  '.version = $version | if $browser == "chrome" then .version_name = $version_name else . end' \
   "$MANIFEST_PATH" > "$MANIFEST_PATH_TMP"; then
   mv "$MANIFEST_PATH_TMP" "$MANIFEST_PATH"
-  echo "Updated version to $BASE_VERSION.$BETA_NUMBER (displayed as $BASE_VERSION-beta.$BETA_NUMBER) in $MANIFEST_PATH"
+  echo "Updated version to $BASE_VERSION.$BETA_NUMBER in $MANIFEST_PATH"
 else
   echo "ERROR: Failed to update manifest with jq"
   rm -f "$MANIFEST_PATH_TMP"
